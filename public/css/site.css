@@ -207,3 +207,12 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 
 .atmap{margin-bottom:36px}#atlist-embed{display:block;width:100%;height:520px;border:0;border-radius:18px;background:#0a2236;box-shadow:0 0 0 1px rgba(206,177,79,.25),0 30px 60px -30px rgba(0,0,0,.8)}
 @media(max-width:640px){#atlist-embed{height:1200px}}
+
+.stockists{padding-block:clamp(24px,4vw,48px)}.stockists h2{margin-top:6px;margin-bottom:26px}
+.lmarq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ltrack{display:flex;width:max-content;gap:20px;animation:lscroll 45s linear infinite}.ltrack .dup{display:contents}
+.lmarq:hover .ltrack{animation-play-state:paused}
+.ltrack img{width:150px;height:150px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(206,177,79,.3),0 16px 36px -18px rgba(0,0,0,.8)}
+@keyframes lscroll{to{transform:translateX(calc(-50% - 10px))}}
+@media(max-width:700px){.ltrack img{width:104px;height:104px;gap:14px}.ltrack{gap:14px}}
+@media(prefers-reduced-motion:reduce){.ltrack{animation:none}.lmarq{overflow-x:auto}}
