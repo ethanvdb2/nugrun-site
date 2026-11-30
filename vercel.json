@@ -7,7 +7,7 @@
     {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}
   ],
   "redirects": [
-    {"source":"/privacy-policy","destination":"https://app.termly.io/policy-viewer/policy.html?policyUUID=d150c252-e7b4-4051-a617-06f46bce531e","permanent":false},
-    {"source":"/cart-page","destination":"https://www.nugrunextracts.com/cart-page","permanent":false}
+    {"source":"/shop","destination":"/","permanent":false},
+    {"source":"/privacy-policy","destination":"https://app.termly.io/policy-viewer/policy.html?policyUUID=d150c252-e7b4-4051-a617-06f46bce531e","permanent":false}
   ]
 }

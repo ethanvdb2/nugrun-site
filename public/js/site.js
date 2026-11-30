@@ -23,7 +23,7 @@ var tg=$('#batches');if(tg)j('/data/batches.json').then(function(B){
 var q=$('#q'),c=$('#count'),lim=24,mb=$('#more'),ty='';
 chips($('#chips'),uniq(B.map(function(b){return b.type})),function(v){ty=v;lim=24;render()},'All types');
 function row(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''}
-function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!s||(b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase().indexOf(s)>-1)});
+function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!s||(function(h){return h.indexOf(s)>-1||h.replace(/[^a-z0-9]/g,'').indexOf(s.replace(/[^a-z0-9]/g,''))>-1})((b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase()))});
 c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;
 tg.innerHTML=r.slice(0,lim).map(function(b){return'<article class="card"><span class="pill">'+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><dl>'+row('Batch',b.batch)+row('Harvested',b.harvest)+row('Manufactured',b.made)+row('Taste','“'+b.taste+'”')+row('Effect',b.effect)+row('Cultivated by',b.cultivator)+row('Genetics by',b.genetics)+row('Lineage',b.lineage)+'</dl><div class="nums"><div><b>'+esc(b.thc)+'</b><small>THC</small></div><div><b>'+esc(b.total)+'</b><small>Total cannabinoids</small></div><div><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div></div><dl>'+b.terps.map(function(p){return'<dt>'+esc(p.n)+'</dt><dd>'+esc(p.p)+'</dd>'}).join('')+'</dl><a class="btn ghost" href="'+esc(b.coa)+'" target="_blank" rel="noopener">View lab analysis</a></article>'}).join('')||'<p class="mut">No batches match that search.</p>'}
 q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};var h=location.hash.slice(1);if(h)q.value=decodeURIComponent(h);render()});
@@ -31,10 +31,35 @@ q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};va
 var fe=$('#featured');if(fe)j('/data/batches.json').then(function(B){fe.innerHTML=B.slice(0,3).map(function(b){return'<a class="card mini" href="/testing#'+encodeURIComponent(b.batch)+'" style="text-decoration:none"><span class="pill">'+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><div class="t"><span>Total terpenes</span><b>'+esc(b.totalTerps)+'</b></div><div class="t"><span>Total cannabinoids</span><b>'+esc(b.total)+'</b></div><div class="t"><span>Cultivated by</span><span>'+esc(b.cultivator||'—')+'</span></div><div class="t"><span>Batch</span><span>'+esc(b.batch)+'</span></div></a>'}).join('')});
 var tz=$('#tz');if(tz)j('/data/drops.json').then(function(D){var s={};D.stores.forEach(function(x){x.items.forEach(function(i){s[i.strain]=1})});tz.textContent='Latest drop list: '+D.label;$('#tz2').textContent=Object.keys(s).length+' strains across '+D.stores.length+' dispensaries this week.'});
 /* drops */
-var dg=$('#drops');if(dg)j('/data/drops.json').then(function(D){$('#dlabel').textContent=D.label;var q=$('#dq');
-var all=[];D.stores.forEach(function(x){x.items.forEach(function(i){all.push(i.strain)})});chips($('#schips'),uniq(all).sort(),function(v){q.value=v;render()},'All');
-function render(){var s=q.value.toLowerCase().trim();var out=D.stores.map(function(st){var its=st.items.filter(function(i){return!s||(st.store+' '+st.city+' '+i.strain+' '+i.partner+' '+i.format).toLowerCase().indexOf(s)>-1});if(!its.length)return'';return'<details class="drop"'+(s?' open':'')+'><summary><span>'+esc(st.store)+' <small>· '+esc(st.city)+'</small></span><small>'+its.length+' items</small></summary><ul>'+its.map(function(i){return'<li><span>'+esc(i.strain)+'</span><em>'+(i.partner?'x '+esc(i.partner)+' · ':'')+esc(i.format)+'</em></li>'}).join('')+'</ul></details>'}).join('');dg.innerHTML=out||'<p class="mut">Nothing matches that search.</p>'}
-q.oninput=function(){$$('#schips .chip').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v').toLowerCase()===q.value.toLowerCase())});render()};render()});
+var vg=$('#vault');if(vg)j('/data/drops.json').then(function(D){
+$('#dlabel').textContent=D.label;
+var PAR={'Verdant':'x Verdant','SR':'x Sonoran Roots','CULT':'x CULT','':'nugrun. original'};
+var S={},T=D.stores.map(function(st){return{store:st.store,city:st.city,items:st.items}});
+var total=0;D.stores.forEach(function(st){st.items.forEach(function(i){total++;var k=i.partner+'|'+i.strain;var o=S[k]||(S[k]={strain:i.strain,partner:i.partner,fmts:{},stores:[]});o.fmts[i.format]=(o.fmts[i.format]||0)+1;o.stores.push({s:st.store,c:st.city,f:i.format})})});
+var L=Object.keys(S).map(function(k){return S[k]});
+function cnt(el,n){var t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+cnt($('#vs1'),L.length);cnt($('#vs2'),D.stores.length);cnt($('#vs3'),total);
+var F={fmt:'',line:'',par:''},view='s',sortBy='stores';
+function fmtOf(f){return/AIO/.test(f)?'AIO':'Cart'}function lineOf(f){return/^Live/.test(f)?'Live resin':'Cured resin'}
+function mk(el,vals,key){chips(el,vals,function(v){F[key]=v;render()},'All')}
+mk($('#f-fmt'),['Cart','AIO'],'fmt');mk($('#f-line'),['Live resin','Cured resin'],'line');mk($('#f-par'),['nugrun. original','x Verdant','x Sonoran Roots','x CULT'],'par');
+function ok(f,p){return(!F.fmt||fmtOf(f)===F.fmt)&&(!F.line||lineOf(f)===F.line)&&(!F.par||PAR[p]===F.par)}
+function pill(f){return'<span class="fb '+(/AIO/.test(f)?'aio':'')+'">'+esc(lineOf(f))+' · '+fmtOf(f)+'</span>'}
+function img(o){var a=Object.keys(o.fmts).some(function(f){return/AIO/.test(f)}),c=Object.keys(o.fmts).some(function(f){return!/AIO/.test(f)});return(c?'<img src="/img/p-cart-640.webp" alt="" loading="lazy">':'')+(a?'<img src="/img/p-aio-640.webp" alt="" loading="lazy">':'')}
+function render(){var s=$('#dq').value.toLowerCase().trim(),h='',n=0;
+if(view==='s'){var r=L.map(function(o){var st=o.stores.filter(function(x){return ok(x.f,o.partner)&&(!s||(o.strain+' '+x.s+' '+x.c+' '+PAR[o.partner]).toLowerCase().indexOf(s)>-1)});return{o:o,st:st}}).filter(function(x){return x.st.length});
+r.sort(function(a,b){return sortBy==='az'?a.o.strain.localeCompare(b.o.strain):b.st.length-a.st.length||a.o.strain.localeCompare(b.o.strain)});n=r.length;
+h=r.map(function(x,i){var o=x.o,fm={};x.st.forEach(function(y){fm[y.f]=1});var more=x.st.length>3;
+return'<article class="sc" style="--i:'+Math.min(i,12)+'"><div class="sm">'+img(o)+'</div><div class="sb"><span class="pill">'+esc(PAR[o.partner])+'</span><h3>'+esc(o.strain)+'</h3><div class="fbs">'+Object.keys(fm).map(pill).join('')+'</div><button class="where" aria-expanded="false"><b>'+x.st.length+'</b> '+(x.st.length===1?'store':'stores')+' <i>Where to find it ▾</i></button><ul class="wl" hidden>'+x.st.map(function(y){return'<li><span>'+esc(y.s)+' <em>'+esc(y.c)+'</em></span><small>'+fmtOf(y.f)+'</small></li>'}).join('')+'</ul><a class="lab" href="/testing#'+encodeURIComponent(o.strain)+'">Lab results →</a></div></article>'}).join('');
+$('#vcount').textContent=n+(n===1?' strain':' strains')}
+else{var r2=T.map(function(t){var it=t.items.filter(function(i){return ok(i.format,i.partner)&&(!s||(i.strain+' '+t.store+' '+t.city).toLowerCase().indexOf(s)>-1)});return{t:t,it:it}}).filter(function(x){return x.it.length}).sort(function(a,b){return b.it.length-a.it.length});n=r2.length;
+h=r2.map(function(x,i){return'<article class="sc store" style="--i:'+Math.min(i,12)+'"><div class="sb"><span class="pill">'+esc(x.t.city)+'</span><h3>'+esc(x.t.store)+'</h3><p class="mut" style="margin:0"><b style="color:var(--gold)">'+x.it.length+'</b> '+(x.it.length===1?'drop':'drops')+' this week</p><ul class="wl open">'+x.it.map(function(i){return'<li><span>'+esc(i.strain)+' <em>'+esc(PAR[i.partner])+'</em></span><small>'+esc(lineOf(i.format).split(' ')[0])+' '+fmtOf(i.format)+'</small></li>'}).join('')+'</ul></div></article>'}).join('');
+$('#vcount').textContent=n+(n===1?' dispensary':' dispensaries')}
+vg.innerHTML=h||'<p class="mut">Nothing matches. Try clearing a filter.</p>'}
+$('#dq').oninput=render;
+vg.onclick=function(e){var b=e.target.closest('.where');if(!b)return;var l=b.nextElementSibling,o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o)};
+function sw(v){view=v;$('#vw-s').classList.toggle('on',v==='s');$('#vw-t').classList.toggle('on',v==='t');$('#vw-s').setAttribute('aria-selected',v==='s');$('#vw-t').setAttribute('aria-selected',v==='t');render()}
+$('#vw-s').onclick=function(){sw('s')};$('#vw-t').onclick=function(){sw('t')};render()});
 /* stores */
 var sg=$('#stores');if(sg)j('/data/stores.json').then(function(S){var q=$('#sq'),rg='';chips($('#rchips'),uniq(S.map(function(s){return s.region})),function(v){rg=v;render()},'All regions');
 var r0='<option value="">All regions</option>'+S.map(function(s){return s.region}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).map(function(v){return'<option>'+esc(v)+'</option>'}).join('');
