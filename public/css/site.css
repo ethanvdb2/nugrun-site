@@ -250,8 +250,11 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .collabs{background:linear-gradient(180deg,rgba(5,22,35,.94) 0,rgba(5,22,35,.72) 38%,rgba(5,22,35,.82) 70%,rgba(5,22,35,.97) 100%),url(/img/verdant-greenhouse.webp) center 40%/cover no-repeat}
 .collabs .vid{margin-bottom:0}.collabs.sec{padding-bottom:clamp(64px,8vw,110px)}
 
-.spot{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:clamp(20px,4vw,56px);margin-top:clamp(36px,5vw,56px);padding:clamp(24px,4vw,48px);border-radius:24px;background:#f4f2ee;color:#051623;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.spot:before{content:"";position:absolute;z-index:-1;right:-200px;top:-220px;width:620px;aspect-ratio:1;background:#051623;opacity:.05;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
-.spot .slogo img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
-.spot .eyebrow{color:#9a7b12}.spot h3{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.1;margin:0 0 14px;color:#051623}.spot p{color:#2a4358;font-size:1.08rem;max-width:46ch;margin:0}
+.spot{display:grid;grid-template-columns:.85fr 1.15fr;align-items:stretch;gap:0;margin-top:clamp(36px,5vw,56px);border-radius:24px;overflow:hidden;color:#f6efe6;position:relative;isolation:isolate;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px rgba(246,239,230,.12)}
+.spot .slogo{background:#f6efe6;display:grid;place-items:center;padding:clamp(24px,4vw,48px)}
+.spot .slogo img{display:block;width:100%;max-width:340px;height:auto}
+.spot .stext{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#6a0f18 0,#4a0a18 55%,#30001f 100%);padding:clamp(26px,4.5vw,56px);display:flex;flex-direction:column;justify-content:center}
+.spot .stext:before{content:"";position:absolute;z-index:-1;right:-220px;bottom:-260px;width:640px;aspect-ratio:1;background:#f6efe6;opacity:.07;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+.spot .eyebrow{color:#e3cfb0}.spot h3{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.1;margin:0 0 14px;color:#f6efe6}.spot p{color:#e9dccb;font-size:1.08rem;max-width:46ch;margin:0}
+.spot .stext:after{content:"";display:block;width:44px;height:2px;background:#e3cfb0;margin-top:22px}
 @media(max-width:700px){.spot{grid-template-columns:1fr}.spot .slogo img{max-width:240px}}
