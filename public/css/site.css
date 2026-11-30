@@ -246,3 +246,6 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:22px;box-shadow:0 0 0 1px rgba(206,177,79,.3)}
 @media(max-width:600px){.vfacade .play{width:64px;height:64px;margin:-32px 0 0 -32px}.vfacade .vcap em{display:none}}
 .vid{margin-top:clamp(40px,5vw,64px);margin-bottom:clamp(40px,5vw,64px)}
+
+.collabs{background:linear-gradient(180deg,rgba(5,22,35,.94) 0,rgba(5,22,35,.72) 38%,rgba(5,22,35,.82) 70%,rgba(5,22,35,.97) 100%),url(/img/verdant-greenhouse.webp) center 40%/cover no-repeat}
+.collabs .vid{margin-bottom:0}.collabs.sec{padding-bottom:clamp(64px,8vw,110px)}
