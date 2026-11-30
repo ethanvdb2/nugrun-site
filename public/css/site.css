@@ -288,3 +288,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .lab h3,.lab b,.lab p,.lab .taste,.lab .lin{color:var(--fg)}.lab .by,.lab .by .gn{color:var(--mut)}.lab .pot b{color:var(--fg)}.lab .pot .hl b{color:var(--ac)}.lab .taste{font-style:italic}.lab .dts b{color:var(--fg)}
 .lab .pot b,.lab .pot .hl b{font-style:normal}
 .lab .tl li{color:var(--fg)}.lab .tl li span{color:#d5e0e9}
+
+/* strain dominance accents */
+.lab{--ac:#4fb26a}.lab.t-indica{--ac:#9a6bd6}.lab.t-hybrid{--ac:#4fb26a}.lab.t-sativa{--ac:#e0553f}
+.lab .pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:7px;vertical-align:1px}

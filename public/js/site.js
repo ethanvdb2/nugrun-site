@@ -37,15 +37,16 @@ function j(u){return fetch(u).then(function(r){return r.json()})}
 function chips(el,vals,cb,all){var cur='';el.innerHTML=[all].concat(vals).map(function(v,i){return'<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-v="'+(i===0?'':esc(v))+'">'+esc(v)+'</button>'}).join('');
 el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$$('.chip',el).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cur=b.getAttribute('data-v');cb(cur)}}
 function uniq(a){return a.filter(function(v,i,x){return v&&x.indexOf(v)===i})}
-var tg=$('#batches');if(tg)j('/data/batches.json').then(function(B){
+var ST={};var tg=$('#batches');if(tg)Promise.all([j('/data/batches.json'),j('/data/strain-types.json').catch(function(){return{}})]).then(function(R){ST=R[1]||{};var B=R[0];
 var q=$('#q'),c=$('#count'),lim=24,mb=$('#more'),ty='';
 chips($('#chips'),uniq(B.map(function(b){return b.type})),function(v){ty=v;lim=24;render()},'All types');
 function row(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''}
-function tcls(t){return/raw/i.test(t)?'t-raw':/cured/i.test(t)?'t-cured':'t-live'}
+function tcls(t,n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'t-indica':d==='s'?'t-sativa':'t-hybrid'}
+function dlab(n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'Indica':d==='s'?'Sativa':'Hybrid'}
 function pf(s){return parseFloat(String(s).replace('%',''))||0}
 function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
-return'<article class="lab '+tcls(b.type)+'" id="b-'+esc(b.batch)+'"><div class="lt"><span class="pill">'+esc(b.type)+'</span><span class="bn">'+esc(b.batch)+'</span></div><h3>'+esc(b.name)+'</h3>'
+return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><div class="lt"><span class="pill"><i class="dot"></i>'+dlab(b.name)+' · '+esc(b.type)+'</span><span class="bn">'+esc(b.batch)+'</span></div><h3>'+esc(b.name)+'</h3>'
 +'<p class="by">'+(b.cultivator?'Cultivated by <b>'+esc(b.cultivator)+'</b>':'')+'<span class="gn'+(gen?'':' un')+'">Genetics by <b>'+esc(b.genetics||'Unknown')+'</b></span></p>'
 +(b.lineage?'<p class="lin"><small>Lineage</small>'+esc(b.lineage)+'</p>':'')
 +'<div class="notes"><p class="taste">“'+esc(b.taste)+'”</p><p class="eff"><small>Effect</small>'+esc(b.effect)+'</p></div>'
@@ -58,7 +59,7 @@ c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;
 tg.innerHTML=r.slice(0,lim).map(card).join('')||'<p class="mut">No batches match that search.</p>'}
 q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};var h=location.hash.slice(1);if(h)q.value=decodeURIComponent(h);render()});
 /* home: featured batches + drop teaser */
-var fe=$('#featured');if(fe)j('/data/batches.json').then(function(B){fe.innerHTML=B.slice(0,3).map(function(b){return'<a class="card mini" href="/testing#'+encodeURIComponent(b.batch)+'" style="text-decoration:none"><span class="pill">'+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><div class="t"><span>Total terpenes</span><b>'+esc(b.totalTerps)+'</b></div><div class="t"><span>Total cannabinoids</span><b>'+esc(b.total)+'</b></div><div class="t"><span>Cultivated by</span><span>'+esc(b.cultivator||'—')+'</span></div><div class="t"><span>Batch</span><span>'+esc(b.batch)+'</span></div></a>'}).join('')});
+var fe=$('#featured');if(fe)j('/data/batches.json').then(function(B){fe.innerHTML=B.slice(0,3).map(function(b){return'<a class="card mini" href="/testing#'+encodeURIComponent(b.batch)+'" style="text-decoration:none"><span class="pill"><i class="dot"></i>'+dlab(b.name)+' · '+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><div class="t"><span>Total terpenes</span><b>'+esc(b.totalTerps)+'</b></div><div class="t"><span>Total cannabinoids</span><b>'+esc(b.total)+'</b></div><div class="t"><span>Cultivated by</span><span>'+esc(b.cultivator||'—')+'</span></div><div class="t"><span>Batch</span><span>'+esc(b.batch)+'</span></div></a>'}).join('')});
 var tz=$('#tz');if(tz)j('/data/drops.json').then(function(D){var s={};D.stores.forEach(function(x){x.items.forEach(function(i){s[i.strain]=1})});tz.textContent='Latest drop list: '+D.label;$('#tz2').textContent=Object.keys(s).length+' strains across '+D.stores.length+' dispensaries this week.'});
 /* drops */
 var vg=$('#vault');if(vg)Promise.all([j('/data/drops.json'),getS().catch(function(){return[]})]).then(function(R){var D=R[0];
