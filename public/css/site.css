@@ -225,8 +225,11 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .cream .eyebrow{color:#9a7b12}.cream h2{color:#051623;max-width:14ch;margin-bottom:18px}.cream p{color:#2a4358;font-size:1.1rem;max-width:40ch;margin-bottom:28px}
 .btn.dark{background:#051623;color:#f4f2ee}.btn.dark:hover{background:#0d2a41;color:var(--gold2)}
 @media(max-width:820px){.cream{grid-template-columns:1fr}.cimgside{aspect-ratio:4/3}}
-.splash{position:relative;isolation:isolate}
-.splash:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.splash.warm:before{background:radial-gradient(640px 380px at 92% 8%,rgba(232,150,48,.20),transparent 70%),radial-gradient(760px 480px at 0% 100%,rgba(38,120,170,.30),transparent 70%)}
-.splash.teal:before{background:radial-gradient(700px 420px at 8% 0%,rgba(46,150,160,.22),transparent 70%),radial-gradient(640px 420px at 100% 100%,rgba(206,177,79,.14),transparent 70%)}
-.splash.haze:before{background:radial-gradient(900px 500px at 50% 0%,rgba(228,205,124,.12),transparent 70%),radial-gradient(700px 460px at 100% 90%,rgba(60,130,190,.26),transparent 70%)}
+.splash{position:relative;isolation:isolate;overflow:hidden}
+.splash:before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(980px,120vw);aspect-ratio:1;background:var(--sw,#fff);opacity:var(--swo,.07);-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+.splash.warm{--sw:#e4cd7c;--swo:.13}.splash.warm:before{right:-320px;top:-280px}
+.splash.teal{--sw:#cfe3f2;--swo:.08}.splash.teal:before{left:-360px;bottom:-420px}
+.splash.haze{--sw:#fff;--swo:.07}.splash.haze:before{right:-380px;top:-160px}
+@media(max-width:700px){.splash:before{width:720px}.splash.warm:before{right:-380px;top:-200px}.splash.teal:before{left:-420px;bottom:-300px}}
+.cream{position:relative;isolation:isolate;overflow:hidden}.cream .ctext:before{content:"";position:absolute;z-index:-1;right:-260px;bottom:-300px;width:760px;aspect-ratio:1;background:#051623;opacity:.06;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+.cream .ctext{position:relative}
