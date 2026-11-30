@@ -335,3 +335,6 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .join{padding-block:clamp(26px,4vw,44px)}
 .stockists{padding-bottom:clamp(8px,2vw,24px)}
 @media(min-width:821px){.page-hero p{max-width:min(58ch,50%)}.page-hero .quote{max-width:34ch}}
+/* stockist marquee: bigger, softer, slower */
+.ltrack{gap:28px;animation-duration:130s}.ltrack img{width:210px;height:210px;opacity:.68;filter:saturate(.85);transition:opacity .3s,filter .3s}.ltrack img:hover{opacity:1;filter:none}
+@media(max-width:700px){.ltrack{gap:18px;animation-duration:110s}.ltrack img{width:150px;height:150px}}
