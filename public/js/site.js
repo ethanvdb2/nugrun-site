@@ -10,10 +10,28 @@ $('#ag-no').onclick=function(){$('#ag-msg').textContent='You must be 21 or older
 var m=$('.menu'),n=$('.nav');if(m)m.onclick=function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)};
 /* reveal */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.reveal').forEach(function(el){io.observe(el)})}else $$('.reveal').forEach(function(el){el.classList.add('in')});
+
+/* menu-image rails (home + vault) */
+var SP=null;function getS(){return SP||(SP=j('/data/strains.json').then(function(L){var by={};L.forEach(function(s){by[normk(s.name)]=s});window.__sm=by;return L}))}
+function normk(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
+var rails=[$('#landed'),$('#soon')].filter(Boolean);
+if(rails.length)getS().then(function(L){
+function tile(d,i,soon){var meta=esc(d.line)+(d.cultivator?' · '+esc(d.cultivator):'')+(d.exclusive?' · '+esc(d.exclusive):'');
+var inner='<img src="'+esc(d.image)+'" alt="'+esc(d.name+' '+d.line)+'" loading="lazy" width="720" height="720"><span class="flag">'+(soon?(i===0?'Next up':'Coming soon'):'Just landed')+'</span><div class="cap"><b>'+esc(d.name)+'</b><small>'+meta+'</small></div>';
+return soon?'<div class="mt soon">'+inner+'</div>':'<a class="mt" href="/find-us">'+inner+'</a>'}
+var a=$('#landed'),s=$('#soon');
+if(a)a.innerHTML=L.filter(function(d){return d.status==='landed'}).map(function(d,i){return tile(d,i,false)}).join('');
+if(s)s.innerHTML=L.filter(function(d){return d.status==='soon'}).map(function(d,i){return tile(d,i,true)}).join('')});
+/* lazy background video */
+var bv=$('.bgvid');if(bv&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var vo=new IntersectionObserver(function(es){if(es[0].isIntersecting){bv.src='/video/soon-loop.mp4';bv.play&&bv.play().catch(function(){});vo.disconnect()}},{rootMargin:'300px'});vo.observe(bv)}
+/* join modal */
+var jm=$('#jm');function jopen(e){if(e)e.preventDefault();jm.hidden=false;document.body.classList.add('locked');var f=$('input',jm);f&&f.focus()}function jclose(){jm.hidden=true;document.body.classList.remove('locked')}
+if(jm){$$('[data-join]:not(form)').forEach(function(b){b.addEventListener('click',jopen)});$('.x',jm).onclick=jclose;jm.addEventListener('click',function(e){if(e.target===jm)jclose()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!jm.hidden)jclose()})}
+
 /* join form */
-$$('form[data-join]').forEach(function(f){f.onsubmit=function(e){e.preventDefault();var msg=$('.msg',f),b=$('button',f);if($('.hp',f).value)return;b.disabled=true;msg.textContent='Sending…';
+$$('form[data-join]').forEach(function(f){f.onsubmit=function(e){e.preventDefault();var msg=$('.msg',f),b=$('button',f);if($('.hp',f).value)return;if(!f.consent.checked){msg.style.color='#ff9b8a';msg.textContent='Please confirm you are 21 or older.';return}b.disabled=true;msg.textContent='Sending…';
 var d={};new FormData(f).forEach(function(v,k){d[k]=v});
-fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;msg.style.color='var(--gold)';msg.textContent='You are on the list. Welcome to the fam.';f.reset()}).catch(function(){msg.style.color='#ff9b8a';msg.textContent='Something went wrong. Please try again.'}).then(function(){b.disabled=false})}});
+fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;msg.style.color='var(--gold)';msg.textContent='You are on the list. Welcome to the fam.';f.reset();if(jm&&!jm.hidden)setTimeout(jclose,1800)}).catch(function(){msg.style.color='#ff9b8a';msg.textContent='Something went wrong. Please try again.'}).then(function(){b.disabled=false})}});
 function j(u){return fetch(u).then(function(r){return r.json()})}
 /* testing */
 function chips(el,vals,cb,all){var cur='';el.innerHTML=[all].concat(vals).map(function(v,i){return'<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-v="'+(i===0?'':esc(v))+'">'+esc(v)+'</button>'}).join('');
@@ -31,7 +49,7 @@ q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};va
 var fe=$('#featured');if(fe)j('/data/batches.json').then(function(B){fe.innerHTML=B.slice(0,3).map(function(b){return'<a class="card mini" href="/testing#'+encodeURIComponent(b.batch)+'" style="text-decoration:none"><span class="pill">'+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><div class="t"><span>Total terpenes</span><b>'+esc(b.totalTerps)+'</b></div><div class="t"><span>Total cannabinoids</span><b>'+esc(b.total)+'</b></div><div class="t"><span>Cultivated by</span><span>'+esc(b.cultivator||'—')+'</span></div><div class="t"><span>Batch</span><span>'+esc(b.batch)+'</span></div></a>'}).join('')});
 var tz=$('#tz');if(tz)j('/data/drops.json').then(function(D){var s={};D.stores.forEach(function(x){x.items.forEach(function(i){s[i.strain]=1})});tz.textContent='Latest drop list: '+D.label;$('#tz2').textContent=Object.keys(s).length+' strains across '+D.stores.length+' dispensaries this week.'});
 /* drops */
-var vg=$('#vault');if(vg)j('/data/drops.json').then(function(D){
+var vg=$('#vault');if(vg)Promise.all([j('/data/drops.json'),getS().catch(function(){return[]})]).then(function(R){var D=R[0];
 $('#dlabel').textContent=D.label;
 var PAR={'Verdant':'x Verdant','SR':'x Sonoran Roots','CULT':'x CULT','':'nugrun. original'};
 var S={},T=D.stores.map(function(st){return{store:st.store,city:st.city,items:st.items}});
@@ -45,12 +63,12 @@ function mk(el,vals,key){chips(el,vals,function(v){F[key]=v;render()},'All')}
 mk($('#f-fmt'),['Cart','AIO'],'fmt');mk($('#f-line'),['Live resin','Cured resin'],'line');mk($('#f-par'),['nugrun. original','x Verdant','x Sonoran Roots','x CULT'],'par');
 function ok(f,p){return(!F.fmt||fmtOf(f)===F.fmt)&&(!F.line||lineOf(f)===F.line)&&(!F.par||PAR[p]===F.par)}
 function pill(f){return'<span class="fb '+(/AIO/.test(f)?'aio':'')+'">'+esc(lineOf(f))+' · '+fmtOf(f)+'</span>'}
-function img(o){var a=Object.keys(o.fmts).some(function(f){return/AIO/.test(f)}),c=Object.keys(o.fmts).some(function(f){return!/AIO/.test(f)});return(c?'<img src="/img/p-cart-640.webp" alt="" loading="lazy">':'')+(a?'<img src="/img/p-aio-640.webp" alt="" loading="lazy">':'')}
+function img(o){var m=window.__sm&&window.__sm[normk(o.strain)];if(m)return'<img src="'+esc(m.image)+'" alt="'+esc(o.strain)+'" loading="lazy">';var a=Object.keys(o.fmts).some(function(f){return/AIO/.test(f)}),c=Object.keys(o.fmts).some(function(f){return!/AIO/.test(f)});return(c?'<img src="/img/p-cart-640.webp" alt="" loading="lazy">':'')+(a?'<img src="/img/p-aio-640.webp" alt="" loading="lazy">':'')}
 function render(){var s=$('#dq').value.toLowerCase().trim(),h='',n=0;
 if(view==='s'){var r=L.map(function(o){var st=o.stores.filter(function(x){return ok(x.f,o.partner)&&(!s||(o.strain+' '+x.s+' '+x.c+' '+PAR[o.partner]).toLowerCase().indexOf(s)>-1)});return{o:o,st:st}}).filter(function(x){return x.st.length});
 r.sort(function(a,b){return sortBy==='az'?a.o.strain.localeCompare(b.o.strain):b.st.length-a.st.length||a.o.strain.localeCompare(b.o.strain)});n=r.length;
 h=r.map(function(x,i){var o=x.o,fm={};x.st.forEach(function(y){fm[y.f]=1});var more=x.st.length>3;
-return'<article class="sc" style="--i:'+Math.min(i,12)+'"><div class="sm">'+img(o)+'</div><div class="sb"><span class="pill">'+esc(PAR[o.partner])+'</span><h3>'+esc(o.strain)+'</h3><div class="fbs">'+Object.keys(fm).map(pill).join('')+'</div><button class="where" aria-expanded="false"><b>'+x.st.length+'</b> '+(x.st.length===1?'store':'stores')+' <i>Where to find it ▾</i></button><ul class="wl" hidden>'+x.st.map(function(y){return'<li><span>'+esc(y.s)+' <em>'+esc(y.c)+'</em></span><small>'+fmtOf(y.f)+'</small></li>'}).join('')+'</ul><a class="lab" href="/testing#'+encodeURIComponent(o.strain)+'">Lab results →</a></div></article>'}).join('');
+return'<article class="sc" style="--i:'+Math.min(i,12)+'"><div class="sm'+((window.__sm&&window.__sm[normk(o.strain)])?' menu':'')+'">'+img(o)+'</div><div class="sb"><span class="pill">'+esc(PAR[o.partner])+'</span><h3>'+esc(o.strain)+'</h3><div class="fbs">'+Object.keys(fm).map(pill).join('')+'</div><button class="where" aria-expanded="false"><b>'+x.st.length+'</b> '+(x.st.length===1?'store':'stores')+' <i>Where to find it ▾</i></button><ul class="wl" hidden>'+x.st.map(function(y){return'<li><span>'+esc(y.s)+' <em>'+esc(y.c)+'</em></span><small>'+fmtOf(y.f)+'</small></li>'}).join('')+'</ul><a class="lab" href="/testing#'+encodeURIComponent(o.strain)+'">Lab results →</a></div></article>'}).join('');
 $('#vcount').textContent=n+(n===1?' strain':' strains')}
 else{var r2=T.map(function(t){var it=t.items.filter(function(i){return ok(i.format,i.partner)&&(!s||(i.strain+' '+t.store+' '+t.city).toLowerCase().indexOf(s)>-1)});return{t:t,it:it}}).filter(function(x){return x.it.length}).sort(function(a,b){return b.it.length-a.it.length});n=r2.length;
 h=r2.map(function(x,i){return'<article class="sc store" style="--i:'+Math.min(i,12)+'"><div class="sb"><span class="pill">'+esc(x.t.city)+'</span><h3>'+esc(x.t.store)+'</h3><p class="mut" style="margin:0"><b style="color:var(--gold)">'+x.it.length+'</b> '+(x.it.length===1?'drop':'drops')+' this week</p><ul class="wl open">'+x.it.map(function(i){return'<li><span>'+esc(i.strain)+' <em>'+esc(PAR[i.partner])+'</em></span><small>'+esc(lineOf(i.format).split(' ')[0])+' '+fmtOf(i.format)+'</small></li>'}).join('')+'</ul></div></article>'}).join('');

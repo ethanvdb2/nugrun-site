@@ -3,7 +3,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
   const email = String(b.email || '').trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.website) return res.status(400).json({ ok: false });
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.website || !b.consent) return res.status(400).json({ ok: false });
   const row = { first: String(b.first || '').slice(0, 80), last: String(b.last || '').slice(0, 80), role: String(b.role || '').slice(0, 40), email, at: new Date().toISOString() };
   const hook = process.env.JOIN_WEBHOOK_URL;
   if (hook) {
