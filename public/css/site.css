@@ -245,3 +245,4 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .vfacade .vcap i{font-style:normal;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}.vfacade .vcap b{font-size:clamp(1.3rem,3vw,2rem);line-height:1.15}.vfacade .vcap em{font-style:normal;color:#d5e0e9;font-size:.95rem}
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:22px;box-shadow:0 0 0 1px rgba(206,177,79,.3)}
 @media(max-width:600px){.vfacade .play{width:64px;height:64px;margin:-32px 0 0 -32px}.vfacade .vcap em{display:none}}
+.vid{margin-top:clamp(40px,5vw,64px);margin-bottom:clamp(40px,5vw,64px)}
