@@ -70,25 +70,29 @@ var total=0;D.stores.forEach(function(st){st.items.forEach(function(i){total++;v
 var L=Object.keys(S).map(function(k){return S[k]});
 function cnt(el,n){var t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 cnt($('#vs1'),L.length);cnt($('#vs2'),D.stores.length);cnt($('#vs3'),total);
-var F={fmt:'',line:'',par:''},view='s',sortBy='stores';
+var F={fmt:'',line:'',par:'',city:''},view='s';
+var CITIES=uniq(D.stores.map(function(x){return x.city}).filter(function(c){return c!=='All Locations'})).sort();
 function fmtOf(f){return/AIO/.test(f)?'AIO':'Cart'}function lineOf(f){return/^Live/.test(f)?'Live resin':'Cured resin'}
-function mk(el,vals,key){chips(el,vals,function(v){F[key]=v;render()},'All')}
-mk($('#f-fmt'),['Cart','AIO'],'fmt');mk($('#f-line'),['Live resin','Cured resin'],'line');mk($('#f-par'),['nugrun. original','x Verdant','x Sonoran Roots','x CULT'],'par');
-function ok(f,p){return(!F.fmt||fmtOf(f)===F.fmt)&&(!F.line||lineOf(f)===F.line)&&(!F.par||PAR[p]===F.par)}
+function mk(el,vals,key,all){chips(el,vals,function(v){F[key]=v;render()},all||'All')}
+mk($('#f-city'),CITIES,'city','Everywhere');mk($('#f-line'),['Live resin','Cured resin'],'line');mk($('#f-fmt'),['Cart','AIO'],'fmt');mk($('#f-par'),['nugrun. original','x Verdant','x Sonoran Roots','x CULT'],'par');
+function cOk(c){return!F.city||c===F.city||c==='All Locations'}
+function ok(f,p,c){return cOk(c)&&(!F.fmt||fmtOf(f)===F.fmt)&&(!F.line||lineOf(f)===F.line)&&(!F.par||PAR[p]===F.par)}
 function pill(f){return'<span class="fb '+(/AIO/.test(f)?'aio':'')+'">'+esc(lineOf(f))+' · '+fmtOf(f)+'</span>'}
-function img(o){var m=window.__sm&&window.__sm[normk(o.strain)];if(m)return'<img src="'+esc(m.image)+'" alt="'+esc(o.strain)+'" loading="lazy">';var a=Object.keys(o.fmts).some(function(f){return/AIO/.test(f)}),c=Object.keys(o.fmts).some(function(f){return!/AIO/.test(f)});return(c?'<img src="/img/p-cart-640.webp" alt="" loading="lazy">':'')+(a?'<img src="/img/p-aio-640.webp" alt="" loading="lazy">':'')}
+function ini(n){return n.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase()}
+function thumb(o){var m=window.__sm&&window.__sm[normk(o.strain)];if(m)return'<span class="th"><img src="'+esc(m.image)+'" alt="" loading="lazy"></span>';var a=Object.keys(o.fmts).some(function(f){return/AIO/.test(f)});return'<span class="th ph"><img src="'+(a&&Object.keys(o.fmts).every(function(f){return/AIO/.test(f)})?'/img/p-aio-640.webp':'/img/p-cart-640.webp')+'" alt="" loading="lazy"></span>'}
+function byCity(list){var g={},o=[];list.forEach(function(y){if(!g[y.c]){g[y.c]=[];o.push(y.c)}g[y.c].push(y)});return o.sort().map(function(c){return'<li class="cg">'+esc(c)+'</li>'+g[c].map(function(y){return'<li><span>'+esc(y.s)+'</span><small>'+fmtOf(y.f)+'</small></li>'}).join('')}).join('')}
 function render(){var s=$('#dq').value.toLowerCase().trim(),h='',n=0;
-if(view==='s'){var r=L.map(function(o){var st=o.stores.filter(function(x){return ok(x.f,o.partner)&&(!s||(o.strain+' '+x.s+' '+x.c+' '+PAR[o.partner]).toLowerCase().indexOf(s)>-1)});return{o:o,st:st}}).filter(function(x){return x.st.length});
-r.sort(function(a,b){return sortBy==='az'?a.o.strain.localeCompare(b.o.strain):b.st.length-a.st.length||a.o.strain.localeCompare(b.o.strain)});n=r.length;
-h=r.map(function(x,i){var o=x.o,fm={};x.st.forEach(function(y){fm[y.f]=1});var more=x.st.length>3;
-return'<article class="sc" style="--i:'+Math.min(i,12)+'"><div class="sm'+((window.__sm&&window.__sm[normk(o.strain)])?' menu':'')+'">'+img(o)+'</div><div class="sb"><span class="pill">'+esc(PAR[o.partner])+'</span><h3>'+esc(o.strain)+'</h3><div class="fbs">'+Object.keys(fm).map(pill).join('')+'</div><button class="where" aria-expanded="false"><b>'+x.st.length+'</b> '+(x.st.length===1?'store':'stores')+' <i>Where to find it ▾</i></button><ul class="wl" hidden>'+x.st.map(function(y){return'<li><span>'+esc(y.s)+' <em>'+esc(y.c)+'</em></span><small>'+fmtOf(y.f)+'</small></li>'}).join('')+'</ul><a class="lab" href="/testing#'+encodeURIComponent(o.strain)+'">Lab results →</a></div></article>'}).join('');
-$('#vcount').textContent=n+(n===1?' strain':' strains')}
-else{var r2=T.map(function(t){var it=t.items.filter(function(i){return ok(i.format,i.partner)&&(!s||(i.strain+' '+t.store+' '+t.city).toLowerCase().indexOf(s)>-1)});return{t:t,it:it}}).filter(function(x){return x.it.length}).sort(function(a,b){return b.it.length-a.it.length});n=r2.length;
-h=r2.map(function(x,i){return'<article class="sc store" style="--i:'+Math.min(i,12)+'"><div class="sb"><span class="pill">'+esc(x.t.city)+'</span><h3>'+esc(x.t.store)+'</h3><p class="mut" style="margin:0"><b style="color:var(--gold)">'+x.it.length+'</b> '+(x.it.length===1?'drop':'drops')+' this week</p><ul class="wl open">'+x.it.map(function(i){return'<li><span>'+esc(i.strain)+' <em>'+esc(PAR[i.partner])+'</em></span><small>'+esc(lineOf(i.format).split(' ')[0])+' '+fmtOf(i.format)+'</small></li>'}).join('')+'</ul></div></article>'}).join('');
-$('#vcount').textContent=n+(n===1?' dispensary':' dispensaries')}
+if(view==='s'){var r=L.map(function(o){var st=o.stores.filter(function(x){return ok(x.f,o.partner,x.c)&&(!s||(o.strain+' '+x.s+' '+x.c+' '+PAR[o.partner]).toLowerCase().indexOf(s)>-1)});return{o:o,st:st}}).filter(function(x){return x.st.length});
+r.sort(function(a,b){return b.st.length-a.st.length||a.o.strain.localeCompare(b.o.strain)});n=r.length;
+h=r.map(function(x,i){var o=x.o,fm={};x.st.forEach(function(y){fm[y.f]=1});
+return'<article class="vr" style="--i:'+Math.min(i,10)+'"><button class="rh" type="button" aria-expanded="false">'+thumb(o)+'<span class="rm"><span class="pill">'+esc(PAR[o.partner])+'</span><h3>'+esc(o.strain)+'</h3><span class="fbs">'+Object.keys(fm).map(pill).join('')+'</span></span><span class="rc"><b>'+x.st.length+'</b><small>'+(x.st.length===1?'store':'stores')+'</small></span><i class="chev" aria-hidden="true"></i></button><div class="rd" hidden><ul class="wl">'+byCity(x.st)+'</ul><a class="lablink" href="/testing.html#'+encodeURIComponent(o.strain)+'">Lab results →</a></div></article>'}).join('');
+$('#vcount').textContent=n+(n===1?' strain':' strains')+(F.city?' in '+F.city:' this week')}
+else{var r2=T.map(function(t){var it=t.items.filter(function(i){return ok(i.format,i.partner,t.city)&&(!s||(i.strain+' '+t.store+' '+t.city).toLowerCase().indexOf(s)>-1)});return{t:t,it:it}}).filter(function(x){return x.it.length}).sort(function(a,b){return b.it.length-a.it.length});n=r2.length;
+h=r2.map(function(x,i){return'<article class="vr store" style="--i:'+Math.min(i,10)+'"><button class="rh" type="button" aria-expanded="false"><span class="th ph pin" aria-hidden="true"></span><span class="rm"><span class="pill">'+esc(x.t.city)+'</span><h3>'+esc(x.t.store)+'</h3></span><span class="rc"><b>'+x.it.length+'</b><small>'+(x.it.length===1?'drop':'drops')+'</small></span><i class="chev" aria-hidden="true"></i></button><div class="rd" hidden><ul class="wl">'+x.it.map(function(i){return'<li><span>'+esc(i.strain)+' <em>'+esc(PAR[i.partner])+'</em></span><small>'+esc(lineOf(i.format).split(' ')[0])+' '+fmtOf(i.format)+'</small></li>'}).join('')+'</ul></div></article>'}).join('');
+$('#vcount').textContent=n+(n===1?' dispensary':' dispensaries')+(F.city?' in '+F.city:'')}
 vg.innerHTML=h||'<p class="mut">Nothing matches. Try clearing a filter.</p>'}
 $('#dq').oninput=render;
-vg.onclick=function(e){var b=e.target.closest('.where');if(!b)return;var l=b.nextElementSibling,o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o)};
+vg.onclick=function(e){var b=e.target.closest('.rh');if(!b)return;var l=b.nextElementSibling,o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o)};
 function sw(v){view=v;$('#vw-s').classList.toggle('on',v==='s');$('#vw-t').classList.toggle('on',v==='t');$('#vw-s').setAttribute('aria-selected',v==='s');$('#vw-t').setAttribute('aria-selected',v==='t');render()}
 $('#vw-s').onclick=function(){sw('s')};$('#vw-t').onclick=function(){sw('t')};render()});
 /* stores */
