@@ -669,3 +669,10 @@ body.navlock{overflow:hidden}
 .jlpat p:nth-child(4){transform:translateX(-34%);color:rgba(255,255,255,.05)}
 .jlpat p:nth-child(5){transform:translateX(-18%)}
 .jlpat p:nth-child(6){transform:translateX(-40%);color:rgba(255,255,255,.05)}
+/* product cards: lineage under name, flavor set apart, terpene spacing */
+.mt.rich .cx{margin:5px 0 0;color:var(--mut);font-size:.82rem;line-height:1.35}
+.mt.rich .flv{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mt.rich .flv span{display:block;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mt.rich .flv .fl{margin:0;font-size:1rem;line-height:1.35}
+.mt.rich .cap .flv{margin-bottom:14px}
+.mt .tp b{margin-right:6px}
