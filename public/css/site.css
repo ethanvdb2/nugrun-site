@@ -565,7 +565,7 @@ body.navlock{overflow:hidden}
 .fu{--iv:#f7f7f2;--ink:#051623;--fl:rgba(5,22,35,.12);--fm:#6b7c8c;background:var(--iv);color:var(--ink)}
 .fu-brand{margin:0;padding:14px var(--pad);font-weight:800;font-size:.68rem;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:var(--fm);max-width:var(--max);margin-inline:auto}
 .fu-brand b{color:var(--ink)}
-.fu-stage{position:relative;display:grid;grid-template-columns:minmax(340px,430px) 1fr;height:clamp(560px,calc(100dvh - 130px),880px);border-top:1px solid var(--fl);border-bottom:1px solid var(--fl)}
+.fu-stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(340px,430px) 1fr;height:clamp(560px,calc(100dvh - 130px),880px);border-top:1px solid var(--fl);border-bottom:1px solid var(--fl)}
 .fu-panel{display:flex;flex-direction:column;min-height:0;background:var(--iv);border-right:1px solid var(--fl);z-index:2}
 .fu-grip{display:none}
 .fu-results{flex:1;overflow:auto;overscroll-behavior:contain}
