@@ -470,3 +470,6 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .gstrip.lightband figure:after{background:linear-gradient(180deg,transparent 50%,rgba(5,22,35,.78))}
 .gstrip.lightband figcaption{color:var(--gold2)}
 .gstrip.lightband+.splash.teal{padding-top:clamp(56px,7vw,96px)}
+.gstrip.lightband .ggrid{grid-template-columns:repeat(3,1fr)}
+.gstrip .gnote{margin:14px 0 0;max-width:46ch;color:#2a4358;font-size:1.1rem}
+@media(max-width:900px){.gstrip.lightband .ggrid{grid-template-columns:1fr 1fr}}
