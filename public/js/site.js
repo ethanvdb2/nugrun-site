@@ -12,7 +12,7 @@ var m=$('.menu'),n=$('.nav');if(m)m.onclick=function(){var o=n.classList.toggle(
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.reveal').forEach(function(el){io.observe(el)})}else $$('.reveal').forEach(function(el){el.classList.add('in')});
 
 /* Google Sheet data (published CSV). Falls back to /data/*.json if the sheet is empty, slow or unreachable. */
-var SHEET={strains:'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjploNEWcUbtJQwq8p5hSeMbLwlT5fJSIoKvMZl4hGIPmLW0F_9DcyNyiaj3PctaDvAGB57Oz9rjeb/pub?gid=1076680511&single=true&output=csv',drops:'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjploNEWcUbtJQwq8p5hSeMbLwlT5fJSIoKvMZl4hGIPmLW0F_9DcyNyiaj3PctaDvAGB57Oz9rjeb/pub?gid=521430585&single=true&output=csv'};
+var SHEET={strains:'/api/sheet?t=strains',drops:'/api/sheet?t=drops'};
 function csvObjs(t){var rows=[],r=[],c='',q=false,i,ch;t=String(t).replace(/^﻿/,'');
 for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
 else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';rows.push(r);r=[]}else c+=ch}
