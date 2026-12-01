@@ -193,7 +193,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 /* boutique polish */
 .collection .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
 .cfig{margin:0}.cimg{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/5;background:#0a2236;box-shadow:0 0 0 1px rgba(206,177,79,.18),0 24px 50px -28px rgba(0,0,0,.7)}
-.cimg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cimg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .cimg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,22,35,.35),transparent 40%);pointer-events:none}
 .cfig:hover .cimg img{transform:scale(1.05)}
 .cfig figcaption{padding:16px 2px 0;display:flex;flex-direction:column;gap:5px}
@@ -416,7 +416,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 
 /* About: full-bleed photo band */
 .hband{position:relative;overflow:hidden;min-height:clamp(340px,44vw,600px);background:#051623;isolation:isolate}
-.hband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.hband img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
 .hband:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,22,35,.1) 0,rgba(5,22,35,.0) 40%,rgba(5,22,35,.88) 100%),linear-gradient(90deg,rgba(5,22,35,.55),transparent 55%)}
 .hband .hcap{position:absolute;left:0;right:0;bottom:clamp(22px,4vw,48px)}
 .hband .hcap p{margin:6px 0 0;font-family:var(--fh,inherit);font-weight:800;font-size:clamp(1.6rem,3.5vw,2.7rem);line-height:1.05;letter-spacing:-.02em;color:var(--fg);max-width:16ch}
@@ -447,7 +447,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .join:before{content:"";position:absolute;z-index:-1;left:-200px;bottom:-280px;width:620px;aspect-ratio:1;background:#cfe3f2;opacity:.06;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
 /* about hero: hallway photo behind the mission statement */
 .ahero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(480px,48vw,640px);display:flex;align-items:center}
-.ahero .ahbg,.ahero .ahbg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.ahero .ahbg img{object-fit:cover;object-position:50% 45%;filter:saturate(.85) contrast(1.05)}
+.ahero .ahbg,.ahero .ahbg img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.ahero .ahbg img{object-fit:cover;object-position:50% 40%;filter:saturate(.85) contrast(1.05)}
 .ahero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,22,35,.95) 0,rgba(5,22,35,.8) 28%,rgba(5,22,35,.3) 55%,rgba(5,22,35,.1)),linear-gradient(180deg,rgba(5,22,35,.5),transparent 25%,transparent 70%,var(--bg))}
 .ahero>.wrap{position:relative;z-index:2;width:100%}.ahero:before{display:none}
-@media(max-width:700px){.ahero{min-height:560px;align-items:flex-end;padding-bottom:40px}.ahero .ahbg img{object-position:50% 30%}.ahero:after{background:linear-gradient(180deg,rgba(5,22,35,.35) 0,rgba(5,22,35,.55) 35%,rgba(5,22,35,.92) 75%,var(--bg))}}
+@media(max-width:700px){.ahero{min-height:720px;align-items:flex-end;padding-bottom:40px}.ahero .ahbg img{object-position:50% 0}.ahero:after{background:linear-gradient(180deg,rgba(5,22,35,.2) 0,rgba(5,22,35,.25) 45%,rgba(5,22,35,.9) 78%,var(--bg))}}
