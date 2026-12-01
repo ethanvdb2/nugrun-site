@@ -108,7 +108,7 @@ h2:after{content:"";display:block;width:44px;height:3px;background:var(--gold);m
 /* ticker */
 .ticker{overflow:hidden;border-block:1px solid var(--line);background:#051623;white-space:nowrap}
 .ticker div{display:inline-flex;animation:tick 40s linear infinite}
-.ticker span{padding:16px 28px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;color:var(--mut)}.ticker span:nth-child(even){color:var(--gold)}
+.ticker span{padding:16px 28px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;color:var(--mut)}.ticker span.g{color:var(--gold)}
 @keyframes tick{to{transform:translateX(-50%)}}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
