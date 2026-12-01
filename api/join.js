@@ -34,7 +34,7 @@ export default async function handler(req, res) {
   try {
     if (process.env.WIX_API_KEY && process.env.WIX_SITE_ID) await wixJoin(row);
     else if (process.env.JOIN_WEBHOOK_URL) {
-      const r = await fetch(process.env.JOIN_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(row) });
+      const r = await fetch(process.env.JOIN_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(process.env.JOIN_WEBHOOK_SECRET ? { ...row, secret: process.env.JOIN_WEBHOOK_SECRET } : row) });
       if (!r.ok) throw new Error('webhook ' + r.status);
     } else console.log('JOIN (no destination configured)', row);
   } catch (e) {
