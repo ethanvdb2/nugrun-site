@@ -722,3 +722,15 @@ p.hand{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.6;margin-top:6px}
 .soonband:after{background:linear-gradient(180deg,rgba(5,22,35,.88) 0,rgba(5,22,35,.55) 28%,rgba(5,22,35,.5) 65%,rgba(5,22,35,.92) 100%),radial-gradient(60% 50% at 50% 30%,transparent,rgba(5,22,35,.3))}
 .soonband:before{filter:saturate(.9) brightness(1.05)}
 @media(max-width:700px){.soonband:before{background-size:cover!important;background-position:50% 20%!important}}
+/* Testing: white batch finder so the navy cards pop */
+.fyb{background:#fff;color:#051623;padding:clamp(48px,6vw,84px) 0 clamp(64px,8vw,110px);margin-top:-1px}
+.fyb h2{color:#051623}
+.fyb .tools input{background:#fff;color:#051623;border:1px solid #b9c4cd;box-shadow:0 1px 0 rgba(5,22,35,.04)}
+.fyb .tools input::placeholder{color:#6c7b88}
+.fyb .tools input:focus{border-color:var(--grn2);outline:2px solid rgba(109,127,63,.25)}
+.fyb .chips button,.fyb .chip{background:#fff;color:#1c2f3d;border:1px solid #b9c4cd}
+.fyb .chips button:hover,.fyb .chip:hover{border-color:var(--grn2);color:#051623}
+.fyb .chips .on,.fyb .chips [aria-pressed="true"],.fyb .chip.on{background:var(--grn);color:#fff;border-color:var(--grn)}
+.fyb .count{color:#4c5c69}
+.fyb .btn.ghost{color:#051623;border-color:#8fa0ae}
+.fyb .grid>*{box-shadow:0 14px 30px -18px rgba(5,22,35,.55)}
