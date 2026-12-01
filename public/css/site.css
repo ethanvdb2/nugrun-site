@@ -643,3 +643,7 @@ body.navlock{overflow:hidden}
 .jlbad .b3{left:22%;bottom:4%;width:clamp(180px,17vw,260px);transform:rotate(3deg);opacity:.5}
 .jlbad .b4{right:5%;bottom:5%;width:clamp(100px,10vw,150px);transform:rotate(8deg);opacity:.55}
 @media(max-width:700px){.jl{padding-bottom:150px!important}.jlbad .b1{left:auto;right:-6%;top:1%;width:190px;opacity:.45}.jlbad .b2{left:3%;bottom:3%;width:110px}.jlbad .b3{display:block;left:34%;bottom:3%;width:170px}.jlbad .b4{right:3%;bottom:4%;width:90px}}
+/* Just landed v2: steel blue */
+.jl{background:linear-gradient(180deg,#46647a,#3a566a)!important}
+.jl .eyebrow{color:#dbe9f4}
+.jl .mut{color:#dfe9f0}
