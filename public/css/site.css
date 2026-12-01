@@ -368,3 +368,4 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .mt .tp{color:var(--mut)}.mt .tp b{color:var(--gold2);font-size:.95rem}
 .mt .info{margin:12px 0 0;display:grid;gap:8px}.mt .info div{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline}
 .mt .info dt{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}.mt .info dd{margin:0;font-size:.88rem;line-height:1.35;color:var(--fg)}
+.mt.soon{display:flex;flex-direction:column}.mt.soon .cap{flex:1}.mt.soon .stat{margin-top:auto}.mt.soon .info{margin-bottom:14px}
