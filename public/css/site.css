@@ -465,3 +465,23 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .join input[type=checkbox],form input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#d4af37}
 .sh .sw,.mt .ty,.vr .fb,.lab small,.vr .st small{font-size:.74rem}
 }
+/* testing: compact batch cards with a Full details drawer */
+#batches{align-items:start}
+.lab{gap:12px}
+.lab .pot{grid-template-columns:1fr 1fr;gap:6px 10px}
+.lab .pot .hl{grid-column:1/-1;padding:10px 2px}
+.lab .pot>div:not(.hl){padding:10px 12px}
+.lab .pot>div:not(.hl) b{font-size:1.2rem}
+.lab .taste{font-size:1rem;color:var(--mut)}
+.lab .by{margin:-6px 0 0}
+.lab .more{border-top:1px dashed var(--line);padding-top:4px}
+.lab .more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lab .more summary::-webkit-details-marker{display:none}
+.lab .more summary i{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s;margin-right:4px}
+.lab .more[open] summary i{transform:rotate(-135deg)}
+.lab .more summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.lab .mbody{display:grid;gap:12px;padding-bottom:6px}
+.lab .mbody .lin{margin:0}
+.lab .mbody .tl{margin:0}
+.lab .more{margin:0}
+.lab:hover{text-decoration:none}
