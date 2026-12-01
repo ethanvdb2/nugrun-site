@@ -41,7 +41,7 @@ function j(u){return fetch(u).then(function(r){return r.json()})}
 function chips(el,vals,cb,all){var cur='';el.innerHTML=[all].concat(vals).map(function(v,i){return'<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-v="'+(i===0?'':esc(v))+'">'+esc(v)+'</button>'}).join('');
 el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$$('.chip',el).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cur=b.getAttribute('data-v');cb(cur)}}
 function uniq(a){return a.filter(function(v,i,x){return v&&x.indexOf(v)===i})}
-var ST={};var tg=$('#batches');if(tg)Promise.all([j('/data/batches.json'),j('/data/strain-types.json').catch(function(){return{}})]).then(function(R){ST=R[1]||{};var B=R[0];
+var ST={};var tg=$('#batches');if(tg)Promise.all([j('/data/batches.json'),j('/data/strain-types.json').catch(function(){return{}})]).then(function(R){ST=R[1]||{};var B=R[0];B.forEach(function(b){if(/live resin/i.test(b.type))b.type='Live Resin'});
 var q=$('#q'),c=$('#count'),lim=24,mb=$('#more'),ty='';
 chips($('#chips'),uniq(B.map(function(b){return b.type})),function(v){ty=v;lim=24;render()},'All types');
 function row(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''}
