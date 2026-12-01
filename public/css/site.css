@@ -463,4 +463,10 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .gstrip{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(20px,3vw,36px)}
 .gstrip h2{margin-top:8px}
 .gstrip figcaption i{font-style:normal;color:var(--fg);opacity:.75;margin-right:10px;letter-spacing:.1em}
-.gstrip+.splash.teal{padding-top:clamp(28px,4vw,52px)}
+/* gstrip on the cream band */
+.gstrip.lightband{padding-block:clamp(56px,7vw,96px)}
+.gstrip.lightband h2{color:#051623}.gstrip.lightband h2:after{background:#051623}.gstrip.lightband .eyebrow{color:#7a6420}
+.gstrip.lightband figure{background:#dcd8cf;box-shadow:0 26px 50px -30px rgba(5,22,35,.55)}
+.gstrip.lightband figure:after{background:linear-gradient(180deg,transparent 50%,rgba(5,22,35,.78))}
+.gstrip.lightband figcaption{color:var(--gold2)}
+.gstrip.lightband+.splash.teal{padding-top:clamp(56px,7vw,96px)}
