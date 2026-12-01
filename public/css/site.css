@@ -357,7 +357,6 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 
 /* next drops: cultivator logo tiles */
 .mt .mark{display:grid;place-items:center;aspect-ratio:4/3;position:relative;overflow:hidden;background:#0b0b0b}
-.mt .mark:after{content:"";position:absolute;inset:0;background:url(/img/swirl.svg) center/150% no-repeat;opacity:.02;pointer-events:none}
 .mt .mark img{width:58%;aspect-ratio:auto;object-fit:contain}
 .mt .mark.m-feno{background:radial-gradient(110% 90% at 50% 0%,#1d1d1d,#000 70%)}
 .mt .mark.m-verdant{background:radial-gradient(110% 90% at 50% 0%,#0f9a55,#028041 45%,#04552c)}.mt .mark.m-verdant img{width:30%}
@@ -388,3 +387,8 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .mt .ty-indica{background:rgba(143,120,224,.15);color:#b3a2f0;border-color:rgba(143,120,224,.4)}
 .mt .ty-sativa{background:rgba(224,96,74,.14);color:#f08c7a;border-color:rgba(224,96,74,.4)}
 .mt .ty i{display:none}
+
+.sh .sw{display:none;order:3;font-size:.68rem;letter-spacing:.14em;color:var(--mut)}
+@media(max-width:700px){.sh .sw{display:inline;animation:nudge 1.6s ease-in-out 3}.sh:after{order:2}}
+@keyframes nudge{50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.sh .sw{animation:none}}
