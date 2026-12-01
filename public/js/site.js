@@ -11,8 +11,28 @@ var m=$('.menu'),n=$('.nav');if(m)m.onclick=function(){var o=n.classList.toggle(
 /* reveal */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.reveal').forEach(function(el){io.observe(el)})}else $$('.reveal').forEach(function(el){el.classList.add('in')});
 
+/* Google Sheet data (published CSV). Falls back to /data/*.json if the sheet is empty, slow or unreachable. */
+var SHEET={strains:'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjploNEWcUbtJQwq8p5hSeMbLwlT5fJSIoKvMZl4hGIPmLW0F_9DcyNyiaj3PctaDvAGB57Oz9rjeb/pub?gid=1076680511&single=true&output=csv',drops:'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjploNEWcUbtJQwq8p5hSeMbLwlT5fJSIoKvMZl4hGIPmLW0F_9DcyNyiaj3PctaDvAGB57Oz9rjeb/pub?gid=521430585&single=true&output=csv'};
+function csvObjs(t){var rows=[],r=[],c='',q=false,i,ch;t=String(t).replace(/^﻿/,'');
+for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';rows.push(r);r=[]}else c+=ch}
+if(c!==''||r.length){r.push(c);rows.push(r)}
+if(!rows.length)return[];var h=rows[0].map(function(x){return x.trim().toLowerCase()});
+return rows.slice(1).filter(function(x){return x.some(function(v){return v.trim()})}).map(function(x){var o={};h.forEach(function(k,n){if(k)o[k]=(x[n]||'').trim()});return o})}
+function sheetData(url,fb,fix){if(!url)return j(fb);var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},6000);
+return fetch(url,{signal:ac.signal}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){clearTimeout(tm);var o=fix(csvObjs(t));if(!o)throw 0;return o}).catch(function(){clearTimeout(tm);return j(fb)})}
+function fixStrains(R){var L=R.filter(function(x){return x.name}).map(function(x){x.status=(x.status||'').toLowerCase();x.id=x.id||x.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!x.image)x.image='/img/drops/'+x.id+'.webp';x.type=(x.type||'').toLowerCase();return x});return L.length?L:null}
+function parseD(v){var m,d;v=String(v||'').trim();if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))d=Date.UTC(+m[3],m[1]-1,+m[2]);else if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))d=Date.UTC(+m[1],m[2]-1,+m[3]);else{d=Date.parse(v+' UTC');}return isNaN(d)?null:d}
+function monOf(t){var d=new Date(t),w=(d.getUTCDay()+6)%7;return t-w*864e5}
+function fmtMD(t){var d=new Date(t);return (d.getUTCMonth()+1)+'.'+d.getUTCDate()}
+function fixDrops(R){var rows=R.map(function(x){x._w=parseD(x.date);if(x._w!==null)x._w=monOf(x._w);return x}).filter(function(x){return x._w!==null&&x.strain&&x.store});if(!rows.length)return null;
+var wk=Math.max.apply(null,rows.map(function(x){return x._w})),by={},stores=[];
+rows.filter(function(x){return x._w===wk}).forEach(function(x){var k=x.store+'|'+x.city;if(!by[k]){by[k]={store:x.store,city:x.city||'',items:[]};stores.push(by[k])}by[k].items.push({partner:x.partner||'',strain:x.strain,format:x.format||''})});
+return{label:fmtMD(wk)+' – '+fmtMD(wk+6*864e5),stores:stores}}
+var DP=null;function getD(){return DP||(DP=sheetData(SHEET.drops,'/data/drops.json',fixDrops))}
+
 /* menu-image rails (home + vault) */
-var SP=null;function getS(){return SP||(SP=j('/data/strains.json').then(function(L){var by={};L.forEach(function(s){by[normk(s.name)]=s});window.__sm=by;return L}))}
+var SP=null;function getS(){return SP||(SP=sheetData(SHEET.strains,'/data/strains.json',fixStrains).then(function(L){var by={};L.forEach(function(s){by[normk(s.name)]=s});window.__sm=by;return L}))}
 function normk(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
 var rails=[$('#landed'),$('#soon')].filter(Boolean);
 if(rails.length)getS().then(function(L){
@@ -72,9 +92,9 @@ tg.innerHTML=r.slice(0,lim).map(card).join('')||'<p class="mut">No batches match
 q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};var h=location.hash.slice(1);if(h)q.value=decodeURIComponent(h);render()});
 /* home: featured batches + drop teaser */
 var fe=$('#featured');if(fe)Promise.all([j('/data/batches.json'),j('/data/strain-types.json').catch(function(){return{}})]).then(function(R){var B=R[0],T=R[1]||{};function dm(n){var d=T[String(n).toUpperCase()]||'h';return d==='i'?['Indica','t-indica']:d==='s'?['Sativa','t-sativa']:['Hybrid','t-hybrid']}fe.innerHTML=B.slice(0,3).map(function(b){var d=dm(b.name);return'<a class="card mini lab-mini '+d[1]+'" href="/testing#'+encodeURIComponent(b.batch)+'" style="text-decoration:none"><span class="pill"><i class="dot"></i>'+d[0]+' · '+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><div class="t"><span>Total terpenes</span><b>'+esc(b.totalTerps)+'</b></div><div class="t"><span>Total cannabinoids</span><b>'+esc(b.total)+'</b></div><div class="t"><span>Cultivated by</span><span>'+esc(b.cultivator||'—')+'</span></div><div class="t"><span>Batch</span><span>'+esc(b.batch)+'</span></div></a>'}).join('')});
-var tz=$('#tz');if(tz)j('/data/drops.json').then(function(D){var s={};D.stores.forEach(function(x){x.items.forEach(function(i){s[i.strain]=1})});tz.textContent='Latest drop list: '+D.label;$('#tz2').textContent=Object.keys(s).length+' strains across '+D.stores.length+' dispensaries this week.'});
+var tz=$('#tz');if(tz)getD().then(function(D){var s={};D.stores.forEach(function(x){x.items.forEach(function(i){s[i.strain]=1})});tz.textContent='Latest drop list: '+D.label;$('#tz2').textContent=Object.keys(s).length+' strains across '+D.stores.length+' dispensaries this week.'});
 /* drops */
-var vg=$('#vault');if(vg)Promise.all([j('/data/drops.json'),getS().catch(function(){return[]})]).then(function(R){var D=R[0];
+var vg=$('#vault');if(vg)Promise.all([getD(),getS().catch(function(){return[]})]).then(function(R){var D=R[0];
 $('#dlabel').textContent=D.label;
 var PAR={'Verdant':'x Verdant','SR':'x Sonoran Roots','CULT':'x CULT','':'nugrun. original'};
 var S={},T=D.stores.map(function(st){return{store:st.store,city:st.city,items:st.items}});
