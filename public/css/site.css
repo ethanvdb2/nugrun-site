@@ -712,22 +712,13 @@ body.navlock{overflow:hidden}
 .hand{font-family:"Rock Salt",cursive!important;font-weight:400!important;color:var(--gold2)!important;letter-spacing:.01em;text-transform:none!important}
 .eyebrow.hand{font-size:1.05rem;letter-spacing:.02em}
 p.hand{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.6;margin-top:6px}
-/* Coming soon: sealed cap on deep navy */
-.soonband{background:linear-gradient(180deg,#0a2236 0,#06192a 60%,#051623 100%)!important}
-.soonband:before{content:""!important;display:block!important;position:absolute!important;z-index:-1;inset:0 0 auto 0!important;left:0!important;bottom:auto!important;width:100%!important;height:min(70vw,720px)!important;aspect-ratio:auto!important;background:url(/img/testing-hero.webp) 50% 0/cover no-repeat!important;opacity:.75!important;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 35%,transparent 100%)!important;-webkit-mask-composite:source-over;mask-composite:add;transform:none!important}
-.soonband .eyebrow{color:var(--gold)}.soonband .mut{color:#b9c8d6}
-@media(max-width:700px){.soonband:before{height:520px!important;background-position:50% 0!important;opacity:.6!important}}
-.soonband:before{-webkit-mask-image:linear-gradient(180deg,#000 28%,transparent 74%)!important;mask-image:linear-gradient(180deg,#000 28%,transparent 74%)!important}
-/* Coming soon: white studio band, resin pouring into the AIO */
-.soonband{background:#fff!important;color:#051623}
-.soonband:before{content:""!important;display:block!important;position:absolute!important;z-index:-1;top:0!important;bottom:auto!important;left:auto!important;right:max(2%,calc((100vw - 1200px)/2 + 40px))!important;width:min(46vw,560px)!important;height:min(46vw,560px)!important;aspect-ratio:1/1!important;background:url(/img/soon-pour.webp) 50% 0/contain no-repeat!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important}
-.soonband h2{color:#051623}
-.soonband .eyebrow{color:#6b5410}
-.soonband .mut{color:#3b4a57}
-@media(max-width:700px){.soonband:before{right:-14%!important;width:360px!important;height:360px!important;opacity:.9!important}}
-.soonband{padding-top:calc(clamp(56px,8vw,110px) + 70px)!important}
-.soonband:before{width:min(40vw,500px)!important;height:min(26vw,330px)!important;background-size:min(40vw,500px) auto!important;background-position:50% 0!important;right:max(3%,calc((100vw - 1200px)/2 + 90px))!important}
-.soonband .mt b,.soonband .mt h3{color:var(--fg)!important}
-@media(max-width:700px){.soonband{padding-top:calc(56px + 120px)!important}.soonband:before{width:300px!important;height:230px!important;background-size:300px auto!important;right:-2%!important;opacity:1!important}}
-.soonband .sh{color:#6b5410!important}.soonband .sh:after,.soonband .sh:before{background:rgba(5,22,35,.25)!important}
-.soonband .sgrp .swp,.soonband .swipe,.soonband [class*="swipe"]{color:#5b6b78!important}
+/* Coming soon: the grow, down the aisle, under navy */
+.soonband{background:#051623!important;padding-top:clamp(56px,8vw,110px)!important}
+.soonband:before{content:""!important;display:block!important;position:absolute!important;z-index:-2;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;background:url(/img/soon-grow.webp) 50% 40%/cover no-repeat!important;opacity:1!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important;filter:saturate(.8)}
+.soonband:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,22,35,.9) 0,rgba(5,22,35,.74) 30%,rgba(5,22,35,.82) 70%,#051623 100%),radial-gradient(60% 50% at 50% 30%,transparent,rgba(5,22,35,.35))}
+.soonband h2{color:var(--fg)}.soonband .eyebrow{color:var(--gold)}.soonband .mut{color:#b9c8d6}
+.soonband .sh{color:var(--gold)}
+@media(max-width:700px){.soonband:before{background-image:url(/img/soon-grow-m.webp)!important;background-position:50% 0!important;background-size:auto 640px!important;background-repeat:no-repeat!important}}
+.soonband:after{background:linear-gradient(180deg,rgba(5,22,35,.88) 0,rgba(5,22,35,.55) 28%,rgba(5,22,35,.5) 65%,rgba(5,22,35,.92) 100%),radial-gradient(60% 50% at 50% 30%,transparent,rgba(5,22,35,.3))}
+.soonband:before{filter:saturate(.9) brightness(1.05)}
+@media(max-width:700px){.soonband:before{background-size:cover!important;background-position:50% 20%!important}}
