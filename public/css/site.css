@@ -489,3 +489,16 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .lab .btn{margin-top:4px}
 .lab .more{margin-top:2px}
 .lab .more summary span{font-size:.78rem}
+/* testing cards: calm and flat. No swirl, no colored bar; strain color only on the small dot */
+.lab:before,.lab:after{display:none}
+.lab{background:#0a2236;border:1px solid var(--line);box-shadow:none}
+.lab:hover{transform:none;border-color:rgba(212,175,55,.5);box-shadow:none}
+.lab .pill{background:transparent;color:var(--mut);padding:0;border:0;letter-spacing:.14em}
+.lab .bn{border:0;padding:0;color:var(--mut)}
+.lab h3{letter-spacing:0}
+.lab .pot .hl{border-top:0;border-bottom:1px solid var(--line);padding:6px 0 12px}
+.lab .more{border-top:0;border-top:1px solid var(--line)}
+.lab .btn{background:transparent;color:var(--fg);border:1.5px solid rgba(212,175,55,.55)}
+.lab .btn:hover{background:var(--gold);color:#051623;transform:none}
+.lab .more summary{color:var(--mut)}
+.lab .more summary:hover{color:var(--fg)}
