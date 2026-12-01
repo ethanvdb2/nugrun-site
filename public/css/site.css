@@ -659,3 +659,13 @@ body.navlock{overflow:hidden}
 .jlpat p.r2{color:rgba(240,194,77,.13)}
 .jl{padding-bottom:clamp(70px,8vw,120px)!important}
 @media(max-width:700px){.jl{padding-bottom:70px!important}}
+/* Just landed: single statement, fewer/larger rows, staggered */
+.jlpat p.r1,.jlpat p.r2{color:rgba(255,255,255,.075);font-size:clamp(2.6rem,6vw,5.6rem)}
+.jlpat{justify-content:space-between;padding:4% 0}
+.jlpat p{font-size:clamp(3.2rem,7.4vw,6.8rem);line-height:1.25}
+.jlpat p:nth-child(1){transform:translateX(-4%)}
+.jlpat p:nth-child(2){transform:translateX(-26%);color:rgba(255,255,255,.05)}
+.jlpat p:nth-child(3){transform:translateX(-12%)}
+.jlpat p:nth-child(4){transform:translateX(-34%);color:rgba(255,255,255,.05)}
+.jlpat p:nth-child(5){transform:translateX(-18%)}
+.jlpat p:nth-child(6){transform:translateX(-40%);color:rgba(255,255,255,.05)}
