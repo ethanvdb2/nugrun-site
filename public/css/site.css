@@ -653,3 +653,9 @@ body.navlock{overflow:hidden}
 .soonband .bgvid{display:none}
 .soonband .eyebrow{color:#dbe9f4}.soonband .mut{color:#dfe9f0}
 .soonband .btn.ghost{border-color:rgba(255,255,255,.5)}
+/* Just landed: badges removed, varied statement rows */
+.jlbad{display:none}
+.jlpat p.r1{color:rgba(255,255,255,.05);font-size:clamp(2rem,4.6vw,4.2rem)}
+.jlpat p.r2{color:rgba(240,194,77,.13)}
+.jl{padding-bottom:clamp(70px,8vw,120px)!important}
+@media(max-width:700px){.jl{padding-bottom:70px!important}}
