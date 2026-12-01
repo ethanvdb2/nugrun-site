@@ -485,3 +485,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .lab .mbody .tl{margin:0}
 .lab .more{margin:0}
 .lab:hover{text-decoration:none}
+/* testing: fully collapsed by default */
+.lab .btn{margin-top:4px}
+.lab .more{margin-top:2px}
+.lab .more summary span{font-size:.78rem}

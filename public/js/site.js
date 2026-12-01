@@ -51,18 +51,19 @@ function pf(s){return parseFloat(String(s).replace('%',''))||0}
 function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
 return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><div class="lt"><span class="pill"><i class="dot"></i>'+dlab(b.name)+' · '+esc(b.type)+'</span><span class="bn">'+esc(b.batch)+'</span></div><h3>'+esc(b.name)+'</h3>'
++'<div class="pot"><div class="hl"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div></div>'
++'<div class="terp"><div class="bar" role="img" aria-label="Top terpenes">'+segs.map(function(s){return'<span class="s'+s.i+'" style="width:'+s.w.toFixed(1)+'%"></span>'}).join('')+(oth>0?'<span class="so" style="width:'+oth.toFixed(1)+'%"></span>':'')+'</div></div>'
++'<a class="btn" href="'+esc(b.coa)+'" target="_blank" rel="noopener">View lab analysis <span aria-hidden="true">↗</span></a>'
++'<details class="more"><summary><span>More about this batch</span><i aria-hidden="true"></i></summary><div class="mbody">'
 +'<p class="by">'+(b.cultivator?'Cultivated by <b>'+esc(b.cultivator)+'</b>':'')+'</p>'
 +(b.taste?'<p class="taste">“'+esc(b.taste)+'”</p>':'')
-+'<div class="pot"><div class="hl"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div><div><b>'+esc(b.thc)+'</b><small>THC</small></div><div><b>'+esc(b.total)+'</b><small>Total cannabinoids</small></div></div>'
-+'<div class="terp"><div class="bar" role="img" aria-label="Top terpenes">'+segs.map(function(s){return'<span class="s'+s.i+'" style="width:'+s.w.toFixed(1)+'%"></span>'}).join('')+(oth>0?'<span class="so" style="width:'+oth.toFixed(1)+'%"></span>':'')+'</div></div>'
-+'<details class="more"><summary><span>Full details</span><i aria-hidden="true"></i></summary><div class="mbody">'
++'<div class="pot"><div><b>'+esc(b.thc)+'</b><small>THC</small></div><div><b>'+esc(b.total)+'</b><small>Total cannabinoids</small></div></div>'
 +(b.lineage?'<p class="lin"><small>Lineage</small>'+esc(b.lineage)+'</p>':'')
 +'<p class="lin"><small>Genetics by</small>'+esc(b.genetics||'Unknown')+'</p>'
 +(b.effect?'<p class="lin"><small>Effect</small>'+esc(b.effect)+'</p>':'')
 +'<p class="lin"><small>Cannabinoids</small>Δ9 '+esc(b.d9)+' · THCa '+esc(b.thca)+'</p>'
 +'<ul class="tl">'+segs.map(function(s){return'<li class="s'+s.i+'"><span>'+esc(s.n)+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul>'
-+'<div class="dts"><span>Harvested <b>'+esc(b.harvest)+'</b></span><span>Manufactured <b>'+esc(b.made)+'</b></span></div></div></details>'
-+'<a class="btn" href="'+esc(b.coa)+'" target="_blank" rel="noopener">View lab analysis <span aria-hidden="true">↗</span></a></article>'}
++'<div class="dts"><span>Harvested <b>'+esc(b.harvest)+'</b></span><span>Manufactured <b>'+esc(b.made)+'</b></span></div></div></details></article>'}
 function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!s||(function(h){return h.indexOf(s)>-1||h.replace(/[^a-z0-9]/g,'').indexOf(s.replace(/[^a-z0-9]/g,''))>-1})((b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase()))});
 c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;
 tg.innerHTML=r.slice(0,lim).map(card).join('')||'<p class="mut">No batches match that search.</p>'}
