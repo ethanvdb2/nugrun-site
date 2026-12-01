@@ -48,11 +48,13 @@ function row(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''}
 function tcls(t,n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'t-indica':d==='s'?'t-sativa':'t-hybrid'}
 function dlab(n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'Indica':d==='s'?'Sativa':'Hybrid'}
 function pf(s){return parseFloat(String(s).replace('%',''))||0}
-function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
+function tk(n){var k=String(n).toLowerCase();return k.indexOf('caryo')>-1?'car':k.indexOf('limon')>-1?'lim':k.indexOf('myrc')>-1?'myr':k.indexOf('linal')>-1?'lin':k.indexOf('humul')>-1?'hum':k.indexOf('pinene')>-1?'pin':k.indexOf('terpinolene')>-1?'tpo':k.indexOf('ocimene')>-1?'oci':k.indexOf('terpinene')>-1?'tpe':k.indexOf('guaiol')>-1?'gua':'oth'}
+function tnm(n){return String(n).replace(/^D,L-/,'').replace(/^trans-beta-/i,'').replace(/^[α-ωβ]-/,'').replace(/^./,function(m){return m.toUpperCase()})}
+function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i,k:tk(p.n)}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
 return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><div class="lt"><span class="pill"><i class="dot"></i>'+dlab(b.name)+' · '+esc(b.type)+'</span><span class="bn">'+esc(b.batch)+'</span></div><h3>'+esc(b.name)+'</h3>'
 +'<div class="pot"><div class="hl"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div></div>'
-+'<div class="terp"><div class="bar" role="img" aria-label="Top terpenes">'+segs.map(function(s){return'<span class="s'+s.i+'" style="width:'+s.w.toFixed(1)+'%"></span>'}).join('')+(oth>0?'<span class="so" style="width:'+oth.toFixed(1)+'%"></span>':'')+'</div></div>'
++'<div class="terp"><div class="bar" role="img" aria-label="Top terpenes">'+segs.map(function(s){return'<span class="tp-'+s.k+'" style="width:'+s.w.toFixed(1)+'%"></span>'}).join('')+(oth>0?'<span class="so" style="width:'+oth.toFixed(1)+'%"></span>':'')+'</div><ul class="top3">'+segs.slice(0,3).map(function(s){return'<li class="tp-'+s.k+'"><span>'+esc(tnm(s.n))+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul></div>'
 +'<a class="btn" href="'+esc(b.coa)+'" target="_blank" rel="noopener">View lab analysis <span aria-hidden="true">↗</span></a>'
 +'<details class="more"><summary><span>More about this batch</span><i aria-hidden="true"></i></summary><div class="mbody">'
 +'<p class="by">'+(b.cultivator?'Cultivated by <b>'+esc(b.cultivator)+'</b>':'')+'</p>'
@@ -62,7 +64,7 @@ return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><div
 +'<p class="lin"><small>Genetics by</small>'+esc(b.genetics||'Unknown')+'</p>'
 +(b.effect?'<p class="lin"><small>Effect</small>'+esc(b.effect)+'</p>':'')
 +'<p class="lin"><small>Cannabinoids</small>Δ9 '+esc(b.d9)+' · THCa '+esc(b.thca)+'</p>'
-+'<ul class="tl">'+segs.map(function(s){return'<li class="s'+s.i+'"><span>'+esc(s.n)+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul>'
++'<ul class="tl">'+segs.map(function(s){return'<li class="tp-'+s.k+'"><span>'+esc(s.n)+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul>'
 +'<div class="dts"><span>Harvested <b>'+esc(b.harvest)+'</b></span><span>Manufactured <b>'+esc(b.made)+'</b></span></div></div></details></article>'}
 function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!s||(function(h){return h.indexOf(s)>-1||h.replace(/[^a-z0-9]/g,'').indexOf(s.replace(/[^a-z0-9]/g,''))>-1})((b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase()))});
 c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;

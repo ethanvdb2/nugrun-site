@@ -1,7 +1,7 @@
 @font-face{font-family:"Mangueira";src:url(/fonts/mangueira-alt-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Mangueira";src:url(/fonts/mangueira-alt-heavy.woff) format("woff");font-weight:800;font-display:swap}
 @font-face{font-family:"Nebula";src:url(/fonts/br-nebula-black.woff2) format("woff2");font-weight:900;font-display:swap}
-:root{--ind:#a897cf;--hyb:#8fb585;--sat:#e6785a;--bg:#051623;--bg2:#0a2236;--card:#0d2a41;--line:#1b3d58;--fg:#f4f2ee;--mut:#9fb3c4;--gold:#d4af37;--gold2:#f0c24d;--r:18px;--max:1200px;--pad:max(20px,env(safe-area-inset-left))}
+:root{--tp-car:#d9894f;--tp-lim:#e6c04a;--tp-myr:#8fae6a;--tp-lin:#9aa3dc;--tp-hum:#c8ae86;--tp-pin:#5fa9a3;--tp-tpo:#7db3dd;--tp-oci:#7fcfae;--tp-tpe:#b8b26a;--tp-gua:#a98562;--tp-oth:#8a9fb2;--ind:#a897cf;--hyb:#8fb585;--sat:#e6785a;--bg:#051623;--bg2:#0a2236;--card:#0d2a41;--line:#1b3d58;--fg:#f4f2ee;--mut:#9fb3c4;--gold:#d4af37;--gold2:#f0c24d;--r:18px;--max:1200px;--pad:max(20px,env(safe-area-inset-left))}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 "Mangueira",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}a{color:inherit}
@@ -528,3 +528,13 @@ body.navlock{overflow:hidden}
 .nav a:not(.navcta):before{width:2.2rem;flex:none;transform:none;font-size:.7rem}
 .nav{background:radial-gradient(120% 50% at 100% 0,rgba(212,175,55,.06),transparent 60%),#051623}
 }
+
+/* Terpene palette (tokens in :root) */
+.lab .bar{gap:2px}
+.lab [class*="tp-"]{--c:var(--tp-oth)}
+.lab .tp-car{--c:var(--tp-car)}.lab .tp-lim{--c:var(--tp-lim)}.lab .tp-myr{--c:var(--tp-myr)}.lab .tp-lin{--c:var(--tp-lin)}.lab .tp-hum{--c:var(--tp-hum)}.lab .tp-pin{--c:var(--tp-pin)}.lab .tp-tpo{--c:var(--tp-tpo)}.lab .tp-oci{--c:var(--tp-oci)}.lab .tp-tpe{--c:var(--tp-tpe)}.lab .tp-gua{--c:var(--tp-gua)}
+.lab .bar [class*="tp-"]{background:var(--c)}
+.lab .top3{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:6px}
+.lab .top3 li{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;align-items:center;color:var(--fg)}
+.lab .top3 li span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:9px}
+.lab .top3 b{font-weight:700;color:var(--mut)}
