@@ -1,6 +1,6 @@
 import os,json
 P="public/"
-NAV=[("Home","/"),("Testing","/testing"),("Product Drops","/product-drops"),("About Us","/about-us"),("Find Us","/find-us")]
+NAV=[("Home","/"),("Testing","/testing"),("Drops","/product-drops"),("About Us","/about-us"),("Find Us","/find-us")]
 SITE="https://www.nugrunextracts.com"
 def page(slug,title,desc,body,og="/img/og-share.jpg"):
     cur="/"+slug if slug!="index" else "/"

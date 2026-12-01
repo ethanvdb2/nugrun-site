@@ -156,7 +156,7 @@ h2:after{content:"";display:block;width:44px;height:3px;background:var(--gold);m
 .mrail{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 @media(max-width:700px){.mrail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);padding-bottom:8px;scrollbar-width:none}.mrail::-webkit-scrollbar{display:none}.mrail .mt{flex:0 0 72%;scroll-snap-align:start}}
 .mt{position:relative;display:block;text-decoration:none;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
-a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(212,175,55,.4)}
+a.mt:hover,.mt.landed:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(212,175,55,.4)}
 .mt img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .mt .flag{position:absolute;top:12px;left:12px;background:var(--gold);color:#051623;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
 .mt.rich .flag{background:rgba(5,22,35,.8);color:var(--gold);border:1px solid var(--gold);backdrop-filter:blur(6px)}
