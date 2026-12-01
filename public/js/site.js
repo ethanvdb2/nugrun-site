@@ -18,8 +18,8 @@ var rails=[$('#landed'),$('#soon')].filter(Boolean);
 if(rails.length)getS().then(function(L){
 function tile(d,i,soon){var meta=esc(d.line)+(d.cultivator?' · '+esc(d.cultivator):'')+(d.exclusive?' · '+esc(d.exclusive):'');
 var LGO={'FENO':'feno-wordmark-white','Verdant':'verdant-white','Sonoran Roots':'sonoran-roots-badge'},lg=soon&&LGO[d.cultivator],
-st=soon&&d.type?'<div class="stat"><span class="ty ty-'+esc(d.type)+'"><i></i>'+(d.type==='indica'?'Indica':d.type==='sativa'?'Sativa':'Hybrid')+'</span>'+(d.terps?'<span class="tp"><b>'+esc(d.terps)+'%</b> terpenes</span>':'')+'</div>':'',
-inner=(lg?'<span class="mark m-'+esc(d.cultivator.toLowerCase().replace(/ /g,''))+'"><img src="/img/collabs/'+lg+'.png" alt="'+esc(d.cultivator)+'" loading="lazy"></span>':'<img src="'+esc(d.image)+'" alt="'+esc(d.name+' '+d.line)+'" loading="lazy" width="720" height="720">')+'<span class="flag">'+(soon?(i===0?'Next up':'Coming soon'):'Just landed')+'</span><div class="cap"><b>'+esc(d.name)+'</b><small>'+meta+'</small>'+st+'</div>';
+inf=soon&&(d.cross||d.flavor)?'<dl class="info">'+(d.cross?'<div><dt>Cross</dt><dd>'+esc(d.cross)+'</dd></div>':'')+(d.flavor?'<div><dt>Flavor</dt><dd>'+esc(d.flavor)+'</dd></div>':'')+'</dl>':'',st=soon&&d.type?'<div class="stat"><span class="ty ty-'+esc(d.type)+'"><i></i>'+(d.type==='indica'?'Indica':d.type==='sativa'?'Sativa':'Hybrid')+'</span>'+(d.terps?'<span class="tp"><b>'+esc(d.terps)+'%</b> terpenes</span>':'')+'</div>':'',
+inner=(lg?'<span class="mark m-'+esc(d.cultivator.toLowerCase().replace(/ /g,''))+'"><img src="/img/collabs/'+lg+'.png" alt="'+esc(d.cultivator)+'" loading="lazy"></span>':'<img src="'+esc(d.image)+'" alt="'+esc(d.name+' '+d.line)+'" loading="lazy" width="720" height="720">')+'<span class="flag">'+(soon?(i===0?'Next up':'Coming soon'):'Just landed')+'</span><div class="cap"><b>'+esc(d.name)+'</b><small>'+meta+'</small>'+inf+st+'</div>';
 return soon?'<div class="mt soon">'+inner+'</div>':'<a class="mt" href="/find-us">'+inner+'</a>'}
 var a=$('#landed'),s=$('#soon');
 if(a)a.innerHTML=L.filter(function(d){return d.status==='landed'}).map(function(d,i){return tile(d,i,false)}).join('');

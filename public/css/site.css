@@ -366,3 +366,5 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .mt .ty{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;color:var(--fg)}
 .mt .ty i{width:9px;height:9px;border-radius:50%;background:#4fb477}.mt .ty-indica i{background:#8f78e0}.mt .ty-sativa i{background:#e0604a}
 .mt .tp{color:var(--mut)}.mt .tp b{color:var(--gold2);font-size:.95rem}
+.mt .info{margin:12px 0 0;display:grid;gap:8px}.mt .info div{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline}
+.mt .info dt{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}.mt .info dd{margin:0;font-size:.88rem;line-height:1.35;color:var(--fg)}
