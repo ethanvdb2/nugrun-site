@@ -736,3 +736,5 @@ p.hand{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.6;margin-top:6px}
 .fyb .grid>*{box-shadow:0 14px 30px -18px rgba(5,22,35,.55)}
 
 .vr.stale .rc b{color:var(--mut)}
+
+.mt .flag.cv{left:auto;right:12px}
