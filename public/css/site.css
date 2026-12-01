@@ -441,3 +441,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .spot.vd .vlogo{width:auto;height:54px;margin:0 0 22px;align-self:flex-start;opacity:.95}
 .spot.vd .eyebrow{color:#bff0d2}.spot.vd p{color:#e2f5ea}.spot.vd .stext:after{background:#bff0d2}
 @media(max-width:700px){.spot.vd{grid-template-columns:1fr}.spot.vd .slogo{order:1;min-height:0;aspect-ratio:4/3}.spot.vd .stext{order:2}}
+/* collabs: calm navy so the video is the only photo; join: warm glow */
+.collabs{background:radial-gradient(900px 520px at 85% 8%,rgba(46,125,104,.22),transparent 70%),radial-gradient(800px 500px at 5% 95%,rgba(206,177,79,.08),transparent 70%),linear-gradient(180deg,var(--bg),#071d2e 50%,var(--bg))}
+.join{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(700px 420px at 100% 0,rgba(206,177,79,.14),transparent 65%),linear-gradient(160deg,#0d2f49,#051623)}
+.join:before{content:"";position:absolute;z-index:-1;left:-200px;bottom:-280px;width:620px;aspect-ratio:1;background:#cfe3f2;opacity:.06;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
