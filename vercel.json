@@ -3,11 +3,489 @@
   "trailingSlash": false,
   "outputDirectory": "public",
   "headers": [
-    {"source":"/(fonts|img|brand)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
-    {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}
+    {
+      "source": "/(fonts|img|brand)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
   ],
   "redirects": [
-    {"source":"/shop","destination":"/","permanent":false},
-    {"source":"/privacy-policy","destination":"https://app.termly.io/policy-viewer/policy.html?policyUUID=d150c252-e7b4-4051-a617-06f46bce531e","permanent":false}
+    {
+      "source": "/shop",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "https://app.termly.io/policy-viewer/policy.html?policyUUID=d150c252-e7b4-4051-a617-06f46bce531e",
+      "permanent": false
+    },
+    {
+      "source": "/_files/ugd/508161_43448239106040e283d2be06478767bf.pdf",
+      "destination": "/coa/N176LO-blockberry.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_8c09187012444f8db21fb276d6f22094.pdf",
+      "destination": "/coa/N172LO-blockberry.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_d161d7110f8b4f26950d65ea9fed247e.pdf",
+      "destination": "/coa/N171LO-gmo.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_c771a2d1c69f4bed9a4251dce2a06df0.pdf",
+      "destination": "/coa/N173LO-trop-cherry.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_57bff664732d4fb3a6b220859364870c.pdf",
+      "destination": "/coa/N167LO-black-triangle.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_f93b73235de74bdc8c634733c07de653.pdf",
+      "destination": "/coa/N166LO-hot-mint-sundae.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_c2cdb6559d16432882e4895817db19e4.pdf",
+      "destination": "/coa/N165LO-gmo.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_1428d016af904e24969ec2074d70c118.pdf",
+      "destination": "/coa/N144LO-strawberry-milk.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_766c7f806ac34e69bdeffbe07c818b4b.pdf",
+      "destination": "/coa/N153LO-piescream.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_4289ce7225934bd7a89820788af5c316.pdf",
+      "destination": "/coa/N152LO-gg4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_92687fd255344a5da0091f00b1f32671.pdf",
+      "destination": "/coa/N151LO-sunset-cliffs.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_052ec0d3fe6c446dad36b4f3fe714931.pdf",
+      "destination": "/coa/N150LO-alien-marker.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_7ebab346c7664bcb8ea58ef3f70ba4f0.pdf",
+      "destination": "/coa/N148LO-sour-apple.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_480e2eb1109f46538dec0796f070a72a.pdf",
+      "destination": "/coa/N149LO-animal-mints.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_36d1b3aa8a4e4f8aad8e8ae9a7a22210.pdf",
+      "destination": "/coa/N146LO-layer-cake.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_39eaceaa9fb446e7b0fe9bab614b9189.pdf",
+      "destination": "/coa/N145LO-mimosa.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_1e91cd66f8784eca951215f47a64437b.pdf",
+      "destination": "/coa/N147LO-raskal-berries.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_743db95f065942fd930e56704ba96148.pdf",
+      "destination": "/coa/N140CO-glitter-bomb.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_8eeea66ab97b404380fc73784d7e68cd.pdf",
+      "destination": "/coa/N142LO-dopamine.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_f31aa6d7b56c4daab1634bddca3fb601.pdf",
+      "destination": "/coa/N143LO-928-headband.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_3ff7d9e19e20433c9e8f595e2f5fa150.pdf",
+      "destination": "/coa/N113CO-garlic-rtz.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_818d50238daf4a5faa4625a60a8d1606.pdf",
+      "destination": "/coa/N114CO-cap-junky.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_3da975f5f8a7469587aae83ce3f7785a.pdf",
+      "destination": "/coa/N178CO-high-school-sweetheart.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_31686cda936c4eb1a9ed08e08217f0ba.pdf",
+      "destination": "/coa/N181CO-cookie-fam-sherbet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_c0a77fa489674798b00716184e994aec.pdf",
+      "destination": "/coa/N180CO-og-18.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_0a924f7edac64de68f1499943664f79d.pdf",
+      "destination": "/coa/N177CO-grape-milkshake.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_b2973476964744c1be5be4f6def1e02c.pdf",
+      "destination": "/coa/N182LO-grape-afghani.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_272fca6a99b8481f8cbfa4d276954ca0.pdf",
+      "destination": "/coa/N133LO-insane-pound-cake.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_a26de397f56b42dabc6c03fabcdb9211.pdf",
+      "destination": "/coa/N132LO-hammerland.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_e2b31e975ad54f50b625f75576f31942.pdf",
+      "destination": "/coa/N138CO-trop-cherry.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_3fc962a3249b4ebbbb4dd276b00619d7.pdf",
+      "destination": "/coa/N139CO-zello.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_56a0b46b843845039d36913a754f7add.pdf",
+      "destination": "/coa/N130LO-smackles.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_725d64370426487ebbada0654f2b56d4.pdf",
+      "destination": "/coa/N131LO-bananaconda.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_5f1fa8755fcc40ca83271bce3389ac17.pdf",
+      "destination": "/coa/N129LO-zoda-pop.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_5c5ed40143624373a81b66f5e3e50a60.pdf",
+      "destination": "/coa/N127CO-carbon-apple.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_1910b1dd6d4940148e22617c2acfec06.pdf",
+      "destination": "/coa/N126LO-z-marker.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_fc39531ed5604cf5b84627db0590f856.pdf",
+      "destination": "/coa/N125LO-z-chem.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_863221ab3f814d28a22c96deb150c280.pdf",
+      "destination": "/coa/N124LO-donny-burger.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_eb80e913dfdc4ed3a5d76839d32ffada.pdf",
+      "destination": "/coa/N123LO-lemondary.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_4520405f18264b4b8e4d38c0f7001237.pdf",
+      "destination": "/coa/N120CO-super-lemon-haze.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_46fc29c1450b44ca921476f0ed54c193.pdf",
+      "destination": "/coa/N121LO-fritter-fuel.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_f8f04f28a1d34dd8b060c1e863cca48b.pdf",
+      "destination": "/coa/N119CO-local-skunk.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_14ca12daa02344a6a792225299b6f3d8.pdf",
+      "destination": "/coa/N118CO-gmoo.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_40b1a6ae05c6437fbc408f20759ed80a.pdf",
+      "destination": "/coa/N117CO-duct-tape.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_a2af382cd8714e7bb63adf137cfade84.pdf",
+      "destination": "/coa/N115CO-grape-gas.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_3041aca67f1d4f1fb7dca9e244e01fcd.pdf",
+      "destination": "/coa/N112LO-jenny-kush.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_ac53c482686b44abaf4b709bfcb74dfd.pdf",
+      "destination": "/coa/N111CO-xj-13.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_479ed03bbb754e5dac0e76ef4b1cf4d4.pdf",
+      "destination": "/coa/N110CO-papaya-punch.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_185a072a65fb4f4b822d2d074c9711fc.pdf",
+      "destination": "/coa/N105LO-sour-mac.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_6c0823bdb3e24398b9fffdadf99b5881.pdf",
+      "destination": "/coa/N104LO-kush-mints.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_62bd778bf591423cbbfe75054f040215.pdf",
+      "destination": "/coa/N094CO-shibui.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_a7e0957511524155981f3d6bb82af909.pdf",
+      "destination": "/coa/N093CO-cajun-berries.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_118ba3c4b4344274932c6329c3f74cc2.pdf",
+      "destination": "/coa/N087LO-modified-rootbeer.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_f9d8769a96fa484ea10609b3fa969b48.pdf",
+      "destination": "/coa/N090LO-tropkick.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_d1c26bf6688246ceb545b065c526be1d.pdf",
+      "destination": "/coa/N091CO-blueberry.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_fc282114afa0469093c28c1315390604.pdf",
+      "destination": "/coa/N164CO-cherry-punch.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_1468225838114322b03adbed6fe59436.pdf",
+      "destination": "/coa/N163CO-sol-sonic.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_f2f2ef04444842e6ad0346a586e87afc.pdf",
+      "destination": "/coa/N162CO-gorilla-cookies.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_507a2607cd464626bedb90ccb17715ad.pdf",
+      "destination": "/coa/N161LO-banana-marker.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_084232f82545480f83541138183ca01e.pdf",
+      "destination": "/coa/N160LO-papaya.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_977e1b9ce9884f0abfa5590545c7da16.pdf",
+      "destination": "/coa/N159LO-red-fizz.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_ddc9d9134dc04853ba55fb03361be052.pdf",
+      "destination": "/coa/N158LO-honey-banana.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_7a1b58cf48834d7e85650eefb9bff12b.pdf",
+      "destination": "/coa/N155LO-desert-lime.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_586404d6dc1c4fdea206cd3d08234a56.pdf",
+      "destination": "/coa/N141CO-ze-chem.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_ac2542b17ba84da0a72abf92791936b1.pdf",
+      "destination": "/coa/N136LO-grape-ape.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_d8edaa5f5ccd456793194ead4d857d10.pdf",
+      "destination": "/coa/N137LO-alien-marker.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_877a15495d5947419669b3d123dcaa5f.pdf",
+      "destination": "/coa/N135LO-blue-dream.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_c15395853332409292791c48c1f9fc92.pdf",
+      "destination": "/coa/N134LO-blueberry-cherry.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_47239859f47f473a81f3c657e7a63a7b.pdf",
+      "destination": "/coa/N106CO-grapelicious.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_e65f7ad590774c3fbd8ffc295028d97c.pdf",
+      "destination": "/coa/N108CO-ice-cream-cake.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_efb4181dcc3744b88d9a4acca6069cb4.pdf",
+      "destination": "/coa/N116CO-jenny-kush.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_c92c4650a6064b02ba2d689d0e476c6b.pdf",
+      "destination": "/coa/N082LO-super-boof.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_75e9cb5b97104fb0a3898fa87b870307.pdf",
+      "destination": "/coa/N098CO-pineapple.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_26a7bb725bff4c13aecc2fee9d875208.pdf",
+      "destination": "/coa/N096CO-gluejitsu.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_9fb90363ddce4c87a7d17ff3432dec01.pdf",
+      "destination": "/coa/N095LO-shibui.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_6b501ce3048842ec80d94f74f421de0a.pdf",
+      "destination": "/coa/N089LO-cajun-berries.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_519d12fc03b54249b1a4475736aeeaae.pdf",
+      "destination": "/coa/N086LO-honey-banana.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_e6924517e43f477fa50c75c1ab6e49d8.pdf",
+      "destination": "/coa/N085LO-moroccan-peaches.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_98e47f9dbbcd4e1f955cc2c9ada87e44.pdf",
+      "destination": "/coa/N084LO-so-cal-master-kush.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_d306e08b6df74f92a19ed47480637477.pdf",
+      "destination": "/coa/N083LO-carbon-fiber.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_fcdb1e211da745b985bae07b013a57d3.pdf",
+      "destination": "/coa/N081LO-gas-face.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_51783a2da5ff4fd4bfc846b0f80df13c.pdf",
+      "destination": "/coa/N080LO-violet-fog.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_71d585086fc34a918acfee93e7f586cc.pdf",
+      "destination": "/coa/N079LO-rainbow-inferno.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_0c7b30e305024c018b2300e8be535cde.pdf",
+      "destination": "/coa/N080LR-violet-fog.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_1f9db95c7f614001a95b2cfa180460c5.pdf",
+      "destination": "/coa/N078LO-grateful-breath.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_ac7eac90ce9e44a4a1c3ec7737d74aad.pdf",
+      "destination": "/coa/N077LO-valley-wowie.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_54393f8b56f54680a90481df747364f3.pdf",
+      "destination": "/coa/N077LR-valley-wowie.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_3ca14b279800413a939665cb629eb66a.pdf",
+      "destination": "/coa/N076LO-cookie-fam-sherbet.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_44bd01f8226f4bfebe8d293bf94d315a.pdf",
+      "destination": "/coa/N075LR-ghost-lime-pop.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/_files/ugd/508161_d3da9793b1f74cdd9003188aaf61df3b.pdf",
+      "destination": "/coa/N076LR-cookie-fam-sherbet.pdf",
+      "permanent": true
+    }
   ]
 }
