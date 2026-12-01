@@ -38,6 +38,21 @@
       "permanent": false
     },
     {
+      "source": "/blank",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/my-addresses",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-page/:slug",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/_files/ugd/508161_43448239106040e283d2be06478767bf.pdf",
       "destination": "/coa/N176LO-blockberry.pdf",
       "permanent": true
