@@ -684,3 +684,7 @@ body.navlock{overflow:hidden}
 .join{background:linear-gradient(90deg,rgba(5,22,35,.84) 0%,rgba(5,22,35,.4) 48%,rgba(5,22,35,.12) 100%),url(/img/join-bg.webp) 50% 38%/cover no-repeat!important}
 .join form.f{background:rgba(5,22,35,.5);padding-bottom:clamp(10px,1.6vw,16px)}
 .join .msg{min-height:0;margin:0}
+/* Sign-up: image on the full-width strip, card goes clear */
+.joinsec{position:relative;isolation:isolate;padding-block:clamp(70px,9vw,130px);background:linear-gradient(90deg,rgba(5,22,35,.86) 0%,rgba(5,22,35,.45) 50%,rgba(5,22,35,.15) 100%),url(/img/join-bg.webp) 50% 40%/cover no-repeat}
+.joinsec .join{background:none!important;border:0!important;border-radius:0;padding-inline:0}
+@media(max-width:820px){.joinsec{background:linear-gradient(180deg,rgba(5,22,35,.82),rgba(5,22,35,.5) 55%,rgba(5,22,35,.85)),url(/img/join-bg-m.webp) 68% center/cover no-repeat}}
