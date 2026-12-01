@@ -538,3 +538,11 @@ body.navlock{overflow:hidden}
 .lab .top3 li{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;align-items:center;color:var(--fg)}
 .lab .top3 li span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:9px}
 .lab .top3 b{font-weight:700;color:var(--mut)}
+
+/* Section tones: break up the all-navy run with deep cactus green and warm charcoal */
+:root{--gr:#18230f;--gr2:#1f2d14;--ch:#15120e;--ch2:#1c1812}
+.hero~.sec:nth-of-type(2),.ostory,.soonband,.stockists{background:linear-gradient(180deg,var(--gr),var(--gr2));border-block:1px solid rgba(143,181,133,.16)}
+.fmts,.collabs,.about-us-teal,.ahero+.ostory+.gstrip+.splash.teal{background:linear-gradient(180deg,var(--ch),var(--ch2));border-block:1px solid rgba(212,175,55,.14)}
+.soonband:before{background:none}
+.hero~.sec:nth-of-type(2) .mut,.ostory .mut,.soonband .mut{color:#b4c3a4}
+.fmts .mut,.collabs .mut,.gstrip+.splash.teal .mut{color:#b9ad9a}
