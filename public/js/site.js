@@ -17,7 +17,7 @@ function normk(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
 var rails=[$('#landed'),$('#soon')].filter(Boolean);
 if(rails.length)getS().then(function(L){
 function tile(d,i,soon){var meta=esc(d.line)+(d.cultivator?' · '+esc(d.cultivator):'')+(d.exclusive?' · '+esc(d.exclusive):'');
-var inner='<img src="'+esc(d.image)+'" alt="'+esc(d.name+' '+d.line)+'" loading="lazy" width="720" height="720"><span class="flag">'+(soon?(i===0?'Next up':'Coming soon'):'Just landed')+'</span><div class="cap"><b>'+esc(d.name)+'</b><small>'+meta+'</small></div>';
+var LGO={'FENO':'feno-wordmark-white','Verdant':'verdant-white','Sonoran Roots':'sonoran-roots-white'},lg=soon&&LGO[d.cultivator],inner=(lg?'<span class="mark m-'+esc(d.cultivator.toLowerCase().replace(/ /g,''))+'"><img src="/img/collabs/'+lg+'.png" alt="'+esc(d.cultivator)+'" loading="lazy"></span>':'<img src="'+esc(d.image)+'" alt="'+esc(d.name+' '+d.line)+'" loading="lazy" width="720" height="720">')+'<span class="flag">'+(soon?(i===0?'Next up':'Coming soon'):'Just landed')+'</span><div class="cap"><b>'+esc(d.name)+'</b><small>'+meta+'</small></div>';
 return soon?'<div class="mt soon">'+inner+'</div>':'<a class="mt" href="/find-us">'+inner+'</a>'}
 var a=$('#landed'),s=$('#soon');
 if(a)a.innerHTML=L.filter(function(d){return d.status==='landed'}).map(function(d,i){return tile(d,i,false)}).join('');
