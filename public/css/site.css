@@ -369,3 +369,22 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .mt .info{margin:12px 0 0;display:grid;gap:8px}.mt .info div{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:baseline}
 .mt .info dt{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}.mt .info dd{margin:0;font-size:.88rem;line-height:1.35;color:var(--fg)}
 .mt.soon{display:flex;flex-direction:column}.mt.soon .cap{flex:1}.mt.soon .stat{margin-top:auto}.mt.soon .info{margin-bottom:14px}
+
+/* next drops v2: grouped by line, name-first cards */
+.sgrp+.sgrp{margin-top:34px}
+.sh{margin:0 0 14px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800;display:flex;align-items:center;gap:14px}.sh:after{content:"";flex:1;height:1px;background:var(--line)}
+.sgrp .mrail{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.sgrp .mrail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.sgrp .mrail{display:flex}}
+.mt.soon .mark{aspect-ratio:16/9}
+.mt.soon .mark img{width:50%;max-height:62%;object-fit:contain}
+.mt.soon .mark.m-verdant img{width:auto;height:62%;max-width:none}
+.mt.soon .mark.m-sonoranroots img{height:88%;width:auto;max-width:none}
+.mt.soon .cap{padding:16px 18px 18px;gap:0}.mt.soon .cap b{font-size:1.4rem;line-height:1.1}
+.mt.soon .fl{margin:8px 0 0;font-size:1rem;line-height:1.35;color:var(--fg)}
+.mt.soon .cx{margin-top:8px;color:var(--mut);font-size:.82rem;line-height:1.35}
+.mt.soon .stat{margin-top:auto;padding-top:14px}.mt.soon .cx{margin-bottom:14px}
+.mt .ty{padding:5px 11px;border-radius:999px;background:rgba(79,180,119,.14);color:#7fd6a0;border:1px solid rgba(79,180,119,.35)}
+.mt .ty-indica{background:rgba(143,120,224,.15);color:#b3a2f0;border-color:rgba(143,120,224,.4)}
+.mt .ty-sativa{background:rgba(224,96,74,.14);color:#f08c7a;border-color:rgba(224,96,74,.4)}
+.mt .ty i{display:none}
