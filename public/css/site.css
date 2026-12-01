@@ -432,3 +432,12 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .gstrip figcaption{position:absolute;left:16px;bottom:12px;z-index:2;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
 @media(max-width:900px){.gstrip .ggrid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.gstrip figure{aspect-ratio:4/3}}
+
+/* Verdant spotlight: green text panel, episode still on the right */
+.spot.vd{grid-template-columns:1.15fr .85fr}
+.spot.vd .stext{order:1;background:linear-gradient(135deg,#0d7a45 0,#066040 55%,#043f2b 100%)}
+.spot.vd .slogo{order:2;padding:0;position:relative;background:#0a2a1c;min-height:380px}
+.spot.vd .slogo img.ph{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:52% 35%}
+.spot.vd .vlogo{width:auto;height:54px;margin:0 0 22px;align-self:flex-start;opacity:.95}
+.spot.vd .eyebrow{color:#bff0d2}.spot.vd p{color:#e2f5ea}.spot.vd .stext:after{background:#bff0d2}
+@media(max-width:700px){.spot.vd{grid-template-columns:1fr}.spot.vd .slogo{order:1;min-height:0;aspect-ratio:4/3}.spot.vd .stext{order:2}}
