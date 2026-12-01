@@ -697,3 +697,12 @@ body.navlock{overflow:hidden}
 .ahero .ahbg img{object-position:50% 55%;filter:saturate(.95) contrast(1.03)}
 .ahero:after{background:linear-gradient(90deg,rgba(5,22,35,.9) 0,rgba(5,22,35,.72) 26%,rgba(5,22,35,.12) 46%,transparent 62%),linear-gradient(180deg,rgba(5,22,35,.4),transparent 22%,transparent 80%,rgba(5,22,35,.45))}
 @media(max-width:700px){.ahero .ahbg img{object-position:50% 50%}.ahero:after{background:linear-gradient(180deg,rgba(5,22,35,.15) 0,transparent 30%,rgba(5,22,35,.55) 62%,rgba(5,22,35,.92) 100%)}}
+/* Testing hero: yellow resin header, navy type */
+.thero{background:linear-gradient(90deg,#febe24 0,#fec82f 40%,#fecb36 100%);color:#051623;border-bottom:1px solid rgba(5,22,35,.2)}
+.thero:before{display:none}
+.thero h1{color:#051623}.thero .eyebrow{color:#051623;opacity:.85}.thero p{color:#1c2f3d}
+.thero .phimg{width:min(64%,900px);background-size:cover;background-position:50% 50%;opacity:1;mix-blend-mode:normal;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%);-webkit-mask-composite:source-over;mask-composite:add}
+.thero h1:after{background:#051623}
+@media(max-width:820px){.thero{padding-bottom:clamp(220px,64vw,340px)}.thero .phimg{top:auto;height:56%;width:100%;background:url(/img/testing-resin-m.webp) 50% 50%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}}
+@media(min-width:821px){.thero{padding-bottom:clamp(64px,7vw,96px)}.thero .phimg{background-position:50% 44%}}
+.thero{margin-bottom:clamp(30px,4vw,52px)}
