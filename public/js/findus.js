@@ -38,7 +38,7 @@ function ic(s){var on=s.i===sel;return L.divIcon({className:'fu-mk'+(on?' on':''
 function loadMap(){
  function go(){L=window.L;map=L.map('fu-map',{zoomControl:false,scrollWheelZoom:true,attributionControl:true}).setView([33.2,-111.9],7);
   L.control.zoom({position:'bottomright'}).addTo(map);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,className:'fu-tiles',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
   S.forEach(function(s){var m=L.marker([s.lat,s.lng],{icon:ic(s),keyboard:true,title:s.name});m.s=s;m.on('click',function(){pick(s.i,true);$('#fu-panel').setAttribute('data-state',matchMedia('(max-width:880px)').matches?'peek':'peek')});m.addTo(map);mk.push(m)});
   update(true)}
  if(window.L)return go();

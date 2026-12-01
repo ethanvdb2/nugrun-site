@@ -618,3 +618,4 @@ body.navlock{overflow:hidden}
 .fu-drawer{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:88dvh;border-radius:18px 18px 0 0;z-index:1300;padding-bottom:env(safe-area-inset-bottom)}
 }
 .fu-dh h2:after{display:none}
+.fu-tiles{filter:saturate(.55) contrast(.95) brightness(1.03)}
