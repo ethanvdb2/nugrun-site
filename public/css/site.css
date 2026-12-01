@@ -356,7 +356,13 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .ptxt .nos span{border-color:var(--gold);color:var(--gold2)}.pop .btn.dark{background:var(--gold);color:#051623}.pop .btn.dark:hover{background:var(--gold2);color:#051623}
 
 /* next drops: cultivator logo tiles */
-.mt .mark{display:grid;place-items:center;aspect-ratio:1/1;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#12385a 0%,var(--card) 55%,#071b2b 100%)}
-.mt .mark:after{content:"";position:absolute;inset:0;background:url(/img/swirl.svg) center/150% no-repeat;opacity:.025;pointer-events:none}
-.mt .mark img{width:56%;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
-.mt .mark.m-verdant img{width:30%}.mt .mark.m-sonoranroots img{width:64%}
+.mt .mark{display:grid;place-items:center;aspect-ratio:4/3;position:relative;overflow:hidden;background:#0b0b0b}
+.mt .mark:after{content:"";position:absolute;inset:0;background:url(/img/swirl.svg) center/150% no-repeat;opacity:.02;pointer-events:none}
+.mt .mark img{width:58%;aspect-ratio:auto;object-fit:contain}
+.mt .mark.m-feno{background:radial-gradient(110% 90% at 50% 0%,#1d1d1d,#000 70%)}
+.mt .mark.m-verdant{background:radial-gradient(110% 90% at 50% 0%,#0f9a55,#028041 45%,#04552c)}.mt .mark.m-verdant img{width:30%}
+.mt .mark.m-sonoranroots{background:radial-gradient(110% 90% at 50% 0%,#8a5434,#6b3a22 55%,#4a2616)}.mt .mark.m-sonoranroots img{width:66%}
+.mt .stat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem}
+.mt .ty{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;color:var(--fg)}
+.mt .ty i{width:9px;height:9px;border-radius:50%;background:#4fb477}.mt .ty-indica i{background:#8f78e0}.mt .ty-sativa i{background:#e0604a}
+.mt .tp{color:var(--mut)}.mt .tp b{color:var(--gold2);font-size:.95rem}
