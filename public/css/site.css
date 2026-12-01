@@ -737,7 +737,7 @@ p.hand{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.6;margin-top:6px}
 
 .vr.stale .rc b{color:var(--mut)}
 
-.mt .flag.cv{left:auto;right:12px}
+.mt .nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mt .flag.cv{position:static;font-size:.62rem;padding:4px 10px}
 .mt.rich .flag.cv-verdant{background:#028041;color:#fff;border-color:#0f9a55;backdrop-filter:none}
 .mt.rich .flag.cv-feno{background:#000;color:#fff;border-color:#3a3a3a;backdrop-filter:none}
 .mt .flag.cv-feno{letter-spacing:.2em}
