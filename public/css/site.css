@@ -647,3 +647,9 @@ body.navlock{overflow:hidden}
 .jl{background:linear-gradient(180deg,#46647a,#3a566a)!important}
 .jl .eyebrow{color:#dbe9f4}
 .jl .mut{color:#dfe9f0}
+/* Coming soon: steel blue, matches Just landed */
+.soonband{background:linear-gradient(180deg,#3a566a,#46647a 45%,#3a566a)!important;border-block:0!important}
+.soonband:before{background:none!important}
+.soonband .bgvid{display:none}
+.soonband .eyebrow{color:#dbe9f4}.soonband .mut{color:#dfe9f0}
+.soonband .btn.ghost{border-color:rgba(255,255,255,.5)}
