@@ -361,7 +361,7 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .mt .mark img{width:58%;aspect-ratio:auto;object-fit:contain}
 .mt .mark.m-feno{background:radial-gradient(110% 90% at 50% 0%,#1d1d1d,#000 70%)}
 .mt .mark.m-verdant{background:radial-gradient(110% 90% at 50% 0%,#0f9a55,#028041 45%,#04552c)}.mt .mark.m-verdant img{width:30%}
-.mt .mark.m-sonoranroots{background:radial-gradient(110% 90% at 50% 0%,#8a5434,#6b3a22 55%,#4a2616)}.mt .mark.m-sonoranroots img{width:66%}
+.mt .mark.m-sonoranroots{background:radial-gradient(110% 90% at 50% 0%,#1b7f76,#0f5c56 55%,#093a37)}.mt .mark.m-sonoranroots img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:84%;width:auto;max-width:none}
 .mt .stat{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem}
 .mt .ty{display:inline-flex;align-items:center;gap:7px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;color:var(--fg)}
 .mt .ty i{width:9px;height:9px;border-radius:50%;background:#4fb477}.mt .ty-indica i{background:#8f78e0}.mt .ty-sativa i{background:#e0604a}
