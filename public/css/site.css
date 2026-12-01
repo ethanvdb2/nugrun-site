@@ -459,3 +459,8 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 /* vault: #soon wraps the Live/Cured groups, so it must stack them, not lay them out as grid/flex columns */
 #soon.mrail{display:block;overflow:visible;scroll-snap-type:none;margin-inline:0;padding:0}
 #soon.mrail>.sgrp{transform:none;box-shadow:none}#soon.mrail>.sgrp:hover{transform:none;box-shadow:none}
+/* about: plant-to-freezer strip leads into Our process */
+.gstrip{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(20px,3vw,36px)}
+.gstrip h2{margin-top:8px}
+.gstrip figcaption i{font-style:normal;color:var(--fg);opacity:.75;margin-right:10px;letter-spacing:.1em}
+.gstrip+.splash.teal{padding-top:clamp(28px,4vw,52px)}
