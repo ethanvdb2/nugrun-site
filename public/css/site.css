@@ -477,3 +477,10 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 @media(max-width:900px){.gstrip.lightband .ggrid{grid-template-columns:1fr 1fr}}
 .gstrip.lightband .ggrid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.gstrip.lightband .ggrid{grid-template-columns:1fr 1fr}}
+/* mobile polish: touch targets and smallest text */
+@media(max-width:820px){
+.soc a{display:inline-block;padding:11px 3px}
+.ftr a{padding:9px 0}.ftr .fine a{display:inline;padding:0}
+.join input[type=checkbox],form input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:#ceb14f}
+.sh .sw,.mt .ty,.vr .fb,.lab small,.vr .st small{font-size:.74rem}
+}
