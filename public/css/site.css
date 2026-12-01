@@ -407,3 +407,12 @@ a.mt:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px
 .fc.soon{border-style:dashed}
 @media(max-width:1000px){.fmts .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.fmts .fgrid{gap:12px}.fc .fcb{padding:12px 14px 16px}.fc h3{font-size:1.05rem}.fc p{font-size:.85rem}}
+
+/* resin macro behind the stats band */
+.splash.resin{background:linear-gradient(180deg,#051623 0%,rgba(5,22,35,.35) 22%,rgba(5,22,35,.3) 78%,#051623 100%),linear-gradient(90deg,rgba(5,22,35,.5),rgba(5,22,35,.08) 50%,rgba(5,22,35,.5)),url(/img/resin-macro-900.webp) center/cover no-repeat;border-block:1px solid var(--line)}
+.splash.resin:before{display:none}
+.splash.resin .stats{background:rgba(5,22,35,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(228,205,124,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.splash.resin .stats div{border-color:rgba(228,205,124,.25)}
+.splash.resin .stats b{color:var(--gold2)}
+.splash.resin .stats span{color:#eef3f7}
+@media(min-width:901px){.splash.resin{background-image:linear-gradient(180deg,#051623 0%,rgba(5,22,35,.35) 22%,rgba(5,22,35,.3) 78%,#051623 100%),linear-gradient(90deg,rgba(5,22,35,.5),rgba(5,22,35,.08) 50%,rgba(5,22,35,.5)),url(/img/resin-macro.webp)}}
