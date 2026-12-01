@@ -19,7 +19,7 @@ p{margin:0 0 1em;max-width:62ch}
 /* header */
 .hdr{position:sticky;top:0;z-index:50;background:rgba(5,22,35,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);padding-top:env(safe-area-inset-top)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo img{height:29px;width:auto}
+.logo img{height:38px;width:auto;display:block}
 .nav{display:flex;gap:30px}.nav a{text-decoration:none;font-size:.95rem;color:var(--mut);transition:color .2s}.nav a:hover,.nav a[aria-current]{color:var(--fg)}
 .nav a[aria-current]{border-bottom:2px solid var(--gold);padding-bottom:4px}
 .menu{display:none;background:none;border:0;color:var(--fg);padding:8px;cursor:pointer}
