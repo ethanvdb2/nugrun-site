@@ -734,3 +734,5 @@ p.hand{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.6;margin-top:6px}
 .fyb .count{color:#4c5c69}
 .fyb .btn.ghost{color:#051623;border-color:#8fa0ae}
 .fyb .grid>*{box-shadow:0 14px 30px -18px rgba(5,22,35,.55)}
+
+.vr.stale .rc b{color:var(--mut)}
