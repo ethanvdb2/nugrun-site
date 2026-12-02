@@ -86,7 +86,6 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 @media(max-width:820px){.ftr .cols{grid-template-columns:1fr 1fr}}
 /* age gate */
 #ag{position:fixed;inset:0;z-index:100;background:#051623;display:none;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px;overflow:hidden;isolation:isolate}
-#ag:before{content:"";position:absolute;z-index:-1;right:-240px;bottom:-240px;width:760px;aspect-ratio:1;background:#fff;opacity:.045;pointer-events:none;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-composite:source-in;mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-composite:intersect;-webkit-mask-size:contain,100% 100%;mask-size:contain,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 #ag h2:after{display:none}
 #ag.on{display:flex}#ag .agin{max-width:640px;width:100%;text-align:center;margin-top:-6vh}
 #ag img{width:min(220px,56vw);height:auto;margin:0 auto 34px;display:block}
