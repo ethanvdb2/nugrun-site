@@ -824,3 +824,4 @@ html{scroll-padding-top:calc(69px + env(safe-area-inset-top))}
 .gal:hover .galt,.gal:active .galt{animation-play-state:paused}
 @media(max-width:700px){.gal{--gh:260px;--dur:70s}}
 @media(prefers-reduced-motion:reduce){.gal{overflow-x:auto}.galt{animation:none}.galt img[aria-hidden]{display:none}}
+.co3{padding-top:clamp(40px,5vw,72px)}.co3 .gal+.co3-top{margin-top:clamp(52px,6.5vw,96px)}
