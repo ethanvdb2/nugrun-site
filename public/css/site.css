@@ -236,7 +236,7 @@ a.mt:hover,.mt.landed:hover{transform:translateY(-5px);border-color:var(--gold);
 .splash.teal{--sw:#cfe3f2;--swo:.08}.splash.teal:before{left:-360px;bottom:-420px}
 .splash.haze{--sw:#fff;--swo:.07}.splash.haze:before{right:-380px;top:-160px}
 @media(max-width:700px){.splash:before{width:720px}.splash.warm:before{right:-380px;top:-200px}.splash.teal:before{left:-420px;bottom:-300px}}
-.cream{position:relative;isolation:isolate;overflow:hidden}.cream .ctext:before{content:"";position:absolute;z-index:-1;right:-260px;bottom:-300px;width:760px;aspect-ratio:1;background:#051623;opacity:.06;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 25%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+.cream{position:relative;isolation:isolate;overflow:hidden}
 .cream .ctext{position:relative}
 
 /* collab video */
