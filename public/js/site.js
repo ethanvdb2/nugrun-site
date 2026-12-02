@@ -143,8 +143,3 @@ sg.innerHTML=o.map(function(x){return'<article class="card store"><span class="p
 q.oninput=render;render()});
 var vf=document.querySelector('.vfacade');if(vf)vf.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vf.dataset.yt+'?autoplay=1&rel=0';f.title='Inside Verdant | Arizona\'s Largest No-Till Living Soil Grow';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;vf.parentNode.replaceChild(f,vf)});
 })();
-(function(){var g=document.querySelector('.gal');if(!g)return;var d=false,x0=0,s0=0;
-g.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button)return;d=true;x0=e.clientX;s0=g.scrollLeft;g.classList.add('drag')});
-window.addEventListener('pointermove',function(e){if(d)g.scrollLeft=s0-(e.clientX-x0)});
-window.addEventListener('pointerup',function(){if(d){d=false;g.classList.remove('drag')}});
-g.addEventListener('keydown',function(e){if(e.key==='ArrowRight')g.scrollBy({left:360,behavior:'smooth'});if(e.key==='ArrowLeft')g.scrollBy({left:-360,behavior:'smooth'})});})();
