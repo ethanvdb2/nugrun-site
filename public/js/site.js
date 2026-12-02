@@ -144,4 +144,3 @@ q.oninput=render;render()});
 var vf=document.querySelector('.vfacade');if(vf)vf.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vf.dataset.yt+'?autoplay=1&rel=0';f.title='Inside Verdant | Arizona\'s Largest No-Till Living Soil Grow';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;vf.parentNode.replaceChild(f,vf)});
 })();
 
-(function(){var m=/[?&]lockup=([b-d])/.exec(location.search);if(m){var l=document.querySelector('.co3 .logos');if(l)l.classList.add('lk-'+m[1])}})();
