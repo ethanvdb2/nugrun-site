@@ -757,3 +757,9 @@ p.hand{font-size:clamp(1.05rem,1.8vw,1.4rem);line-height:1.6;margin-top:6px}
 .ftr.nf .soc a{display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;border:1.5px solid var(--line);color:var(--fg);transition:.2s}
 .ftr.nf .soc a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 @media(max-width:820px){.ftr.nf .ftop{grid-template-columns:1fr 1fr}.ftr.nf .fbrand{grid-column:1/-1}}
+
+/* mobile: solid header (translucent + blur sticky bars look like a see-through strip on iOS while scrolling) */
+@media(max-width:820px){
+.hdr{background:#051623;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fbar{background:#051623;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
