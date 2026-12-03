@@ -805,3 +805,8 @@ html{scroll-padding-top:calc(69px + env(safe-area-inset-top))}
 @media(max-width:700px){.gal{--gh:230px;--dur:170s}}
 @media(prefers-reduced-motion:reduce){.gal{overflow-x:auto}.galt{animation:none}.galt img[aria-hidden]{display:none}}
 body:has(.joinsec) .ftr{margin-top:0}
+
+/* map style previews: ?style=light | navy | osm (default) */
+.fu-m-light{background:#eef1f3}.fu-m-navy{background:#07192a}
+.fu-tiles.fu-s-light{filter:sepia(.18) hue-rotate(175deg) saturate(.8) brightness(1.02)}
+.fu-tiles.fu-s-navy{filter:sepia(1) hue-rotate(172deg) saturate(2.4) brightness(.95) contrast(1.05)}
