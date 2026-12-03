@@ -41,6 +41,7 @@ function loadMap(){
   L.control.zoom({position:'bottomright'}).addTo(map);
   var st=(new URLSearchParams(location.search).get('style')||'osm'),TL={osm:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',light:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',navy:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'};if(!TL[st])st='osm';document.getElementById('fu-map').classList.add('fu-m-'+st);
   L.tileLayer(TL[st],{maxZoom:st==='osm'?18:16,className:'fu-tiles fu-s-'+st,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'+(st==='osm'?'':', Esri, HERE, Garmin')}).addTo(map);
+  if(st!=='osm'){var rf=st==='navy'?'World_Dark_Gray_Reference':'World_Light_Gray_Reference';L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/'+rf+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,className:'fu-tiles fu-s-'+st+' fu-ref'}).addTo(map)}
   S.forEach(function(s){var m=L.marker([s.lat,s.lng],{icon:ic(s),keyboard:true,title:s.name});m.s=s;m.on('click',function(){pick(s.i,true);$('#fu-panel').setAttribute('data-state',matchMedia('(max-width:880px)').matches?'peek':'peek')});m.addTo(map);mk.push(m)});
   update(true)}
  if(window.L)return go();

@@ -810,3 +810,5 @@ body:has(.joinsec) .ftr{margin-top:0}
 .fu-m-light{background:#eef1f3}.fu-m-navy{background:#07192a}
 .fu-tiles.fu-s-light{filter:sepia(.18) hue-rotate(175deg) saturate(.8) brightness(1.02)}
 .fu-tiles.fu-s-navy{filter:sepia(1) hue-rotate(172deg) saturate(2.4) brightness(.95) contrast(1.05)}
+.fu-tiles.fu-ref{filter:none}
+.fu-tiles.fu-s-navy.fu-ref{filter:brightness(1.15) contrast(1.1)}
