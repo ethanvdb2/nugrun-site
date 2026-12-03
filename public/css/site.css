@@ -189,7 +189,7 @@ a.mt:hover,.mt.landed:hover{transform:translateY(-5px);border-color:var(--gold);
 .modal .x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--mut);font-size:2rem;line-height:1;cursor:pointer}.modal .x:hover{color:var(--gold)}
 .modal h2{font-size:clamp(1.8rem,5vw,2.4rem)}
 /* vault v2 */
-.vhead{margin-bottom:22px}.vtop{padding-top:8px}
+.vhead{margin-bottom:22px}.vtop{padding-top:72px}
 .sm.menu{display:block;background:none}.sm.menu img{width:100%;aspect-ratio:1/1;object-fit:cover;border-left:0}
 .procband .wrap{width:100%}
 
