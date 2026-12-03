@@ -3,11 +3,11 @@ var root=document.getElementById('fu');if(!root)return;
 function $(s,r){return(r||document).querySelector(s)}function $$(s,r){return[].slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var AREAS=['Greater Phoenix','Greater Tucson','Northern AZ','Western AZ','Southern AZ'];
-var CHAINS={Trulieve:'#a50000',STORY:'#4d1f5a',Ponderosa:'#04273d',Sticky:'#546232'},PINS={Sticky:1,Ponderosa:3,Trulieve:4,STORY:5},CH2=/^(STORY|Ponderosa|Trulieve)$/;
+var CHAINS={Trulieve:'#a50000',STORY:'#4d1f5a',JARS:'#04273d',Sticky:'#546232'},PINS={Sticky:1,JARS:3,Trulieve:4,STORY:5},CH2=/^(STORY|JARS|Trulieve)$/;
 function miles(a,b,c,d){var R=3959,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
 function area(s){var la=s.lat,ln=s.lng;if(miles(la,ln,33.45,-112.07)<48)return'Greater Phoenix';if(miles(la,ln,32.22,-110.97)<30)return'Greater Tucson';if(ln<-113.5)return'Western AZ';if(la>34.3)return'Northern AZ';if(la<32.6)return'Southern AZ';return'Greater Phoenix'}
 function city(s){var m=/,\s*([^,]+),\s*AZ/.exec(s.address||'');return m?m[1].replace(/ City$/,''):''}
-function parts(s){var w=s.name.split(' '),c=w[0];if(CH2.test(c)){var rest=w.slice(1).join(' ');return[c,rest||city(s)]}return[s.name,city(s)]}
+function parts(s){var w=s.name.split(' '),c=w[0];if(CH2.test(c)){var rest=w.slice(1).join(' ').replace(/^Cannabis /,'');return[c,rest||city(s)]}return[s.name,city(s)]}
 function color(s){var c=s.name.split(' ')[0];return CHAINS[c]||'#d4af37'}
 function pinN(s){return PINS[s.name.split(' ')[0]]||2}
 function pin(c,on){return'<svg viewBox="0 0 34 44" width="'+(on?40:32)+'" height="'+(on?52:42)+'" aria-hidden="true"><path d="M17 1C8.2 1 1.5 7.7 1.5 16.2c0 11.5 15.5 26.8 15.5 26.8S32.5 27.7 32.5 16.2C32.5 7.7 25.8 1 17 1z" fill="'+c+'" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16" r="8.5" fill="#fff"/><text x="17" y="20.2" text-anchor="middle" font-family="Mangueira,system-ui,sans-serif" font-weight="800" font-size="11" fill="'+c+'">n.</text></svg>'}
