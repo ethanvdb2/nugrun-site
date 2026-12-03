@@ -39,8 +39,8 @@ function ic(s){var on=s.i===sel,w=on?40:32,h=on?64:51;return L.divIcon({classNam
 function loadMap(){
  function go(){L=window.L;map=L.map('fu-map',{zoomControl:false,scrollWheelZoom:true,attributionControl:true}).setView([33.2,-111.9],7);
   L.control.zoom({position:'bottomright'}).addTo(map);
-  var st=(new URLSearchParams(location.search).get('style')||'osm'),TL={osm:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',light:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',navy:'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'};if(!TL[st])st='osm';document.getElementById('fu-map').classList.add('fu-m-'+st);
-  L.tileLayer(TL[st],{maxZoom:18,subdomains:'abcd',className:'fu-tiles fu-s-'+st,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'+(st==='osm'?'':' © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>')}).addTo(map);
+  var st=(new URLSearchParams(location.search).get('style')||'osm'),TL={osm:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',light:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',navy:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'};if(!TL[st])st='osm';document.getElementById('fu-map').classList.add('fu-m-'+st);
+  L.tileLayer(TL[st],{maxZoom:st==='osm'?18:16,className:'fu-tiles fu-s-'+st,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'+(st==='osm'?'':', Esri, HERE, Garmin')}).addTo(map);
   S.forEach(function(s){var m=L.marker([s.lat,s.lng],{icon:ic(s),keyboard:true,title:s.name});m.s=s;m.on('click',function(){pick(s.i,true);$('#fu-panel').setAttribute('data-state',matchMedia('(max-width:880px)').matches?'peek':'peek')});m.addTo(map);mk.push(m)});
   update(true)}
  if(window.L)return go();
