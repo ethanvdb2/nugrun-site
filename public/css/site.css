@@ -860,3 +860,9 @@ body:has(.joinsec) .ftr{margin-top:0}
 .band.sec.slim .srch{margin-top:20px;max-width:720px}
 .co3 .co3-top{margin:clamp(8px,2vw,24px) auto clamp(36px,5vw,64px)}
 .co3 .gal+.wrap .vid{margin-top:clamp(36px,5vw,64px)}
+/* ingredient label */
+.ilabel{width:100%;max-width:380px;margin:26px 0 26px;padding:16px 20px 6px;background:#f4f2ee;color:#051623;border:2px solid #051623;border-radius:6px;box-shadow:0 22px 44px -26px rgba(0,0,0,.7)}
+.il-h{font-weight:800;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#715d20;padding-bottom:8px;border-bottom:7px solid #051623}
+.il-big{font-weight:800;font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.15;padding:12px 0 12px;border-bottom:3px solid #051623;letter-spacing:-.01em}
+.il-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(5,22,35,.28);font-size:1rem}
+.il-row:last-child{border-bottom:0}.il-row span{font-weight:600}.il-row b{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.82rem}
