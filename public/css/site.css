@@ -826,3 +826,7 @@ body:has(.joinsec) .ftr{margin-top:0}
 .pr b{font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;color:var(--gold2,var(--gold))}
 .pr span{color:var(--mut);font-size:.92rem;line-height:1.4;max-width:22ch}
 @media(max-width:820px){.prin{grid-template-columns:1fr 1fr;row-gap:34px}}
+
+.prin{grid-template-columns:repeat(2,auto);justify-content:center;gap:clamp(48px,10vw,140px)}
+@media(max-width:820px){.prin{grid-template-columns:repeat(2,auto);row-gap:0;gap:36px}}
+@media(max-width:820px){.prin{gap:18px}.pr span{font-size:.84rem;max-width:none}}
