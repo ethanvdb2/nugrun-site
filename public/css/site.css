@@ -853,4 +853,5 @@ body:has(.joinsec) .ftr{margin-top:0}
 .heroimg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:62% 35%;aspect-ratio:auto}
 .hero:after{background:linear-gradient(90deg,rgba(0,41,63,.88) 0,rgba(0,41,63,.62) 34%,rgba(0,41,63,0) 58%)}
 .hero:before{display:none}
-@media(max-width:820px){.hero{align-items:flex-end;min-height:max(860px,100svh)}.heroimg img{height:52%;object-position:76% 40%}.hero:after{background:linear-gradient(180deg,rgba(0,41,63,0) 30%,rgba(0,41,63,.95) 51%)}}
+@media(max-width:820px){.hero{--ih:min(100vw,580px);display:block;min-height:0}.heroimg{position:absolute;inset:0 0 auto 0;height:auto;display:block}.heroimg img{position:static;width:100%;height:var(--ih);aspect-ratio:auto;object-fit:cover;object-position:72% 40%}.hero:after{background:linear-gradient(180deg,rgba(0,41,63,0) 0,rgba(0,41,63,0) calc(var(--ih)*.84),rgba(0,41,63,.96) calc(var(--ih)*1.02),#00293f calc(var(--ih)*1.07))}.hero .herotext{padding-top:calc(var(--ih)*.97)}.hero .wrap{padding-bottom:44px}}
+@media(min-width:821px) and (max-width:1100px){.hero p{max-width:30ch}.hero h1{max-width:12ch}}
