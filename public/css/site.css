@@ -805,3 +805,11 @@ html{scroll-padding-top:calc(69px + env(safe-area-inset-top))}
 @media(max-width:700px){.gal{--gh:230px;--dur:170s}}
 @media(prefers-reduced-motion:reduce){.gal{overflow-x:auto}.galt{animation:none}.galt img[aria-hidden]{display:none}}
 body:has(.joinsec) .ftr{margin-top:0}
+/* no-icons */
+.noics{display:flex;gap:clamp(22px,4vw,44px);margin:28px 0 26px;flex-wrap:wrap}
+.noic{display:flex;flex-direction:column;align-items:center;gap:12px}
+.noic svg{display:block;overflow:visible}
+.noic .ob{fill:none;stroke:#f4f2ee;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.noic .ob circle{fill:#f4f2ee;stroke:none}
+.noic .ng{fill:none;stroke:var(--gold);stroke-width:3.6;stroke-linecap:round}
+.noic span{font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;color:var(--gold2,var(--gold))}
