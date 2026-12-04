@@ -880,3 +880,13 @@ body:has(.joinsec) .ftr{margin-top:0}
 /* ticker dot: drawn, so it centers on the cap height */
 .ticker div{align-items:center}
 .ticker span.dot{width:6px;height:6px;padding:0;margin:0 14px;border-radius:50%;background:var(--gold);opacity:.7;font-size:0;flex:none}
+
+/* hero: jar of fire video */
+.hero{background:#020b12}
+.heroimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:saturate(1.05) contrast(1.03)}
+.heroimg:after{display:none}
+@media(min-width:821px){
+.heroimg video{left:auto;right:-16%;width:auto;height:100%;aspect-ratio:1264/704;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 14%,rgba(0,0,0,.8) 32%,#000 50%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 14%,rgba(0,0,0,.8) 32%,#000 50%)}
+.hero:after{background:linear-gradient(90deg,rgba(2,11,18,.92) 0,rgba(2,11,18,.55) 32%,rgba(2,11,18,0) 56%),linear-gradient(0deg,#020b12 0,rgba(2,11,18,0) 22%)}}
+@media(max-width:820px){.heroimg video{position:static;width:100%;height:var(--ih);object-fit:cover;object-position:50% 50%}
+.hero:after{background:linear-gradient(180deg,rgba(2,11,18,0) 0,rgba(2,11,18,0) calc(var(--ih)*.8),rgba(2,11,18,.96) calc(var(--ih)*1.02),#020b12 calc(var(--ih)*1.07))}}
