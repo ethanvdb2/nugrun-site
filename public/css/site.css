@@ -870,4 +870,3 @@ body:has(.joinsec) .ftr{margin-top:0}
 .noic span{font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;color:var(--gold2,var(--gold))}
 .catlead h2{margin:14px 0 0;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05}.catlead h2:after{margin-left:auto;margin-right:auto}
 .catlead{padding-bottom:clamp(26px,3.4vw,44px)}
-.catlead h2{margin-top:0}
