@@ -836,3 +836,9 @@ body:has(.joinsec) .ftr{margin-top:0}
 .cimgside.split img:last-child{object-position:58% 50%}
 @media(max-width:820px){.cimgside.split{aspect-ratio:1/1}.cimgside.split img{position:static}}
 .cimgside.split img{border-radius:0}
+
+/* split: tighter flower crop + matched grade */
+.cimgside.split{overflow:hidden}
+.cimgside.split img:first-child{transform:scale(1.32);transform-origin:44% 92%;object-position:50% 100%}
+.cimgside.split img:last-child{filter:saturate(.8) contrast(1.07) sepia(.14) brightness(.96)}
+.cimgside.split:after{background:linear-gradient(180deg,rgba(2,11,18,0) 60%,rgba(2,11,18,.18))}
