@@ -844,3 +844,5 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(min-width:1025px){.catrow{grid-template-columns:repeat(6,1fr);grid-auto-rows:450px}.catl{font-size:40px;margin:0 0 28px 20px}}
 @media(hover:hover){.cat:hover img{transform:scale(1.05)}}
 .cat:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.catlead{text-align:center;padding-top:clamp(26px,3.4vw,44px);padding-bottom:clamp(18px,2.4vw,30px)}
+.catlead .eyebrow{margin:0;font-size:clamp(.74rem,1.1vw,.9rem);letter-spacing:.24em}
