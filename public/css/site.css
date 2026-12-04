@@ -855,3 +855,4 @@ body:has(.joinsec) .ftr{margin-top:0}
 .hero:before{display:none}
 @media(max-width:820px){.hero{--ih:min(100vw,580px);display:block;min-height:0}.heroimg{position:absolute;inset:0 0 auto 0;height:auto;display:block}.heroimg img{position:static;width:100%;height:var(--ih);aspect-ratio:auto;object-fit:cover;object-position:72% 40%}.hero:after{background:linear-gradient(180deg,rgba(0,41,63,0) 0,rgba(0,41,63,0) calc(var(--ih)*.84),rgba(0,41,63,.96) calc(var(--ih)*1.02),#00293f calc(var(--ih)*1.07))}.hero .herotext{padding-top:calc(var(--ih)*.97)}.hero .wrap{padding-bottom:44px}}
 @media(min-width:821px) and (max-width:1100px){.hero p{max-width:30ch}.hero h1{max-width:12ch}}
+.ticker span.dot{padding:16px 6px;font-size:.5rem;color:var(--gold);opacity:.7}.ticker span{font-size:.85rem}
