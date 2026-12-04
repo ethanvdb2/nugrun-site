@@ -876,3 +876,7 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(min-width:821px){
 .heroimg img{right:-3%;height:110%;top:-5%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 16%,rgba(0,0,0,.75) 36%,#000 58%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 16%,rgba(0,0,0,.75) 36%,#000 58%)}
 .hero:after{background:linear-gradient(90deg,rgba(0,41,63,.9) 0,rgba(0,41,63,.5) 34%,rgba(0,41,63,0) 58%),linear-gradient(0deg,#020b12 0,rgba(2,11,18,.6) 12%,rgba(2,11,18,0) 34%),radial-gradient(120% 120% at 70% 45%,rgba(2,11,18,0) 55%,rgba(2,11,18,.5) 100%)}}
+
+/* ticker dot: drawn, so it centers on the cap height */
+.ticker div{align-items:center}
+.ticker span.dot{width:6px;height:6px;padding:0;margin:0 14px;border-radius:50%;background:var(--gold);opacity:.7;font-size:0;flex:none}
