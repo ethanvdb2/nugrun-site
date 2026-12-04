@@ -863,3 +863,4 @@ body:has(.joinsec) .ftr{margin-top:0}
 .catlead h2{margin:14px 0 0;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05}.catlead h2:after{margin-left:auto;margin-right:auto}
 .catlead{padding-bottom:clamp(26px,3.4vw,44px)}
 .cats{background:#000}.catlead{background:#000;border-top:1px solid rgba(240,194,77,.35)}
+.catlead{border-top:0}.cats{border-top:1px solid rgba(240,194,77,.35)}
