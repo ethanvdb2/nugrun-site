@@ -858,3 +858,5 @@ body:has(.joinsec) .ftr{margin-top:0}
 .ticker span.dot{padding:16px 6px;font-size:.5rem;color:var(--gold);opacity:.7}.ticker span{font-size:.85rem}
 .band.sec.slim{padding-block:clamp(36px,5vw,64px)}
 .band.sec.slim .srch{margin-top:20px;max-width:720px}
+.co3 .co3-top{margin:clamp(8px,2vw,24px) auto clamp(36px,5vw,64px)}
+.co3 .gal+.wrap .vid{margin-top:clamp(36px,5vw,64px)}
