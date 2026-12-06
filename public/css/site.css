@@ -937,11 +937,13 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(min-width:821px){.fyb{padding-top:64px}}
 @media(max-width:560px){#batches{gap:20px}}
 
-/* home: seam, oversized badge stamped over a ribbon */
-.seam{position:relative;z-index:2;isolation:isolate;overflow-x:clip;display:grid;place-items:center;padding-block:clamp(56px,6vw,84px)}
-.seam .rb{position:absolute;left:-6%;right:-6%;top:50%;height:clamp(104px,11vw,160px);translate:0 -50%;display:block}
-.seam .rb1{z-index:-1;rotate:-2deg;background:linear-gradient(var(--gold,#d4af37),var(--gold,#d4af37)) 0 12px/100% 1px no-repeat,linear-gradient(var(--gold,#d4af37),var(--gold,#d4af37)) 0 calc(100% - 12px)/100% 1px no-repeat,#d4af37;background-image:linear-gradient(rgba(4,39,62,.35),rgba(4,39,62,.35)),linear-gradient(rgba(4,39,62,.35),rgba(4,39,62,.35));background-size:100% 1.5px,100% 1.5px;background-position:0 12px,0 calc(100% - 12px);background-repeat:no-repeat;background-color:#d4af37;box-shadow:0 12px 32px -8px rgba(0,0,0,.5)}
-.seam .rb2{z-index:-2;rotate:1.6deg;background:#04273e;height:clamp(80px,8.2vw,116px);box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
-.seam-seal{width:clamp(230px,29vw,400px);aspect-ratio:1;rotate:-9deg;filter:drop-shadow(0 22px 26px rgba(3,14,22,.6)) drop-shadow(0 3px 4px rgba(3,14,22,.35))}
+/* home: seam, a gold seal stamped on the join between two sections */
+:root{--sd:clamp(220px,23vw,320px)}
+.seam{position:relative;z-index:3;height:calc(var(--sd)/2 + clamp(34px,4vw,52px))}
+.seam .rb{position:absolute;left:0;right:0;bottom:0;height:clamp(18px,1.9vw,26px);translate:0 50%;display:block;background-color:#d4af37;background-image:linear-gradient(rgba(4,39,62,.4),rgba(4,39,62,.4)),linear-gradient(rgba(4,39,62,.4),rgba(4,39,62,.4));background-size:100% 1.5px,100% 1.5px;background-position:0 4px,0 calc(100% - 4px);background-repeat:no-repeat;box-shadow:0 6px 18px -4px rgba(0,0,0,.5)}
+.seam-seal{position:absolute;left:50%;bottom:0;width:var(--sd);aspect-ratio:1;translate:-50% 50%;rotate:-8deg;filter:drop-shadow(0 18px 22px rgba(3,14,22,.55)) drop-shadow(0 3px 4px rgba(3,14,22,.4))}
 .seam-seal img{display:block;width:100%;height:auto}
-@media(max-width:700px){.seam{padding-block:60px}.seam .rb{height:104px}.seam .rb2{height:84px}.seam-seal{width:min(64vw,260px)}}
+.seam-seal.in{animation:stamp .75s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes stamp{0%{scale:1.22;opacity:0}55%{scale:.97;opacity:1}100%{scale:1;opacity:1}}
+@media(max-width:700px){:root{--sd:min(60vw,240px)}}
+@media(prefers-reduced-motion:reduce){.seam-seal.in{animation:none}}
