@@ -1011,3 +1011,22 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .lab .lh h3{min-height:0!important;display:block!important;white-space:nowrap;font-size:min(1.95rem,max(1.1rem,calc(100cqw / (var(--n) * .66))))}
 
 .lab .lh h3{--lh:2.05rem;height:var(--lh);line-height:var(--lh);font-size:min(1.95rem,max(1.1rem,calc(100cqw / (var(--n) * .71))));display:flex!important;align-items:center}
+
+/* testing cards: THC-first dropdown */
+.lab .mb2{display:grid;gap:18px;padding:6px 0 8px;animation:mbin .3s ease}
+@keyframes mbin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lab .thc{border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--ac) 9%,transparent);padding:14px 16px 14px;display:grid;gap:12px}
+.lab .thcm{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lab .thcm b{font-size:2.5rem;line-height:1;letter-spacing:-.02em;font-weight:800;color:var(--fg)}
+.lab .thcm small{font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ac)}
+.lab .cn{margin:0;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:0;border-top:1px solid var(--line);padding-top:12px}
+.lab .cn>div{padding:0 12px;border-left:1px solid var(--line)}.lab .cn>div:first-child{padding-left:0;border-left:0}
+.lab .cn dt,.lab .mg dt,.lab .mt>b{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 4px;display:block}
+.lab .cn dd{margin:0;font-size:1.05rem;font-weight:800;color:var(--fg)}
+.lab .tq{margin:0;padding:2px 0 2px 14px;border-left:3px solid var(--st);font-size:1.02rem;line-height:1.4;font-style:italic;color:var(--fg)}
+.lab .mg{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.lab .mg dd{margin:0;font-size:.98rem;font-weight:700;color:var(--fg);line-height:1.3}
+.lab .mt{border-top:1px solid var(--line);padding-top:14px}.lab .mt .tl{margin-top:10px}
+@media(max-width:560px){.lab .thcm b{font-size:2.2rem}.lab .cn dd{font-size:.98rem}.lab .cn>div{padding:0 9px}}
+.lab .cn{grid-template-columns:.8fr .8fr 1.5fr}.lab .cn>div{display:flex;flex-direction:column;justify-content:space-between}
+.lab .tq{border-left-color:var(--ac)}
