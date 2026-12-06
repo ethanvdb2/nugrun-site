@@ -937,12 +937,12 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(min-width:821px){.fyb{padding-top:64px}}
 @media(max-width:560px){#batches{gap:20px}}
 
-/* home: flavor statement over a macro photo stretch */
-.stmt{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(300px,36vw,480px);background:#051623}
-.stmt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2;filter:saturate(.9) contrast(1.05)}
-.stmt:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,22,35,.92) 0%,rgba(5,22,35,.78) 34%,rgba(5,22,35,.3) 68%,rgba(5,22,35,.12) 100%),linear-gradient(180deg,rgba(5,22,35,.35),rgba(5,22,35,0) 30%,rgba(5,22,35,0) 70%,rgba(5,22,35,.45))}
-.stmt-in{padding-block:clamp(48px,7vw,96px)}
-.stmt h2{margin:0;font-family:"Mangueira",system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:.92;font-size:clamp(2.5rem,8.2vw,7.2rem);color:#fff;text-wrap:balance}
-.stmt h2 em{font-style:normal;color:var(--gold,#d4af37)}
+/* home: Fire in, fire out. statement, hand-written on brand blue */
+.stmt{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;justify-items:center;text-align:center;min-height:clamp(300px,28vw,400px);background:radial-gradient(ellipse 70% 120% at 50% 0%,#0a5a8a 0%,#05476f 38%,#04304f 100%)}
+.stmt:before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(1900px,210vw);aspect-ratio:1;translate:-50% -50%;background:#f0cf5a;opacity:.075;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 30%,transparent 100%);-webkit-mask-size:contain,100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-composite:source-in;mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 30%,transparent 100%);mask-size:contain,100% 100%;mask-repeat:no-repeat;mask-position:center;mask-composite:intersect}
+.stmt-in{padding-block:clamp(44px,5vw,72px)}
+.stmt h2{margin:0;display:grid;gap:clamp(0px,.6vw,8px);font-family:"Rock Salt",cursive;font-weight:400;text-transform:none;letter-spacing:.005em;line-height:1.12;font-size:clamp(2.9rem,9vw,7.4rem);color:#fff;rotate:-3deg;text-shadow:0 6px 28px rgba(2,16,28,.45)}
 .stmt h2:after{display:none}
-@media(max-width:700px){.stmt{min-height:340px}.stmt>img{object-position:70% 50%}.stmt:before{background:linear-gradient(180deg,rgba(5,22,35,.55),rgba(5,22,35,.7))}.stmt h2{font-size:clamp(2.3rem,12.4vw,3.6rem)}}
+.stmt .l1{justify-self:center;margin-right:clamp(0px,14vw,240px)}
+.stmt .l2{color:var(--gold,#d4af37);justify-self:center;margin-left:clamp(0px,10vw,170px)}
+@media(max-width:700px){.stmt{min-height:300px}.stmt h2{font-size:clamp(2.6rem,15.5vw,4.4rem);line-height:1.2}.stmt .l1,.stmt .l2{margin:0}}
