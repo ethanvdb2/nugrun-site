@@ -1058,3 +1058,21 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 
 .lab .lng{container-type:inline-size;height:1.1rem;display:flex;align-items:center;margin:2px 0 0;line-height:1}
 .lab .lng span{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:min(.74rem,max(.62rem,calc(100cqw / (var(--l) * .74))));letter-spacing:.1em}
+
+/* testing cards: refined details row */
+.lab .meta{gap:0;padding-top:4px;margin-top:2px;grid-template-columns:1.45fr 1fr 1fr}
+.lab .meta.m2{grid-template-columns:1fr 1fr}
+.lab .meta>div{padding:0 12px;border-left:1px solid var(--line);min-width:0}
+.lab .meta>div:first-child{padding-left:0;border-left:0}
+.lab .meta dt{font-size:.69rem;letter-spacing:.12em;margin:0 0 5px}
+.lab .meta dd{font-size:.94rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab .meta>div:first-child dd{font-weight:800}
+@media(max-width:560px){.lab .meta>div{padding:0 9px}.lab .meta dd{font-size:.86rem}.lab .meta dt{font-size:.64rem;letter-spacing:.08em}}
+
+.lab .meta,.lab .meta.m3{grid-template-columns:minmax(0,1fr) auto auto}.lab .meta.m2{grid-template-columns:auto auto}
+.lab .meta dt{font-size:.6rem;letter-spacing:.07em;white-space:nowrap}
+.lab .meta dd{font-size:.92rem}
+.lab .meta>div{padding:0 13px}
+@media(max-width:560px){.lab .meta>div{padding:0 9px}.lab .meta dd{font-size:.86rem}.lab .meta dt{font-size:.58rem;letter-spacing:.05em}}
+.lab .meta>div{padding:0 10px}.lab .meta>div:first-child{padding-left:0}.lab .meta dd{font-size:.9rem}
+@media(max-width:560px){.lab .meta>div{padding:0 7px}.lab .meta>div:first-child{padding-left:0}.lab .meta dd{font-size:.84rem}}
