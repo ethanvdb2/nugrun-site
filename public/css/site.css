@@ -1083,3 +1083,10 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 @media(max-width:560px){.lab .meta dd{font-size:.88rem}.lab .meta dt{font-size:.6rem;letter-spacing:.02em}.lab .meta>div{padding:0 6px}.lab .meta>div:first-child{padding-left:0}}
 @media(max-width:380px){.lab .meta dd{font-size:.82rem}.lab .meta dt{font-size:.56rem}}
 #more[hidden]{display:none}
+/* testing cards: brand swirl texture in label header */
+.lab>.lh{overflow:hidden}
+.lab>.lh>*{position:relative;z-index:1}
+.lab>.lh:after{content:"";position:absolute;z-index:0;right:-70px;top:50%;width:300px;aspect-ratio:1;translate:0 -50%;background:#fff;opacity:.11;pointer-events:none;-webkit-mask:url(/img/swirl.svg) center/contain no-repeat;mask:url(/img/swirl.svg) center/contain no-repeat}
+@media(max-width:560px){.lab>.lh:after{width:250px;right:-60px}}
+.lab>.lh:after{opacity:.085;right:-90px;width:320px;-webkit-mask:url(/img/swirl.svg) center/contain no-repeat,linear-gradient(270deg,#000 25%,transparent 75%);-webkit-mask-composite:source-in;mask:url(/img/swirl.svg) center/contain no-repeat,linear-gradient(270deg,#000 25%,transparent 75%);mask-composite:intersect}
+@media(max-width:560px){.lab>.lh:after{width:260px;right:-70px}}
