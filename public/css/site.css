@@ -937,10 +937,13 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(min-width:821px){.fyb{padding-top:64px}}
 @media(max-width:560px){#batches{gap:20px}}
 
-/* home: Fire in, fire out. hand-lettered across a gold resin stretch */
-.stmt{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(220px,24vw,340px);background:radial-gradient(ellipse 80% 140% at 50% 0%,#f3c93e 0%,#e6b52a 55%,#d4a21f 100%)}
+/* home: Fire in, fire out. hand-lettered across a navy stretch */
+.stmt{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(220px,24vw,340px);background:linear-gradient(180deg,#071c2d,#051623 55%,#041320)}
+.stmt:before,.stmt:after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.45) 20%,rgba(212,175,55,.45) 80%,transparent)}
+.stmt:before{top:0}.stmt:after{bottom:0}
 .stmt-in{width:100%;padding-block:clamp(36px,4.5vw,64px)}
-.stmt h2{margin:0;white-space:nowrap;text-align:center;font-family:"Rock Salt",cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.25;font-size:clamp(1.9rem,8.6vw,7.4rem);color:#04273e;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.stmt h2{margin:0;white-space:nowrap;text-align:center;font-family:"Rock Salt",cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.25;font-size:clamp(1.9rem,8.6vw,7.4rem);color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.stmt h2 em{font-style:normal;color:var(--gold2,#e6c15a)}
 .stmt h2:after{display:none}
 .stmt h2.reveal{transition:opacity .7s}
 .stmt h2.reveal:not(.in){transform:none}
