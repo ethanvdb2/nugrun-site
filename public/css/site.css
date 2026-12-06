@@ -998,3 +998,9 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 
 /* testing cards: equal header height so rows line up */
 @media(min-width:561px){.lab .lh h3{min-height:2.04em;display:flex;align-items:center}}
+
+/* testing cards: plain batch code, clearer type icon */
+.lab .lh .bn{border:0;background:none;padding:0;font-size:1.05rem;letter-spacing:.1em;border-radius:0}
+.lab .lh .fmt{position:relative;padding-left:12px}
+.lab .lh .fmt:before{content:"";position:absolute;left:0;top:50%;width:1px;height:14px;margin-top:-7px;background:rgba(255,255,255,.4)}
+.lab .lh .tyi{color:rgba(255,255,255,.92)}
