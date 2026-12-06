@@ -967,3 +967,7 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .tfil b{font-weight:800}.tfil button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}.tfil button:hover{border-color:var(--gold);color:var(--gold2)}
 .tfil .tp-car{color:var(--tp-car)}.tfil .tp-lim{color:var(--tp-lim)}.tfil .tp-myr{color:var(--tp-myr)}.tfil .tp-lin{color:var(--tp-lin)}.tfil .tp-hum{color:var(--tp-hum)}.tfil .tp-pin{color:var(--tp-pin)}.tfil .tp-tpo{color:var(--tp-tpo)}.tfil .tp-oci{color:var(--tp-oci)}.tfil .tp-tpe{color:var(--tp-tpe)}.tfil .tp-gua{color:var(--tp-gua)}
 .tfil{color:var(--fg)}.tfil span{color:var(--mut)}.tfil button{background:transparent}
+/* testing cards: type stripe behind the strain name */
+.lab>h3{position:relative;margin:2px -22px 2px;padding:13px 22px 12px;background:var(--ac);color:#051623;font-size:clamp(1.35rem,2.3vw,1.7rem);line-height:1.04;letter-spacing:.005em;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18)}
+.lab>h3:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent 55%);pointer-events:none}
+@media(max-width:560px){.lab>h3{margin-inline:-18px;padding-inline:18px}}
