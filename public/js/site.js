@@ -69,8 +69,6 @@ var q=$('#q'),c=$('#count'),lim=24,mb=$('#more'),ty='',tf='';var TN={car:'Caryop
 chips($('#chips'),uniq(B.map(function(b){return b.type})),function(v){ty=v;lim=24;render()},'All types');
 function row(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''}
 function tcls(t,n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'t-indica':d==='s'?'t-sativa':'t-hybrid'}
-var CM={'Verdant':'verdant','Sonoran Roots':'sonoran-roots','CULT Cannabis':'cult','CULT':'cult','Legends Canna':'legends','FENO':'feno'};
-function cmk(c){var f=CM[c];return f?'<span class="cm" aria-hidden="true"><img src="/img/cult/'+f+'.png" alt="" loading="lazy" decoding="async"></span>':''}
 function fdt(s){var m=String(s||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);if(!m)return s||'';var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],y=+m[3];if(y<100)y+=2000;return M[+m[1]-1]+' '+(+m[2])+' \u2019'+String(y).slice(-2)}
 function dlab(n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'Indica':d==='s'?'Sativa':'Hybrid'}
 function pf(s){return parseFloat(String(s).replace('%',''))||0}
@@ -78,7 +76,7 @@ function tk(n){var k=String(n).toLowerCase();return k.indexOf('caryo')>-1?'car':
 function tnm(n){return String(n).replace(/^D,L-/,'').replace(/^trans-beta-/i,'').replace(/^[α-ωβ]-/,'').replace(/^./,function(m){return m.toUpperCase()})}
 function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i,k:tk(p.n)}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
-return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><header class="lh"><div class="lt"><span class="bn">'+esc(b.batch)+'</span><span class="fmt">'+esc(b.type)+'</span>'+cmk(b.cultivator)+'</div><h3 style="--n:'+Math.max(10,String(b.name).length)+'">'+esc(b.name)+'</h3></header>'
+return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><header class="lh"><div class="lt"><span class="bn">'+esc(b.batch)+'</span><span class="fmt">'+esc(b.type)+'</span></div><h3 style="--n:'+Math.max(10,String(b.name).length)+'">'+esc(b.name)+'</h3></header>'
 +(b.lineage&&!/^unknown$/i.test(b.lineage)?'<p class="lng" title="'+esc(b.lineage)+'"><span style="--l:'+Math.max(20,String(b.lineage).length)+'">'+esc(b.lineage).split(/\s+x\s+/i).join(' <i>&times;</i> ')+'</span></p>':'<p class="lng unk"><span style="--l:20">Unknown lineage</span></p>')
 +(b.taste?'<p class="tst"><span style="--t:'+Math.max(18,String(b.taste).length)+'">“'+esc(b.taste)+'”</span></p>':'')
 +'<div class="st2"><div class="s-t"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div><div class="s-h"><b>'+esc(b.thc)+'</b><small>Total THC</small></div></div>'
