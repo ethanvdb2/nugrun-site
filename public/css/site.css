@@ -967,7 +967,14 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .tfil b{font-weight:800}.tfil button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.85rem}.tfil button:hover{border-color:var(--gold);color:var(--gold2)}
 .tfil .tp-car{color:var(--tp-car)}.tfil .tp-lim{color:var(--tp-lim)}.tfil .tp-myr{color:var(--tp-myr)}.tfil .tp-lin{color:var(--tp-lin)}.tfil .tp-hum{color:var(--tp-hum)}.tfil .tp-pin{color:var(--tp-pin)}.tfil .tp-tpo{color:var(--tp-tpo)}.tfil .tp-oci{color:var(--tp-oci)}.tfil .tp-tpe{color:var(--tp-tpe)}.tfil .tp-gua{color:var(--tp-gua)}
 .tfil{color:var(--fg)}.tfil span{color:var(--mut)}.tfil button{background:transparent}
-/* testing cards: type stripe behind the strain name */
-.lab>h3{position:relative;margin:2px -22px 2px;padding:13px 22px 12px;background:var(--ac);color:#051623;font-size:clamp(1.35rem,2.3vw,1.7rem);line-height:1.04;letter-spacing:.005em;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18)}
-.lab>h3:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent 55%);pointer-events:none}
-@media(max-width:560px){.lab>h3{margin-inline:-18px;padding-inline:18px}}
+/* testing cards: label-style header */
+.lab{border-color:color-mix(in srgb,var(--ac) 38%,var(--line))}
+.lab>.lh{position:relative;margin:-22px -22px 6px;padding:15px 22px 16px;background:var(--ac);color:#051623;box-shadow:inset 0 -5px 0 rgba(5,22,35,.16)}
+.lab>.lh:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.2),transparent 60%);pointer-events:none}
+.lab .lh .lt{position:relative;margin:0 0 9px}
+.lab .lh .pill{color:rgba(5,22,35,.78);font-weight:800;letter-spacing:.15em}.lab .lh .pill .dot{display:none}.lab .lh .pill em,.lab .lh .pill em.ptype-cured{color:inherit}
+.lab .lh .bn{color:#051623;border:1.5px solid rgba(5,22,35,.5);border-radius:6px;padding:2px 7px;font-weight:800}
+.lab .lh h3{position:relative;margin:0;color:#051623;font-size:clamp(1.5rem,2.6vw,1.95rem);line-height:1.02;letter-spacing:.005em}
+.lab .btn{border-color:color-mix(in srgb,var(--ac) 75%,transparent)}.lab .btn:hover{background:var(--ac);border-color:var(--ac);color:#051623}
+.lab .more summary:hover,.lab .more summary:focus-visible{color:var(--ac)}.lab .more summary:focus-visible{outline-color:var(--ac)}
+@media(max-width:560px){.lab>.lh{margin:-20px -18px 6px;padding:14px 18px 15px}}
