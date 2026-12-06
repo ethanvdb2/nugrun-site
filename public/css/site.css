@@ -1030,3 +1030,21 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 @media(max-width:560px){.lab .thcm b{font-size:2.2rem}.lab .cn dd{font-size:.98rem}.lab .cn>div{padding:0 9px}}
 .lab .cn{grid-template-columns:.8fr .8fr 1.5fr}.lab .cn>div{display:flex;flex-direction:column;justify-content:space-between}
 .lab .tq{border-left-color:var(--ac)}
+
+/* testing cards: everything on the front */
+.lab .tst{margin:-2px 0 0;font-size:.98rem;line-height:1.35;font-style:italic;color:var(--fg)}
+.lab .st2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2px 0}
+.lab .st2>div{padding:12px 0 12px}.lab .st2>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.lab .st2 b{display:block;font-size:clamp(1.9rem,3.2vw,2.3rem);line-height:1;letter-spacing:-.02em;font-weight:800}
+.lab .st2 .s-t b{color:var(--gold)}.lab .st2 .s-h b{color:var(--fg)}
+.lab .st2 small{display:block;margin-top:7px;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.lab .st2 .s-t small{color:var(--gold)}.lab .st2 .s-h small{color:var(--ac)}
+.lab .meta{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:12px 14px;padding-top:2px}
+.lab .meta dt{font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 3px}
+.lab .meta dd{margin:0;font-size:.88rem;font-weight:700;color:var(--fg);line-height:1.25}
+.lab .meta>div:first-child:nth-last-child(n+3){grid-column:span 1}
+
+.lab .meta{display:grid;grid-template-columns:1fr 1fr}.lab .meta.m3{grid-template-columns:1.5fr 1fr 1fr}.lab .meta.m4{grid-template-columns:1fr 1fr}
+.lab .meta dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab .st2 .s-h small{color:rgba(255,255,255,.78)}
+@media(max-width:560px){.lab .meta.m3{grid-template-columns:1.45fr 1fr 1fr;gap:12px 10px}.lab .meta dt{letter-spacing:.1em}}
