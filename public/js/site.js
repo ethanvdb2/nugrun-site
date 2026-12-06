@@ -65,13 +65,13 @@ function chips(el,vals,cb,all){var cur='';el.innerHTML=[all].concat(vals).map(fu
 el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$$('.chip',el).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cur=b.getAttribute('data-v');cb(cur)}}
 function uniq(a){return a.filter(function(v,i,x){return v&&x.indexOf(v)===i})}
 var ST={};var tg=$('#batches');if(tg)Promise.all([j('/data/batches.json'),j('/data/strain-types.json').catch(function(){return{}})]).then(function(R){ST=R[1]||{};var B=R[0];B.forEach(function(b){if(/live resin/i.test(b.type))b.type='Live Resin'});
-var q=$('#q'),c=$('#count'),lim=24,mb=$('#more'),ty='';
+var q=$('#q'),c=$('#count'),lim=24,mb=$('#more'),ty='',tf='';var TN={car:'Caryophyllene',lim:'Limonene',myr:'Myrcene',lin:'Linalool',hum:'Humulene',pin:'Pinene',tpo:'Terpinolene',oci:'Ocimene',tpe:'Terpinene',gua:'Guaiol'};function tpct(b,k){var m=0;b.terps.forEach(function(p){if(tk(p.n)===k)m=Math.max(m,pf(p.p))});return m}
 chips($('#chips'),uniq(B.map(function(b){return b.type})),function(v){ty=v;lim=24;render()},'All types');
 function row(l,v){return v?'<dt>'+l+'</dt><dd>'+esc(v)+'</dd>':''}
 function tcls(t,n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'t-indica':d==='s'?'t-sativa':'t-hybrid'}
 function dlab(n){var d=ST[String(n).toUpperCase()]||'h';return d==='i'?'Indica':d==='s'?'Sativa':'Hybrid'}
 function pf(s){return parseFloat(String(s).replace('%',''))||0}
-function tk(n){var k=String(n).toLowerCase();return k.indexOf('caryo')>-1?'car':k.indexOf('limon')>-1?'lim':k.indexOf('myrc')>-1?'myr':k.indexOf('linal')>-1?'lin':k.indexOf('humul')>-1?'hum':k.indexOf('pinene')>-1?'pin':k.indexOf('terpinolene')>-1?'tpo':k.indexOf('ocimene')>-1?'oci':k.indexOf('terpinene')>-1?'tpe':k.indexOf('guaiol')>-1?'gua':'oth'}
+function tk(n){var k=String(n).toLowerCase();return k.indexOf('caryo')>-1?'car':k.indexOf('limon')>-1?'lim':k.indexOf('myrc')>-1?'myr':k.indexOf('linal')>-1?'lin':k.indexOf('humul')>-1?'hum':k.indexOf('terpinene')>-1?'tpe':k.indexOf('pinene')>-1?'pin':k.indexOf('terpinolene')>-1?'tpo':k.indexOf('ocimene')>-1?'oci':k.indexOf('guaiol')>-1?'gua':'oth'}
 function tnm(n){return String(n).replace(/^D,L-/,'').replace(/^trans-beta-/i,'').replace(/^[α-ωβ]-/,'').replace(/^./,function(m){return m.toUpperCase()})}
 function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i,k:tk(p.n)}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
@@ -89,10 +89,10 @@ return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><div
 +'<p class="lin"><small>Cannabinoids</small>Δ9 '+esc(b.d9)+' · THCa '+esc(b.thca)+'</p>'
 +'<ul class="tl">'+segs.map(function(s){return'<li class="tp-'+s.k+'"><span>'+esc(s.n)+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul>'
 +'<div class="dts"><span>Harvested <b>'+esc(b.harvest)+'</b></span><span>Manufactured <b>'+esc(b.made)+'</b></span></div></div></details></article>'}
-function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!s||(function(h){return h.indexOf(s)>-1||h.replace(/[^a-z0-9]/g,'').indexOf(s.replace(/[^a-z0-9]/g,''))>-1})((b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase()))});
-c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;
+function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!tf||tpct(b,tf)>0)&&(!s||(function(h){return h.indexOf(s)>-1||h.replace(/[^a-z0-9]/g,'').indexOf(s.replace(/[^a-z0-9]/g,''))>-1})((b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase()))});
+if(tf)r.sort(function(x,y){return tpct(y,tf)-tpct(x,tf)});c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;
 tg.innerHTML=r.slice(0,lim).map(card).join('')||'<p class="mut">No batches match that search.</p>'}
-q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};var h=location.hash.slice(1);if(h)q.value=decodeURIComponent(h);render()});
+q.oninput=function(){lim=24;render()};mb.onclick=function(){lim+=24;render()};var h=decodeURIComponent(location.hash.slice(1));var tm=h.match(/^terp:(\w+)$/);if(tm&&TN[tm[1]]){tf=tm[1];var bn=document.createElement('div');bn.className='tfil';bn.innerHTML='<span>Showing batches with <b class="tp-'+tf+'">'+TN[tf]+'</b>, highest first</span><button type="button">Clear</button>';tg.parentNode.insertBefore(bn,tg);bn.querySelector('button').onclick=function(){tf='';bn.remove();history.replaceState(null,'',location.pathname);render()}}else if(h)q.value=h;render()});
 /* home: featured batches + drop teaser */
 var fe=$('#featured');if(fe)Promise.all([j('/data/batches.json'),j('/data/strain-types.json').catch(function(){return{}})]).then(function(R){var B=R[0],T=R[1]||{};function dm(n){var d=T[String(n).toUpperCase()]||'h';return d==='i'?['Indica','t-indica']:d==='s'?['Sativa','t-sativa']:['Hybrid','t-hybrid']}fe.innerHTML=B.slice(0,3).map(function(b){var d=dm(b.name);return'<a class="card mini lab-mini '+d[1]+'" href="/testing#'+encodeURIComponent(b.batch)+'" style="text-decoration:none"><span class="pill"><i class="dot"></i>'+d[0]+' · '+esc(b.type)+'</span><h3>'+esc(b.name)+'</h3><div class="t"><span>Total terpenes</span><b>'+esc(b.totalTerps)+'</b></div><div class="t"><span>Total cannabinoids</span><b>'+esc(b.total)+'</b></div><div class="t"><span>Cultivated by</span><span>'+esc(b.cultivator||'—')+'</span></div><div class="t"><span>Batch</span><span>'+esc(b.batch)+'</span></div></a>'}).join('')});
 var tz=$('#tz');if(tz)getD().then(function(D){var s={};D.stores.forEach(function(x){x.items.forEach(function(i){s[i.strain]=1})});tz.textContent='Latest drop list: '+D.label;$('#tz2').textContent=Object.keys(s).length+' strains across '+D.stores.length+' dispensaries this week.'});
@@ -174,3 +174,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false)}
 d.addEventListener('click',function(e){if(e.target.closest('.ddm a'))set(false)});
 if(window.matchMedia('(max-width:820px)').matches&&b.hasAttribute('data-on'))set(true);
 })();
+
+/* learn: batches per terpene */
+(function(){var els=document.querySelectorAll('.tbat');if(!els.length)return;
+var M=[['caryo','car'],['limon','lim'],['myrc','myr'],['linal','lin'],['humul','hum'],['terpinene','tpe'],['pinene','pin'],['terpinolene','tpo'],['ocimene','oci'],['guaiol','gua']];
+function k(n){n=String(n).toLowerCase();for(var i=0;i<M.length;i++)if(n.indexOf(M[i][0])>-1)return M[i][1];return''}
+function pf(s){return parseFloat(String(s).replace('%',''))||0}
+function ti(s){return String(s).toLowerCase().replace(/\b\w/g,function(m){return m.toUpperCase()})}
+function es(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('/data/batches.json').then(function(r){return r.json()}).then(function(B){var N=B.length,S={};
+B.forEach(function(b){var seen={};(b.terps||[]).forEach(function(p,i){var x=k(p.n);if(!x)return;var o=S[x]||(S[x]={lead:0,rows:[]});if(i===0&&!seen.l){o.lead++;seen.l=1}var v=pf(p.p),f=seen[x];if(!f||v>f.v){if(f)o.rows.splice(o.rows.indexOf(f),1);f={b:b,v:v,p:p.p};seen[x]=f;o.rows.push(f)}})});
+els.forEach(function(el){var x=el.getAttribute('data-k'),o=S[x];if(!o||!o.rows.length)return;
+o.rows.sort(function(a,b){return b.v-a.v});var n=o.rows.length,lead=o.lead>0,share=(lead?o.lead:n)/N*100;
+el.innerHTML='<b class="tbl2">In our batches</b><p class="tbs">'+(lead?'Leads in <strong>'+o.lead+'</strong> of '+N+' tested batches.':'Shows up in <strong>'+n+'</strong> of '+N+' tested batches.')+'</p><div class="tbm" aria-hidden="true"><i style="width:'+Math.max(3,share).toFixed(1)+'%"></i></div><ul class="tbr">'+o.rows.slice(0,3).map(function(r){return'<li><a href="/testing#'+encodeURIComponent(r.b.batch)+'"><span class="tn">'+es(ti(r.b.name))+'</span><em>'+(/cured/i.test(r.b.type)?'Cured':'Live')+'</em><b>'+es(r.p)+'</b></a></li>'}).join('')+'</ul><a class="tba" href="/testing#terp:'+x+'">See all '+n+' batches <span aria-hidden="true">&rarr;</span></a>';
+el.hidden=false})}).catch(function(){})})();
