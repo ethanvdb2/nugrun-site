@@ -989,3 +989,9 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 /* testing cards: lineage line under the band */
 .lab .lng{margin:2px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:var(--mut)}
 .lab .lng i{font-style:normal;color:var(--ac);margin:0 .15em;font-weight:800}
+
+/* testing cards: batch number leads, type as a subtle icon */
+.lab .lh .lt{justify-content:flex-start;align-items:center;gap:10px}
+.lab .lh .bn{font-size:.95rem;padding:3px 10px;color:#fff;border:1.5px solid rgba(255,255,255,.75);border-radius:7px;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.14)}
+.lab .lh .fmt{font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.lab .lh .tyi{margin-left:auto;display:inline-flex;color:rgba(255,255,255,.62)}
