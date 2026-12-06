@@ -1004,3 +1004,4 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .lab .lh .fmt{position:relative;padding-left:12px}
 .lab .lh .fmt:before{content:"";position:absolute;left:0;top:50%;width:1px;height:14px;margin-top:-7px;background:rgba(255,255,255,.4)}
 .lab .lh .tyi{color:rgba(255,255,255,.92)}
+.lab .lh .bn{font-family:"Mangueira",system-ui,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.1em}
