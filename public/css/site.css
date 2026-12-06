@@ -989,16 +989,3 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 /* testing cards: lineage line under the band */
 .lab .lng{margin:2px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:var(--mut)}
 .lab .lng i{font-style:normal;color:var(--ac);margin:0 .15em;font-weight:800}
-
-/* testing cards: type + format moved to a quiet footer */
-.lab>.lh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 22px 17px}
-.lab .lh h3{flex:1;min-width:0}
-.lab .lh .bn{flex:none;margin-top:3px}
-.lab .lf{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.lab .lf .dot{width:8px;height:8px;border-radius:50%;background:var(--st);box-shadow:0 0 0 2px rgba(255,255,255,.14);flex:none}
-.lab .lf em{font-style:normal}.lab .lf em.ptype-cured{color:#c9695a}
-@media(max-width:560px){.lab>.lh{padding:16px 18px 15px}}
-
-.lab .lf .dot{background:var(--ac)}
-.lab .lf .bn{margin-left:auto;border:0;padding:0;font-size:.74rem;letter-spacing:.08em;color:var(--mut)}
-.lab>.lh{display:block}
