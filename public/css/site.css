@@ -950,6 +950,6 @@ body:has(.joinsec) .ftr{margin-top:0}
 .cat:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 @media(max-width:767px){.catl{font-size:23px;margin:0 0 14px 9px}}
 /* shared navy grade so the six photos read as one set */
-.cat:before{content:"";position:absolute;inset:0;z-index:1;background:#073a5e;mix-blend-mode:soft-light;opacity:.55;pointer-events:none;transition:opacity .6s}
-.cat img{filter:saturate(.92) contrast(1.02)}
-@media(hover:hover){.cat:hover:before{opacity:.25}}
+.cat:before{content:"";position:absolute;inset:0;z-index:1;background:#073a5e;mix-blend-mode:soft-light;opacity:.2;pointer-events:none;transition:opacity .6s}
+.cat img{filter:saturate(.97)}
+@media(hover:hover){.cat:hover:before{opacity:.08}}
