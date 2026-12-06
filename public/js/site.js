@@ -75,7 +75,7 @@ function tk(n){var k=String(n).toLowerCase();return k.indexOf('caryo')>-1?'car':
 function tnm(n){return String(n).replace(/^D,L-/,'').replace(/^trans-beta-/i,'').replace(/^[α-ωβ]-/,'').replace(/^./,function(m){return m.toUpperCase()})}
 function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i,k:tk(p.n)}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
-return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><header class="lh"><div class="lt"><span class="pill"><i class="dot"></i>'+dlab(b.name)+' · <em class="'+(/cured/i.test(b.type)?'ptype-cured':'')+'">'+esc(b.type)+'</em></span><span class="bn">'+esc(b.batch)+'</span></div><h3>'+esc(b.name)+'</h3></header>'
+return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><header class="lh"><h3>'+esc(b.name)+'</h3></header>'
 +(b.lineage&&!/^unknown$/i.test(b.lineage)?'<p class="lng" title="Lineage">'+esc(b.lineage).split(/\s+x\s+/i).join(' <i>&times;</i> ')+'</p>':'')
 +'<div class="pot"><div class="hl"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div></div>'
 +'<div class="terp"><div class="bar" role="img" aria-label="Top terpenes">'+segs.map(function(s){return'<span class="tp-'+s.k+'" style="width:'+s.w.toFixed(1)+'%"></span>'}).join('')+(oth>0?'<span class="so" style="width:'+oth.toFixed(1)+'%"></span>':'')+'</div><ul class="top3">'+segs.slice(0,3).map(function(s){return'<li class="tp-'+s.k+'"><span>'+esc(tnm(s.n))+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul></div>'
@@ -88,7 +88,7 @@ return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><hea
 +(b.effect?'<p class="lin"><small>Effect</small>'+esc(b.effect)+'</p>':'')
 +'<p class="lin"><small>Cannabinoids</small>Δ9 '+esc(b.d9)+' · THCa '+esc(b.thca)+'</p>'
 +'<ul class="tl">'+segs.map(function(s){return'<li class="tp-'+s.k+'"><span>'+esc(s.n)+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul>'
-+'<div class="dts"><span>Harvested <b>'+esc(b.harvest)+'</b></span><span>Manufactured <b>'+esc(b.made)+'</b></span></div></div></details></article>'}
++'<div class="dts"><span>Harvested <b>'+esc(b.harvest)+'</b></span><span>Manufactured <b>'+esc(b.made)+'</b></span></div></div></details><p class="lf"><i class="dot"></i>'+dlab(b.name)+' · <em class="'+(/cured/i.test(b.type)?'ptype-cured':'')+'">'+esc(b.type)+'</em><span class="bn">'+esc(b.batch)+'</span></p></article>'}
 function render(){var s=q.value.toLowerCase().trim();var r=B.filter(function(b){return(!ty||b.type===ty)&&(!tf||tpct(b,tf)>0)&&(!s||(function(h){return h.indexOf(s)>-1||h.replace(/[^a-z0-9]/g,'').indexOf(s.replace(/[^a-z0-9]/g,''))>-1})((b.name+' '+b.batch+' '+b.cultivator+' '+b.lineage+' '+b.type).toLowerCase()))});
 if(tf)r.sort(function(x,y){return tpct(y,tf)-tpct(x,tf)});c.textContent=r.length+' of '+B.length+' batches';mb.hidden=r.length<=lim;
 tg.innerHTML=r.slice(0,lim).map(card).join('')||'<p class="mut">No batches match that search.</p>'}
