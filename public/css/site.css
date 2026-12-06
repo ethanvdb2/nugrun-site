@@ -978,3 +978,10 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .lab .btn{border-color:color-mix(in srgb,var(--ac) 75%,transparent)}.lab .btn:hover{background:var(--ac);border-color:var(--ac);color:#051623}
 .lab .more summary:hover,.lab .more summary:focus-visible{color:var(--ac)}.lab .more summary:focus-visible{outline-color:var(--ac)}
 @media(max-width:560px){.lab>.lh{margin:-20px -18px 6px;padding:14px 18px 15px}}
+/* testing cards: sticker colors + white title */
+.lab{--st:#5d7547}.lab.t-indica{--st:#452459}.lab.t-hybrid{--st:#5d7547}.lab.t-sativa{--st:#8a0f1a}
+.lab>.lh{background:var(--st);color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.22)}
+.lab>.lh:before{background:linear-gradient(100deg,rgba(255,255,255,.13),transparent 60%)}
+.lab .lh h3{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.lab .lh .pill{color:rgba(255,255,255,.86)}
+.lab .lh .bn{color:#fff;border-color:rgba(255,255,255,.6)}
