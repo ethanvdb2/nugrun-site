@@ -77,9 +77,9 @@ function tnm(n){return String(n).replace(/^D,L-/,'').replace(/^trans-beta-/i,'')
 function card(b){var tt=pf(b.totalTerps)||1,sum=0,segs=b.terps.map(function(p,i){var w=Math.max(2,pf(p.p)/tt*100);sum+=w;return{n:p.n,p:p.p,w:w,i:i,k:tk(p.n)}});var oth=Math.max(0,100-sum);if(sum>100)segs.forEach(function(s){s.w=s.w/sum*100});
 var gen=b.genetics&&!/^unknown$/i.test(b.genetics);
 return'<article class="lab '+tcls(b.type,b.name)+'" id="b-'+esc(b.batch)+'"><header class="lh"><div class="lt"><span class="bn">'+esc(b.batch)+'</span><span class="fmt">'+esc(b.type)+'</span><span class="tyi" role="img" title="'+dlab(b.name)+'" aria-label="'+dlab(b.name)+'">'+tyico(dlab(b.name))+'</span></div><h3 style="--n:'+Math.max(10,String(b.name).length)+'">'+esc(b.name)+'</h3></header>'
-+(b.lineage&&!/^unknown$/i.test(b.lineage)?'<p class="lng" title="Lineage">'+esc(b.lineage).split(/\s+x\s+/i).join(' <i>&times;</i> ')+'</p>':'')
-+(b.taste?'<p class="tst">“'+esc(b.taste)+'”</p>':'')
-+'<div class="st2"><div class="s-t"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div><div class="s-h"><b>'+esc(b.thc)+'</b><small>THC</small></div></div>'
++(b.lineage&&!/^unknown$/i.test(b.lineage)?'<p class="lng" title="Lineage">'+esc(b.lineage).split(/\s+x\s+/i).join(' <i>&times;</i> ')+'</p>':'<p class="lng unk">Unknown lineage</p>')
++(b.taste?'<p class="tst"><span style="--t:'+Math.max(18,String(b.taste).length)+'">“'+esc(b.taste)+'”</span></p>':'')
++'<div class="st2"><div class="s-t"><b>'+esc(b.totalTerps)+'</b><small>Total terpenes</small></div><div class="s-h"><b>'+esc(b.thc)+'</b><small>Total THC</small></div></div>'
 +'<div class="terp"><div class="bar" role="img" aria-label="Top terpenes">'+segs.map(function(s){return'<span class="tp-'+s.k+'" style="width:'+s.w.toFixed(1)+'%"></span>'}).join('')+(oth>0?'<span class="so" style="width:'+oth.toFixed(1)+'%"></span>':'')+'</div><ul class="top3">'+segs.slice(0,3).map(function(s){return'<li class="tp-'+s.k+'"><span>'+esc(tnm(s.n))+'</span><b>'+esc(s.p)+'</b></li>'}).join('')+'</ul></div>'
 +'<dl class="meta m'+(2+(b.cultivator?1:0)+(gen?1:0))+'">'+(b.cultivator?'<div><dt>Cultivated by</dt><dd>'+esc(b.cultivator)+'</dd></div>':'')+(gen?'<div><dt>Genetics by</dt><dd>'+esc(b.genetics)+'</dd></div>':'')+'<div><dt>Harvested</dt><dd>'+esc(b.harvest)+'</dd></div><div><dt>Manufactured</dt><dd>'+esc(b.made)+'</dd></div></dl>'
 +'<a class="btn" href="'+esc(b.coa)+'" target="_blank" rel="noopener">View lab analysis <span aria-hidden="true">↗</span></a>'

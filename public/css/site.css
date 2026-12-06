@@ -1048,3 +1048,9 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .lab .meta dd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lab .st2 .s-h small{color:rgba(255,255,255,.78)}
 @media(max-width:560px){.lab .meta.m3{grid-template-columns:1.45fr 1fr 1fr;gap:12px 10px}.lab .meta dt{letter-spacing:.1em}}
+
+/* testing cards: handwritten flavor line */
+.lab .tst{container-type:inline-size;margin:2px 0 0;font-style:normal;line-height:1.5}
+.lab .tst span{display:block;white-space:nowrap;font-family:"Rock Salt",cursive;font-weight:400;font-size:min(1.12rem,calc(100cqw / (var(--t) * .64)));letter-spacing:0;color:var(--fg);transform:rotate(-1deg);transform-origin:left center}
+.lab .lng.unk{opacity:.62}
+.lab .tst span{font-size:min(1.08rem,calc(96cqw / (var(--t) * .78)))}
