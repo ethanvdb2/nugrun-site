@@ -985,3 +985,7 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .lab .lh h3{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.18)}
 .lab .lh .pill{color:rgba(255,255,255,.86)}
 .lab .lh .bn{color:#fff;border-color:rgba(255,255,255,.6)}
+
+/* testing cards: lineage line under the band */
+.lab .lng{margin:2px 0 0;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;color:var(--mut)}
+.lab .lng i{font-style:normal;color:var(--ac);margin:0 .15em;font-weight:800}
