@@ -849,3 +849,19 @@ body:has(.joinsec) .ftr{margin-top:0}
 .fr h3{font-size:1.35rem;color:inherit}.fr .fn{color:var(--gold-d,#8a6f1c)}
 .fr p{max-height:none;opacity:1;margin-top:6px;font-size:.92rem}
 .fr .fth{display:block;width:84px;height:84px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--line)}}
+
+/* format picker: scroll-driven story */
+.fstage{--sb:#dfe6ec;--rx:0deg;--ry:0deg;--rot:0deg;--sp:0;background:var(--sb);transition:background .7s ease}
+.fstage:before{display:none}
+.fstage .fsw{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;rotate:var(--rot);background:#051623;opacity:.07;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 30%,transparent 100%);mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 30%,transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect;pointer-events:none;transition:rotate .15s linear}
+.fstage .fglow{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,100%),rgba(206,177,79,.35),rgba(206,177,79,0) 55%);pointer-events:none;transition:background .2s}
+.fstage .fs{-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);transform:perspective(1000px) rotateY(var(--ry)) rotateX(var(--rx)) scale(.82) translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.fstage .fs.on{transform:perspective(1000px) rotateY(var(--ry)) rotateX(var(--rx)) scale(.88) translateY(calc(var(--sp)*-18px))}
+@media(min-width:821px) and (prefers-reduced-motion:no-preference){
+.fmts.fscroll{height:calc(100vh + 3 * 58vh);padding-block:0}
+.fmts.fscroll>.wrap{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(70px,9vh,110px) 28px;box-sizing:border-box}
+.fmts.fscroll .fpick{margin-top:clamp(14px,3vh,34px)}
+.fmts.fscroll .fstage{width:min(100%,64vh);margin-left:auto}
+.fmts.fscroll .fr{cursor:pointer}
+.fmts.fscroll .fr .fn:after{content:"";display:block;margin-top:8px;height:2px;width:100%;background:rgba(206,177,79,.25);transform-origin:left}
+}
