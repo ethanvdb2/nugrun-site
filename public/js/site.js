@@ -164,3 +164,13 @@ stage.addEventListener('pointerleave',function(){stage.style.setProperty('--ry',
 
 /* learn: terpene filter */
 (function(){var ch=document.querySelectorAll('.lchip');if(!ch.length)return;var cs=document.querySelectorAll('.tcard');ch.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');ch.forEach(function(x){x.classList.toggle('on',x===b)});cs.forEach(function(c){c.hidden=!(f==='all'||(' '+c.getAttribute('data-t')+' ').indexOf(' '+f+' ')>-1)})})})})();
+
+/* nav dropdown */
+(function(){var d=document.querySelector('.dd');if(!d)return;var b=d.querySelector('.ddb');
+function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+b.addEventListener('click',function(e){e.stopPropagation();set(!d.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!d.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false)}});
+d.addEventListener('click',function(e){if(e.target.closest('.ddm a'))set(false)});
+if(window.matchMedia('(max-width:820px)').matches&&b.hasAttribute('data-on'))set(true);
+})();
