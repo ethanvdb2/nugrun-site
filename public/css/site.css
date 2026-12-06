@@ -1100,3 +1100,8 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .thero{padding-bottom:calc(min(58vw,440px) - 20px)}
 .thero .phimg{height:min(58vw,440px);background:url(/img/testing-hero.webp) 62% 100%/cover no-repeat}
 }
+/* testing page spacing polish */
+#batches{gap:24px}
+.lab .meta{margin-bottom:6px}
+@media(min-width:821px){.fyb{padding-top:64px}}
+@media(max-width:560px){#batches{gap:20px}}
