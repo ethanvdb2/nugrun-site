@@ -995,3 +995,6 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 .lab .lh .bn{font-size:.95rem;padding:3px 10px;color:#fff;border:1.5px solid rgba(255,255,255,.75);border-radius:7px;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.14)}
 .lab .lh .fmt{font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .lab .lh .tyi{margin-left:auto;display:inline-flex;color:rgba(255,255,255,.62)}
+
+/* testing cards: equal header height so rows line up */
+@media(min-width:561px){.lab .lh h3{min-height:2.04em;display:flex;align-items:center}}
