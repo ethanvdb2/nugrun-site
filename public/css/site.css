@@ -1090,3 +1090,13 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 @media(max-width:560px){.lab>.lh:after{width:250px;right:-60px}}
 .lab>.lh:after{opacity:.085;right:-90px;width:320px;-webkit-mask:url(/img/swirl.svg) center/contain no-repeat,linear-gradient(270deg,#000 25%,transparent 75%);-webkit-mask-composite:source-in;mask:url(/img/swirl.svg) center/contain no-repeat,linear-gradient(270deg,#000 25%,transparent 75%);mask-composite:intersect}
 @media(max-width:560px){.lab>.lh:after{width:260px;right:-70px}}
+/* testing hero, mobile: image sits below the copy instead of behind it */
+@media(max-width:820px){
+.thero{padding-bottom:calc(min(94vw,480px) + 6px)}
+.thero .phimg{top:auto;bottom:0;height:min(94vw,480px);width:100%;background:url(/img/testing-hero-m.webp) 50% 100%/contain no-repeat;opacity:1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%);mask-image:linear-gradient(180deg,transparent 0,#000 20%);-webkit-mask-composite:source-over;mask-composite:add}
+}
+@media(max-width:560px){.thero{padding-bottom:calc(94vw - 24px)}}
+@media(min-width:561px) and (max-width:820px){
+.thero{padding-bottom:calc(min(58vw,440px) - 20px)}
+.thero .phimg{height:min(58vw,440px);background:url(/img/testing-hero.webp) 62% 100%/cover no-repeat}
+}
