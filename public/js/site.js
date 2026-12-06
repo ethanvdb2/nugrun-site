@@ -161,3 +161,6 @@ stage.addEventListener('pointermove',function(e){var b=stage.getBoundingClientRe
 stage.addEventListener('pointerleave',function(){stage.style.setProperty('--ry','0deg');stage.style.setProperty('--rx','0deg');stage.style.setProperty('--gx','50%');stage.style.setProperty('--gy','100%')});
 }else{R.forEach(function(r,i){r.addEventListener('mouseenter',function(){on(i)});r.addEventListener('focus',function(){on(i)});r.addEventListener('click',function(){on(i)})})}
 })();
+
+/* learn: terpene filter */
+(function(){var ch=document.querySelectorAll('.lchip');if(!ch.length)return;var cs=document.querySelectorAll('.tcard');ch.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');ch.forEach(function(x){x.classList.toggle('on',x===b)});cs.forEach(function(c){c.hidden=!(f==='all'||(' '+c.getAttribute('data-t')+' ').indexOf(' '+f+' ')>-1)})})})})();
