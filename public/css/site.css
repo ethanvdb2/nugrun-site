@@ -937,12 +937,11 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(min-width:821px){.fyb{padding-top:64px}}
 @media(max-width:560px){#batches{gap:20px}}
 
-/* home: Fire in, fire out. statement, hand-written on brand blue */
-.stmt{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;justify-items:center;text-align:center;min-height:clamp(300px,28vw,400px);background:radial-gradient(ellipse 70% 120% at 50% 0%,#0a5a8a 0%,#05476f 38%,#04304f 100%)}
-.stmt:before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(1900px,210vw);aspect-ratio:1;translate:-50% -50%;background:#f0cf5a;opacity:.075;-webkit-mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 30%,transparent 100%);-webkit-mask-size:contain,100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-composite:source-in;mask-image:url(/img/swirl.svg),radial-gradient(closest-side,#000 30%,transparent 100%);mask-size:contain,100% 100%;mask-repeat:no-repeat;mask-position:center;mask-composite:intersect}
-.stmt-in{padding-block:clamp(44px,5vw,72px)}
-.stmt h2{margin:0;display:grid;gap:clamp(0px,.6vw,8px);font-family:"Rock Salt",cursive;font-weight:400;text-transform:none;letter-spacing:.005em;line-height:1.12;font-size:clamp(2.9rem,9vw,7.4rem);color:#fff;rotate:-3deg;text-shadow:0 6px 28px rgba(2,16,28,.45)}
+/* home: Fire in, fire out. hand-lettered across a gold resin stretch */
+.stmt{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:clamp(220px,24vw,340px);background:radial-gradient(ellipse 80% 140% at 50% 0%,#f3c93e 0%,#e6b52a 55%,#d4a21f 100%)}
+.stmt-in{width:100%;padding-block:clamp(36px,4.5vw,64px)}
+.stmt h2{margin:0;white-space:nowrap;text-align:center;font-family:"Rock Salt",cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.25;font-size:clamp(1.9rem,8.6vw,7.4rem);color:#04273e;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .stmt h2:after{display:none}
-.stmt .l1{justify-self:center;margin-right:clamp(0px,14vw,240px)}
-.stmt .l2{color:var(--gold,#d4af37);justify-self:center;margin-left:clamp(0px,10vw,170px)}
-@media(max-width:700px){.stmt{min-height:300px}.stmt h2{font-size:clamp(2.6rem,15.5vw,4.4rem);line-height:1.2}.stmt .l1,.stmt .l2{margin:0}}
+.stmt h2.reveal{transition:opacity .7s}
+.stmt h2.reveal:not(.in){transform:none}
+@media(max-width:700px){.stmt{min-height:200px}.stmt h2{font-size:8.6vw}}
