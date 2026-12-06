@@ -147,3 +147,6 @@ var vf=document.querySelector('.vfacade');if(vf)vf.addEventListener('click',func
 /* collabs marquee: fetch every photo once the page has loaded, so lazy-loading never leaves blank frames when the strip moves while the tab is hidden */
 (function(){function go(){document.querySelectorAll('.galt img').forEach(function(i){i.loading='eager';i.decoding='sync'})}
 if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})();
+
+/* home: format picker */
+(function(){var L=document.querySelector('.flist');if(!L)return;var R=[].slice.call(L.children),S=[].slice.call(document.querySelectorAll('.fstage .fs'));function on(i){R.forEach(function(r,k){r.classList.toggle('on',k===i)});S.forEach(function(s,k){s.classList.toggle('on',k===i)})}R.forEach(function(r,i){r.addEventListener('mouseenter',function(){on(i)});r.addEventListener('focus',function(){on(i)});r.addEventListener('click',function(){on(i)})})})();
