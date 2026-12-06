@@ -1076,3 +1076,7 @@ a.lcard:hover{border-color:var(--gold);transform:translateY(-3px)}
 @media(max-width:560px){.lab .meta>div{padding:0 9px}.lab .meta dd{font-size:.86rem}.lab .meta dt{font-size:.58rem;letter-spacing:.05em}}
 .lab .meta>div{padding:0 10px}.lab .meta>div:first-child{padding-left:0}.lab .meta dd{font-size:.9rem}
 @media(max-width:560px){.lab .meta>div{padding:0 7px}.lab .meta>div:first-child{padding-left:0}.lab .meta dd{font-size:.84rem}}
+
+/* testing cards: faded cultivator mark in header corner */
+.lab .lh .cm{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;height:26px;max-width:66px;flex:0 0 auto}
+.lab .lh .cm img{display:block;max-height:26px;max-width:66px;width:auto;height:auto;opacity:.5}
