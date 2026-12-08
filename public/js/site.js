@@ -141,3 +141,19 @@ var vf=document.querySelector('.vfacade');if(vf)vf.addEventListener('click',func
 /* collabs marquee: fetch every photo once the page has loaded, so lazy-loading never leaves blank frames when the strip moves while the tab is hidden */
 (function(){function go(){document.querySelectorAll('.galt img').forEach(function(i){i.loading='eager';i.decoding='sync'})}
 if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})();
+
+/* Yuma Dispensary drop lightbox: home page only, 6s after the age gate clears, hidden 14 days once closed, retires after Dec 11 */
+(function(){var el=document.getElementById('lbx');if(!el)return;var K='nr_lbx_yuma1211';
+if(Date.now()>=Date.UTC(2026,11,12,7,0,0))return;
+try{var t=+localStorage.getItem(K);if(t&&Date.now()-t<14*864e5)return}catch(e){}
+var prev=null;
+function busy(){var ag=document.getElementById('ag'),m=document.querySelector('.modal:not([hidden])');return (ag&&ag.classList.contains('on'))||!!m}
+function seen(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}}
+function close(){el.classList.remove('on');document.body.classList.remove('locked');document.removeEventListener('keydown',key);seen();setTimeout(function(){el.hidden=true;if(prev&&prev.focus)try{prev.focus()}catch(e){}},360)}
+function key(e){if(e.key==='Escape'){close();return}if(e.key!=='Tab')return;var f=el.querySelectorAll('button,a[href]');if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+function open(){prev=document.activeElement;el.hidden=false;document.body.classList.add('locked');requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});document.addEventListener('keydown',key);var cd=el.querySelector('.lbx-card');cd.focus({preventScroll:true})}
+el.querySelector('.lbx-x').onclick=close;el.querySelector('.lbx-later').onclick=close;el.querySelector('.lbx-btn').addEventListener('click',seen);
+el.addEventListener('click',function(e){if(e.target===el)close()});
+setTimeout(function chk(){if(busy()){setTimeout(chk,700);return}open()},6000);
+})();
+
