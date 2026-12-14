@@ -959,3 +959,9 @@ body:has(.joinsec) .ftr{margin-top:0}
 .lbx-x:focus-visible,.lbx-btn:focus-visible,.lbx-later:focus-visible{outline:2px solid #f2eccc;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.lbx,.lbx-card{transition:none}}
 .lbx-card:focus{outline:0}
+
+/* testing cards: cultivator logo in the Cultivated by cell (branch: drops-enhance) */
+.lab .meta dd{min-height:24px;display:flex;align-items:center}
+.lab .meta dd .cvl{display:block;height:22px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
+.lab .meta dd .cvl-sonoran{height:17px}.lab .meta dd .cvl-cult{height:17px}.lab .meta dd .cvl-legends{height:28px}.lab .meta dd .cvl-feno{height:17px}
+.lab .meta dd .cvl-verdant{height:24px;margin:-1px 0}
