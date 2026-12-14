@@ -989,3 +989,13 @@ body:has(.joinsec) .ftr{margin-top:0}
 .lab .meta dd .cvl{display:block;height:22px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
 .lab .meta dd .cvl-sonoran{height:17px}.lab .meta dd .cvl-cult{height:17px}.lab .meta dd .cvl-legends{height:28px}.lab .meta dd .cvl-feno{height:17px}
 .lab .meta dd .cvl-verdant{height:20px}
+/* mobile: cultivator gets its own row so the logo can stay full size (branch: drops-enhance) */
+@media(max-width:560px){
+.lab .meta.m3,.lab .meta.m4{grid-template-columns:1fr 1fr;row-gap:12px}
+.lab .meta.m3>div:first-child,.lab .meta.m4>div:first-child{grid-column:1/-1;border-left:0}
+.lab .meta.m3>div:nth-child(2),.lab .meta.m4>div:nth-child(2){border-left:0;padding-left:0}
+.lab .meta.m3>div:nth-child(3){padding-left:16px}
+.lab .meta dd .cvl{height:26px}
+.lab .meta dd .cvl-verdant{height:26px}.lab .meta dd .cvl-sonoran{height:21px}.lab .meta dd .cvl-cult{height:22px}.lab .meta dd .cvl-feno{height:22px}.lab .meta dd .cvl-legends{height:32px}
+.lab .meta>div:first-child dd{min-height:30px}
+}
