@@ -99,7 +99,7 @@ var total=0;D.stores.forEach(function(st){st.items.forEach(function(i){total++;v
 var L=Object.keys(S).map(function(k){return S[k]});
 function cnt(el,n){var t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
 cnt($('#vs1'),L.length);cnt($('#vs2'),D.stores.length);cnt($('#vs3'),D.weekItems!=null?D.weekItems:total);
-var F={fmt:'',line:'',par:'',city:''},view='s';
+var STY={};var F={fmt:'',line:'',par:'',city:''},view='s';
 function fmtOf(f){return/AIO/.test(f)?'AIO':'Cart'}function lineOf(f){return/^Live/.test(f)?'Live resin':'Cured resin'}
 function cOk(c){return!F.city||c===F.city||c==='All Locations'}
 function ok(f,p,c){return cOk(c)&&(!F.fmt||fmtOf(f)===F.fmt)&&(!F.line||lineOf(f)===F.line)&&(!F.par||PX(p)===F.par)}
@@ -121,14 +121,20 @@ function stale(k){var d=Date.parse(k+'T12:00:00Z');return!isNaN(d)&&Date.now()-d
 function render(){var s=$('#dq').value.toLowerCase().trim(),h='',n=0;
 var G={},ord=[];T.forEach(function(t){var it=t.items.filter(function(i){return ok(i.format,i.partner,t.city)&&(!s||(i.strain+' '+t.store+' '+t.city).toLowerCase().indexOf(s)>-1)});if(!it.length)return;if(!G[t.store]){G[t.store]={name:t.store,locs:[],date:''};ord.push(t.store)}G[t.store].locs.push({city:t.city,it:it,date:t.date||''});if((t.date||'')>G[t.store].date)G[t.store].date=t.date||''});
 var r2=ord.map(function(k){var g=G[k];g.n=g.locs.reduce(function(a,l){return a+l.it.length},0);return g}).sort(function(a,b){return b.date.localeCompare(a.date)||b.n-a.n||a.name.localeCompare(b.name)});n=r2.length;
-function li(i){return'<li><span>'+esc(i.strain)+' <em>'+esc(PX(i.partner))+'</em></span><small>'+esc(lineOf(i.format).split(' ')[0])+' '+fmtOf(i.format)+'</small></li>'}
+function tyOf(n){return STY[normk(n)]||'h'}
+function ico(x){var m=window.__sm&&window.__sm[normk(x.strain)],src=m?m.image:(/AIO/.test(x.format)?'/img/p-aio-640.webp':'/img/p-cart-640.webp');return'<span class="ico"><img src="'+esc(src)+'" alt="" loading="lazy" width="44" height="44"></span>'}
+function cn(c){return c==='All Locations'?'All locations':c}
+function li(i){return'<li class="it">'+ico(i)+'<span class="nm"><i class="td td-'+tyOf(i.strain)+'"></i>'+esc(i.strain)+' <em>'+esc(PX(i.partner))+'</em></span><small>'+esc(lineOf(i.format).split(' ')[0])+' '+fmtOf(i.format)+'</small></li>'}
+function sv(g){var m={},o=[];g.locs.forEach(function(l){l.it.forEach(function(i){var k=i.strain+'|'+i.partner;if(!m[k]){m[k]={strain:i.strain,partner:i.partner,format:i.format,c:[]};o.push(k)}if(m[k].c.indexOf(l.city)<0)m[k].c.push(l.city)})});
+return o.map(function(k){return m[k]}).sort(function(a,b){return b.c.length-a.c.length||a.strain.localeCompare(b.strain)}).map(function(x){var cc=x.c.slice(0,4).map(function(c){return esc(cn(c))}).join(' &middot; ')+(x.c.length>4?' &middot; +'+(x.c.length-4)+' more':'');
+return'<li class="it">'+ico(x)+'<span class="nm"><i class="td td-'+tyOf(x.strain)+'"></i>'+esc(x.strain)+' <em>'+esc(PX(x.partner))+'</em><span class="lc">'+(x.c.length>1?x.c.length+' locations: ':'')+cc+'</span></span><small>'+esc(lineOf(x.format).split(' ')[0])+' '+fmtOf(x.format)+'</small></li>'}).join('')}
 h=r2.map(function(g,i){var multi=g.locs.length>1,tag=multi?g.locs.length+' locations':(g.locs[0].city==='All Locations'?'All locations':g.locs[0].city),old=g.date&&stale(g.date);
-return'<article class="vr store'+(old?' stale':'')+'" style="--i:'+Math.min(i,10)+'"><button class="rh" type="button" aria-expanded="false">'+logoTh(g.name)+'<span class="rm"><span class="pill">'+esc(tag)+'</span><h3>'+esc(g.name)+'</h3></span><span class="rc">'+(g.date?'<b>'+sd(g.date)+'</b><small>'+(old?'last drop':'latest drop')+'</small>':'<b>'+g.n+'</b><small>'+(g.n===1?'drop':'drops')+'</small>')+'</span><i class="chev" aria-hidden="true"></i></button><div class="rd" hidden><ul class="wl">'+(multi?g.locs.slice().sort(function(a,b){return b.date.localeCompare(a.date)||a.city.localeCompare(b.city)}).map(function(l){return'<li class="cg">'+esc(l.city)+(l.date?' · '+sd(l.date):'')+'</li>'+l.it.map(li).join('')}).join(''):g.locs[0].it.map(li).join(''))+'</ul></div></article>'}).join('');
+return'<article class="vr store'+(old?' stale':'')+'" style="--i:'+Math.min(i,10)+'"><button class="rh" type="button" aria-expanded="false">'+logoTh(g.name)+'<span class="rm"><span class="pill">'+esc(tag)+'</span><h3>'+esc(g.name)+'</h3></span><span class="rc">'+(g.date?'<b>'+sd(g.date)+'</b><small>'+(old?'last drop':'latest drop')+'</small>':'<b>'+g.n+'</b><small>'+(g.n===1?'drop':'drops')+'</small>')+'</span><i class="chev" aria-hidden="true"></i></button><div class="rd" hidden>'+(multi?'<div class="vt" role="group" aria-label="Group drops"><button type="button" class="on" data-vw="l">By location</button><button type="button" data-vw="s">By strain</button></div><ul class="wl vw-l">'+g.locs.slice().sort(function(a,b){return b.date.localeCompare(a.date)||a.city.localeCompare(b.city)}).map(function(l){return'<li class="cg">'+esc(l.city)+(l.date?' · '+sd(l.date):'')+'</li>'+l.it.map(li).join('')}).join('')+'</ul><ul class="wl vw-s" hidden>'+sv(g)+'</ul>':'<ul class="wl">'+g.locs[0].it.map(li).join('')+'</ul>')+'</div></article>'}).join('');
 $('#vcount').textContent=n+(n===1?' dispensary':' dispensaries');
 vg.innerHTML=h||'<p class="mut">Nothing matches. Try clearing a filter.</p>'}
 $('#dq').oninput=render;
-vg.onclick=function(e){var b=e.target.closest('.rh');if(!b)return;var l=b.nextElementSibling,o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o)};
-render()});
+vg.onclick=function(e){var t=e.target.closest('.vt button');if(t){var rd=t.closest('.rd');$$('.vt button',rd).forEach(function(x){x.classList.toggle('on',x===t)});$('.vw-l',rd).hidden=t.getAttribute('data-vw')!=='l';$('.vw-s',rd).hidden=t.getAttribute('data-vw')!=='s';return}var b=e.target.closest('.rh');if(!b)return;var l=b.nextElementSibling,o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o);b.parentNode.classList.toggle('open',o)};
+j('/data/strain-types.json').catch(function(){return{}}).then(function(t){Object.keys(t).forEach(function(k){STY[normk(k)]=t[k]});render()})});
 /* stores */
 var sg=$('#stores');if(sg)j('/data/stores.json').then(function(S){var q=$('#sq'),rg='';chips($('#rchips'),uniq(S.map(function(s){return s.region})),function(v){rg=v;render()},'All regions');
 var r0='<option value="">All regions</option>'+S.map(function(s){return s.region}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).map(function(v){return'<option>'+esc(v)+'</option>'}).join('');
@@ -136,6 +142,18 @@ function render(){var s=q.value.toLowerCase().trim();var o=S.filter(function(x){
 sg.innerHTML=o.map(function(x){return'<article class="card store"><span class="pill">'+esc(x.region||x.type)+'</span><h3>'+esc(x.name)+'</h3><span class="mut">'+esc(x.address)+'</span><span>'+esc(x.hours)+'</span><span class="mut">'+esc(x.phone)+'</span><a href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lng+'" target="_blank" rel="noopener">Get directions →</a></article>'}).join('')}
 q.oninput=render;render()});
 var vf=document.querySelector('.vfacade');if(vf)vf.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vf.dataset.yt+'?autoplay=1&rel=0';f.title='Inside Verdant | Arizona\'s Largest No-Till Living Soil Grow';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;vf.parentNode.replaceChild(f,vf)});
+/* just landed: where to find it */
+(function(){var la=$('#landed');if(!la)return;
+var LG={arizonanaturalconcepts:'arizona-natural-concepts',deeplyrooted:'deeply-rooted-dispensary',kindmeds:'kind-meds',naturemed:'nature-med',stickysaguaro:'sticky-saguaro',trulieve:'trulieve',earthshealing:'earth-s-healing-north',jars:'jars',thesuperiordispensary:'the-superior-dispensary',superiordispensary:'the-superior-dispensary',ponderosa:'ponderosa-dispensary',ponderosadispensary:'ponderosa-dispensary',yumadispensary:'yuma-dispensary'};
+function lg(n){var k=normk(n);return LG[k]||(k.indexOf('story')===0?'story':'')}
+Promise.all([getS().catch(function(){return[]}),getD().catch(function(){return null})]).then(function(R){var D=R[1];if(!D)return;
+var by={};D.stores.forEach(function(st){st.items.forEach(function(i){var k=normk(i.strain);(by[k]||(by[k]=[]));if(by[k].indexOf(st.store)<0)by[k].push(st.store)})});
+$$('.mt.landed',la).forEach(function(c){var nm=$('.nm b',c);if(!nm)return;var st=by[normk(nm.textContent)];if(!st||!st.length)return;
+st.sort(function(a,b){return (lg(b)?1:0)-(lg(a)?1:0)});var shown=st.slice(0,4),more=st.length-shown.length;
+var d=document.createElement('a');d.className='at';d.href='/product-drops#finder';d.setAttribute('aria-label','Where to find '+nm.textContent);
+d.innerHTML='<span class="atl">On shelves at</span><span class="lgs">'+shown.map(function(n){var f=lg(n);return f?'<span class="lgi"><img src="/img/stores/'+f+'.png" alt="'+esc(n)+'" title="'+esc(n)+'" width="28" height="28" loading="lazy"></span>':'<span class="lgi nt" title="'+esc(n)+'">'+esc(n.charAt(0))+'</span>'}).join('')+(more>0?'<span class="lgm">+'+more+'</span>':'')+'</span>';
+var qn=nm.textContent;d.addEventListener('click',function(e){var q=$('#dq');if(q){e.preventDefault();q.value=qn;q.dispatchEvent(new Event('input'));var f=$('#finder');f&&f.scrollIntoView({behavior:'smooth',block:'start'})}});
+c.appendChild(d)})})})();
 })();
 
 /* collabs marquee: fetch every photo once the page has loaded, so lazy-loading never leaves blank frames when the strip moves while the tab is hidden */
@@ -156,4 +174,3 @@ el.querySelector('.lbx-x').onclick=close;el.querySelector('.lbx-later').onclick=
 el.addEventListener('click',function(e){if(e.target===el)close()});
 setTimeout(function chk(){if(busy()){setTimeout(chk,700);return}open()},6000);
 })();
-

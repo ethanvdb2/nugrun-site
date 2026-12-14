@@ -959,3 +959,27 @@ body:has(.joinsec) .ftr{margin-top:0}
 .lbx-x:focus-visible,.lbx-btn:focus-visible,.lbx-later:focus-visible{outline:2px solid #f2eccc;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.lbx,.lbx-card{transition:none}}
 .lbx-card:focus{outline:0}
+
+/* drops enhancements (branch: drops-enhance) */
+.wl li.it{justify-content:flex-start;align-items:center;gap:12px;padding:8px 2px}
+.wl li.it .nm{flex:1;min-width:0;display:block}
+.wl li.it .ico{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:#fff}
+.wl li.it .ico img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+.wl li.it .td{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--hyb)}
+.wl li.it .td-i{background:var(--ind)}
+.wl li.it .td-s{background:var(--sat)}
+.wl li.it .lc{display:block;margin-top:2px;color:var(--mut);font-size:.78rem;line-height:1.35}
+.vt{display:inline-flex;gap:4px;margin:12px 0 4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.vt button{appearance:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;cursor:pointer}
+.vt button.on{background:var(--gold);color:#051623}
+.mt.landed>img{width:calc(100% - 24px);margin:12px 12px 0;border-radius:12px}
+.mt.landed .flag{top:24px;left:24px}
+.mt.landed .at{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 16px 16px;padding-top:12px;border-top:1px solid var(--line);text-decoration:none;color:var(--mut)}
+.mt.landed .atl{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.mt.landed .lgs{display:inline-flex;align-items:center}
+.mt.landed .lgi{width:28px;height:28px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--card);margin-left:-8px;display:grid;place-items:center;flex:none}
+.mt.landed .lgi:first-child{margin-left:0}
+.mt.landed .lgi img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.mt.landed .lgi.nt{background:#16314a;color:var(--gold);font-size:.7rem;font-weight:800}
+.mt.landed .lgm{margin-left:8px;font-size:.78rem;font-weight:800;color:var(--fg)}
+.mt.landed .at:hover .lgm{color:var(--gold)}
