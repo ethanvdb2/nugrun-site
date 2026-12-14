@@ -988,4 +988,4 @@ body:has(.joinsec) .ftr{margin-top:0}
 .lab .meta dd{min-height:24px;display:flex;align-items:center}
 .lab .meta dd .cvl{display:block;height:22px;width:auto;max-width:100%;object-fit:contain;object-position:left center}
 .lab .meta dd .cvl-sonoran{height:17px}.lab .meta dd .cvl-cult{height:17px}.lab .meta dd .cvl-legends{height:28px}.lab .meta dd .cvl-feno{height:17px}
-.lab .meta dd .cvl-verdant{height:28px;margin:-2px 0}
+.lab .meta dd .cvl-verdant{height:24px;margin:-1px 0}
