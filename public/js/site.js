@@ -60,8 +60,8 @@ $$('form[data-join]').forEach(function(f){f.onsubmit=function(e){e.preventDefaul
 var d={};new FormData(f).forEach(function(v,k){d[k]=v});
 fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;msg.style.color='var(--gold)';msg.textContent='You are on the list. Welcome to the fam.';f.reset();if(jm&&!jm.hidden)setTimeout(jclose,1800)}).catch(function(){msg.style.color='#ff9b8a';msg.textContent='Something went wrong. Please try again.'}).then(function(){b.disabled=false})}});
 function j(u){return fetch(u).then(function(r){return r.json()})}
-var CVL={'Verdant':'verdant-white','FENO':'feno-wordmark-white','Sonoran Roots':'sonoran-roots-white','CULT Cannabis':'cult-white','CULT':'cult-white','Legends Canna':'legends-white'};
-function cvl(c){if(c==='Verdant')return'<span class="cvl-vd"><img class="cvl" src="/img/collabs/verdant-mark-white.png" alt="" loading="lazy"><b>Verdant</b></span>';var f=CVL[c];return f?'<img class="cvl cvl-'+f.split('-')[0]+'" src="/img/collabs/'+f+'.png" alt="'+esc(c)+'" loading="lazy">':esc(c)}
+var CVL={'Verdant':'verdant-horizontal-white','FENO':'feno-wordmark-white','Sonoran Roots':'sonoran-roots-white','CULT Cannabis':'cult-white','CULT':'cult-white','Legends Canna':'legends-white'};
+function cvl(c){var f=CVL[c];return f?'<img class="cvl cvl-'+f.split('-')[0]+'" src="/img/collabs/'+f+'.png" alt="'+esc(c)+'" loading="lazy">':esc(c)}
 /* testing */
 function chips(el,vals,cb,all){var cur='';el.innerHTML=[all].concat(vals).map(function(v,i){return'<button type="button" class="chip" aria-pressed="'+(i===0)+'" data-v="'+(i===0?'':esc(v))+'">'+esc(v)+'</button>'}).join('');
 el.onclick=function(e){var b=e.target.closest('.chip');if(!b)return;$$('.chip',el).forEach(function(x){x.setAttribute('aria-pressed',x===b)});cur=b.getAttribute('data-v');cb(cur)}}
