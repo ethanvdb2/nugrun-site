@@ -34,6 +34,9 @@ stores.forEach(function(g){g.date=new Date(g._t).toISOString().slice(0,10);delet
 return{label:fmtMD(wk)+' – '+fmtMD(wk+6*864e5),weekItems:nw,stores:stores}}
 var DP=null;function getD(){return DP||(DP=sheetData(SHEET.drops,'/data/drops.json',fixDrops))}
 
+window.nrSpot=function(name,cb){var LG={trulieve:'trulieve',stickysaguaro:'sticky-saguaro',deeplyrooted:'deeply-rooted-dispensary',naturemed:'nature-med',yumadispensary:'yuma-dispensary',kindmeds:'kind-meds',arizonanaturalconcepts:'arizona-natural-concepts',storycannabis:'story'},M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+getD().then(function(D){var by={},o=[];D.stores.forEach(function(s){if(!s.date||Date.parse(s.date+'T07:00:00Z')>Date.now())return;if(!s.items.some(function(i){return normk(i.strain)===normk(name)}))return;var b=by[s.store];if(!b){b=by[s.store]={store:s.store,d:s.date};o.push(b)}else if(s.date>b.d)b.d=s.date});
+o.sort(function(a,b){return b.d.localeCompare(a.d)});cb(o.map(function(b){var p=b.d.split('-'),l=LG[normk(b.store)];return{store:b.store,when:'Landed '+M[p[1]-1]+' '+(+p[2]),logo:l?'/img/stores/'+l+'.png':''}}))}).catch(function(){})};
 /* menu-image rails (home + vault) */
 var SP=null;function getS(){return SP||(SP=sheetData(SHEET.strains,'/data/strains.json',fixStrains).then(function(L){var by={};L.forEach(function(s){by[normk(s.name)]=s});window.__sm=by;return L}))}
 function normk(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
@@ -47,8 +50,8 @@ return soon?'<div class="mt soon">'+inner+'</div>':'<a class="mt" href="/find-us
 function stile(d,first,landed){var lg={'FENO':'feno-wordmark-white','Verdant':'verdant-white','Sonoran Roots':'sonoran-roots-badge'}[d.cultivator],ty=d.type==='indica'?'Indica':d.type==='sativa'?'Sativa':d.type?'Hybrid':'';
 return(landed?'<div class="mt rich landed">':'<div class="mt rich soon">')+(lg&&!landed?'<span class="mark m-'+esc(d.cultivator.toLowerCase().replace(/ /g,''))+'"><img src="/img/collabs/'+lg+'.png" alt="'+esc(d.cultivator)+'" loading="lazy"></span>':'<img src="'+esc(d.image)+'" alt="'+esc(d.name)+'" loading="lazy" width="720" height="720">')+'<span class="flag">'+(landed?'Just landed':first?'Next up':'Coming soon')+'</span><div class="cap"><div class="nm"><b>'+esc(d.name)+'</b>'+(landed&&(d.cultivator==='Verdant'||d.cultivator==='FENO')?'<span class="flag cv cv-'+esc(d.cultivator.toLowerCase())+'">'+esc(d.cultivator)+'</span>':'')+'</div>'+(d.cross?'<small class="cx">'+esc(d.cross)+'</small>':'')+(d.flavor?'<div class="flv"><span>Flavor</span><p class="fl">'+esc(d.flavor)+'</p></div>':'')+(ty?'<div class="stat"><span class="ty ty-'+esc(d.type)+'">'+ty+'</span>'+(d.terps?'<span class="tp"><b>'+esc(d.terps)+'%</b> terpenes</span>':'')+'</div>':'')+'</div>'+'</div>'}
 var a=$('#landed'),s=$('#soon');
-if(a)a.innerHTML=L.filter(function(d){return d.status==='landed'}).map(function(d){return stile(d,false,true)}).join('');
-if(s){var SL=L.filter(function(d){return d.status==='soon'}),n0=0;s.innerHTML=['Live Resin','Cured Resin'].map(function(ln){var g=SL.filter(function(d){return d.line===ln});if(!g.length)return'';return'<div class="sgrp"><h3 class="sh">'+ln+'<span class="sw" aria-hidden="true">Swipe &rarr;</span></h3><div class="mrail">'+g.map(function(d){return stile(d,n0++===0)}).join('')+'</div></div>'}).join('')}});
+if(a)a.innerHTML=L.filter(function(d){return d.status==='landed'&&!($('#spot')&&normk(d.name)===normk($('#spot').dataset.strain))}).map(function(d){return stile(d,false,true)}).join('');
+if(s){var SF=$('#spot'),SK=SF&&normk(SF.dataset.strain),SL=L.filter(function(d){return d.status==='soon'&&normk(d.name)!==SK}),n0=0;s.innerHTML=['Live Resin','Cured Resin'].map(function(ln){var g=SL.filter(function(d){return d.line===ln});if(!g.length)return'';return'<div class="sgrp"><h3 class="sh">'+ln+'<span class="sw" aria-hidden="true">Swipe &rarr;</span></h3><div class="mrail">'+g.map(function(d){return stile(d,n0++===0)}).join('')+'</div></div>'}).join('')}});
 /* lazy background video */
 var bv=$('.bgvid');if(bv&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var vo=new IntersectionObserver(function(es){if(es[0].isIntersecting){bv.src='/video/soon-loop.mp4';bv.play&&bv.play().catch(function(){});vo.disconnect()}},{rootMargin:'300px'});vo.observe(bv)}
 /* join modal */
@@ -159,3 +162,12 @@ el.addEventListener('click',function(e){if(e.target===el)close()});
 setTimeout(function chk(){if(busy()){setTimeout(chk,700);return}open()},6000);
 })();
 
+
+/* spotlight drop: click-through, store list from the drops data, light parallax */
+(function(){var s=document.getElementById('spot'),d=document.getElementById('spd');if(!s||!d||!d.showModal)return;
+s.querySelectorAll('[data-spot-open]').forEach(function(b){b.addEventListener('click',function(){d.showModal();document.body.classList.add('locked')})});
+d.querySelector('.spd-x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){document.body.classList.remove('locked')});
+var f=s.querySelector('.sp-flower');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(min-width:821px)').matches){var q=false;addEventListener('scroll',function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;var r=s.getBoundingClientRect(),p=Math.max(0,Math.min(1,r.top/innerHeight));f.style.setProperty('--py',(p*70).toFixed(1)+'px')})},{passive:true})}
+if(window.nrSpot)window.nrSpot(s.dataset.strain,function(L){var u=document.getElementById('sp-stores');L.forEach(function(x){var li=document.createElement('li');if(x.logo){var i=new Image();i.src=x.logo;i.alt='';li.appendChild(i)}var b=document.createElement('b');b.textContent=x.store;li.appendChild(b);var t=document.createElement('span');t.textContent=x.when;li.appendChild(t);u.appendChild(li)});
+if(L.length)document.getElementById('sp-date').textContent='At '+L.length+(L.length===1?' dispensary now':' dispensaries now')})})();
