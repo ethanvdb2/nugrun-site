@@ -25,7 +25,9 @@ function fixStrains(R){var L=R.filter(function(x){return x.name}).map(function(x
 function parseD(v){var m,d;v=String(v||'').trim();if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))d=Date.UTC(+m[3],m[1]-1,+m[2]);else if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))d=Date.UTC(+m[1],m[2]-1,+m[3]);else{d=Date.parse(v+' UTC');}return isNaN(d)?null:d}
 function monOf(t){var d=new Date(t),w=(d.getUTCDay()+6)%7;return t-w*864e5}
 function fmtMD(t){var d=new Date(t);return (d.getUTCMonth()+1)+'.'+d.getUTCDate()}
-function fixDrops(R){var rows=R.map(function(x){x._t=parseD(x.date);return x}).filter(function(x){return x._t!==null&&x.strain&&x.store});if(!rows.length)return null;
+/* stores that no longer carry us: hidden even if old rows stay in the sheet */
+var GONE=/^story\b/i;
+function fixDrops(R){var rows=R.map(function(x){x._t=parseD(x.date);return x}).filter(function(x){return x._t!==null&&x.strain&&x.store&&!GONE.test(x.store)});if(!rows.length)return null;
 var by={},stores=[],mx=0,first={};rows.forEach(function(x){var k=skey(x.strain);if(!first[k]||x._t<first[k])first[k]=x._t});
 rows.forEach(function(x){if(x._t>mx)mx=x._t;var k=x.store+'|'+(x.city||''),g=by[k];if(!g){g=by[k]={store:x.store,city:x.city||'',_t:0,items:[]};stores.push(g)}
 if(x._t>g._t){g._t=x._t;g.items=[]}if(x._t===g._t)g.items.push({partner:x.partner||'',strain:x.strain,format:x.format||''})});

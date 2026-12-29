@@ -1089,3 +1089,4 @@ body:has(.joinsec) .ftr{margin-top:0}
 .pi{display:flex;flex-direction:column;align-items:center;width:46px;padding:6px 0 5px;border-radius:10px;background:#f4f2ee}.pi img{display:block;height:50px;width:auto}.pi i{margin-top:4px;font-style:normal;font-weight:800;font-size:.72rem;line-height:1;color:#051623}
 .pi.no{background:none}
 .vr .rx h4{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:1.35rem;line-height:1.2;color:var(--fg)}.vr .rx h4:first-child{margin-top:0;padding-top:12px;border-top:0}.vr .rx h4+.rg{padding-top:12px}
+.vr.open .rf{display:none}
