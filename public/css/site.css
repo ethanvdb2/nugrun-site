@@ -1064,3 +1064,19 @@ body:has(.joinsec) .ftr{margin-top:0}
 .cs-lt{-webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 0,rgba(0,0,0,.92) 38%,rgba(0,0,0,.4) 70%,transparent)!important}
 .cs-t{position:relative;left:auto;bottom:auto;max-width:none;padding:10px var(--g) 36px}.cs-q{margin-bottom:16px;font-size:1.35rem}.cs-btn{width:100%}
 .cs-more li span:last-child{margin-left:0}}
+
+/* vault: short header, straight to the drops */
+.vtl{padding:clamp(28px,3.4vw,52px) 0 clamp(22px,2.4vw,36px)}.vtl .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px}.vtl h1{margin:0;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1}.vtl h1::after{display:none}.vtl p{margin:0;color:var(--mut)}.vtl b{color:var(--fg);white-space:nowrap}
+/* store rows: who, when, and the flower that landed */
+.vr .rh{display:block;width:100%;padding:14px 16px 16px;text-align:left}
+.rt{display:flex;align-items:center;gap:14px}.rt .th{flex:0 0 58px;width:58px;height:58px;border-radius:12px}.rt .rm{flex:1;min-width:0}.rt .rm h3{margin:0;font-size:1.25rem;line-height:1.15}.rl{display:block;margin-top:3px;color:var(--mut);font-size:.95rem}
+.rt .rc{text-align:right}.rt .rc b{font-size:1.35rem;white-space:nowrap}.vr .rc small{letter-spacing:0;text-transform:none;font-size:.82rem;font-weight:400}
+.rf{display:flex;align-items:center;gap:8px;margin-top:22px;min-height:62px}
+.ft{position:relative;flex:0 0 62px;height:62px}.ft::before{content:"";position:absolute;inset:0;border-radius:12px;background:#08090a;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sk,#51606c) 45%,transparent)}
+.ft img{position:absolute;left:-4%;bottom:0;width:108%;max-width:none;height:auto;clip-path:inset(0 4% 0 4% round 0 0 12px 12px);transition:transform .35s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}.vr .rh:hover .ft img{transform:scale(1.08)}
+.fn{margin-left:6px;color:#c4d0da;font-size:.95rem;line-height:1.35;text-wrap:balance}
+.vr .rx{padding:6px 16px 18px;border-top:1px solid var(--line)}.rx[hidden]{display:none}.vr .rx h4{margin:18px 0 0;font-size:1rem;color:var(--gold)}
+.dsl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}.dsl li{display:flex;align-items:center;gap:14px;padding:14px 0 10px}.dsl .ft{flex-basis:52px;height:52px}.ft.fx::before{background:#0a2236 url(/brand/swirl.svg) 40% 40%/150px;opacity:.35}
+.dn b{display:block;line-height:1.2}.dn small{display:block;margin-top:2px;color:var(--mut);font-size:.9rem;line-height:1.3}
+@media(max-width:1000px){.dsl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rf{flex-wrap:wrap}.fn{flex:1 0 100%;margin:4px 0 0}.rf .fn:only-child{margin:0}.dsl{grid-template-columns:1fr}.ft{flex-basis:50px;height:50px}.rf{gap:6px;margin-top:18px;min-height:50px}.rt .rc b{font-size:1.15rem}.rt .th{flex-basis:50px;width:50px;height:50px}.rt .rm h3{font-size:1.12rem}.fn{font-size:.86rem}}
