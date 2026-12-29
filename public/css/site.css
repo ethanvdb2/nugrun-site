@@ -1082,13 +1082,14 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(max-width:1000px){.fmx ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:96px clamp(16px,4vw,40px)}.fmb{height:clamp(230px,48vw,440px)}}
 @media(max-width:560px){.fmx ul{gap:76px 16px;margin-top:92px}.fmb{height:60vw;margin-bottom:18px}.fms{border-radius:20px}.fmx .rz{font-size:.92rem}.fmx h3{margin-top:12px}.fmx p{font-size:.95rem;line-height:1.42}}
 @media(prefers-reduced-motion:reduce){.fmb img{transition:none}}
-/* home: "Fire in, fire out." The type sits between the greenhouse and a cutout of its canopy */
-.fire{--w:max(100vw,1100px);position:relative;overflow:hidden;height:calc(var(--w)*.5625 + 40px);max-height:1080px;background:#051623;color:#f4f2ee}
-.fire-s{position:absolute;top:40px;left:50%;width:var(--w);margin-left:calc(var(--w)*-.503)}
-.fire-s img{display:block;width:100%;max-width:none;height:auto}.fire-f{position:absolute;top:0;left:0}
-.fire::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:96px;background:linear-gradient(#051623 42%,transparent)}
-.fire::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(5,22,35,.86) 70%)}
-.fire h2{position:absolute;z-index:0;left:0;right:0;top:calc(var(--w)*.062);margin:0;text-align:center;white-space:nowrap;color:#f4f2ee;font-size:calc(var(--w)*.108);line-height:1;letter-spacing:-.045em}.fire h2::after{display:none}.fire h2 span:last-child{color:var(--gold)}
-.fire-t{position:absolute;z-index:2;left:20px;right:20px;bottom:clamp(36px,4.4vw,72px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}.fire-t p{margin:0;font-weight:800;font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
-@media(max-width:820px){.fire{--w:1100px;height:680px}.fire::before{height:112px}.fire-s{top:62px}.fire h2{left:50%;right:auto;width:100vw;margin-left:-50vw;top:auto;bottom:calc(100% - 262px);font-size:min(23.5vw,128px);line-height:.88}.fire h2 span{display:block}.fire-t{bottom:44px}}
+/* home: "Fire in, fire out." The type stands in a greenhouse, behind two sharp flowers */
+.fire{--h:clamp(660px,58vw,1040px);position:relative;isolation:isolate;overflow:hidden;height:var(--h);background:#051623;color:#f4f2ee}
+.fire-b{position:absolute;z-index:-2;left:50%;top:0;width:max(100%,1100px,calc(var(--h)*1.78));max-width:none;height:auto;transform:translateX(-50.3%)}
+.fire::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:30%;background:linear-gradient(#051623,transparent)}
+.fire::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(transparent,rgba(5,22,35,.9) 78%)}
+.fire h2{position:absolute;left:0;right:0;top:calc(var(--h)*.13);margin:0;text-align:center;white-space:nowrap;color:#f4f2ee;font-size:min(12.4vw,calc(var(--h)*.235));line-height:1;letter-spacing:-.045em}.fire h2::after{display:none}.fire h2 span:last-child{color:var(--gold)}
+.fire-f{position:absolute;bottom:calc(var(--h)*-.06);height:auto;width:calc(var(--h)*.8);max-width:none}
+.fire-f.l{right:calc(50% + min(16vw,var(--h)*.30));-webkit-mask:linear-gradient(270deg,transparent,#000 12%);mask:linear-gradient(270deg,transparent,#000 12%)}.fire-f.r{left:calc(50% + min(16vw,var(--h)*.30));width:calc(var(--h)*.86);-webkit-mask:linear-gradient(90deg,transparent,#000 9%);mask:linear-gradient(90deg,transparent,#000 9%)}
+.fire-t{position:absolute;z-index:2;left:20px;right:20px;bottom:clamp(36px,4.4vw,72px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}.fire-t p{margin:0;font-weight:800;font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.15;letter-spacing:-.02em;max-width:17ch;text-wrap:balance;text-shadow:0 1px 18px rgba(5,22,35,.8)}
+@media(max-width:820px){.fire{--h:700px}.fire h2{top:74px;font-size:min(23.5vw,150px);line-height:.88}.fire h2 span{display:block}.fire-f.l{width:410px;bottom:78px;right:auto;left:-199px}.fire-f.r{width:450px;bottom:62px;left:auto;right:-193px}.fire::after{height:52%;background:linear-gradient(transparent,rgba(5,22,35,.96) 62%)}.fire-t{bottom:44px}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.fire{view-timeline:--fire block}.fire h2{animation:fireup linear both;animation-timeline:--fire;animation-range:entry 20% entry 82%}@keyframes fireup{from{transform:translateY(42%)}to{transform:none}}}}
