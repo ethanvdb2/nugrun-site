@@ -167,11 +167,15 @@ setTimeout(function chk(){if(busy()){setTimeout(chk,700);return}open()},6000);
 
 /* lineup: swipe track, tabs, type drifting behind the flower, click-through, live store data */
 (function(){var R=document.getElementById('lineup');if(!R)return;var tr=R.querySelector('.lu-tr'),P=[].slice.call(tr.children),T=[].slice.call(R.querySelectorAll('.lu-tab')),A=[].slice.call(R.querySelectorAll('.lu-ar button')),cur=-1,q=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* names measure themselves: whatever font or browser, they never run past the edge */
+function fit(){var ph=innerWidth<=820;P.forEach(function(p){var n=p.querySelector('.lu-n'),room=p.querySelector(ph?'.lu-b':'.lu-n').getBoundingClientRect().width,g=document.createRange(),w=0;p.style.setProperty('--fit',1);if(ph)[].forEach.call(n.children,function(s){g.selectNodeContents(s);w=Math.max(w,g.getBoundingClientRect().width)});else{g.selectNodeContents(n);w=g.getBoundingClientRect().width}if(w>room*.985)p.style.setProperty('--fit',(room*.985/w).toFixed(4))})}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);
 function pw(){return P.length>1?P[1].offsetLeft-P[0].offsetLeft:tr.clientWidth}
 function go(n){n=Math.max(0,Math.min(P.length-1,n));tr.scrollTo({left:n*pw(),behavior:calm?'auto':'smooth'})}
 function paint(){q=false;var w=pw(),x=tr.scrollLeft/w,n=Math.min(P.length-1,Math.round(x));if(!calm&&innerWidth>820)P.forEach(function(p,i){var d=i-x;if(Math.abs(d)<1.1)p.style.setProperty('--nx',(d*38).toFixed(2)+'%')});
+if(innerWidth<=820)P.forEach(function(p,i){p.style.setProperty('--no',Math.max(0,1-Math.abs(i-x)*1.7).toFixed(2))});
 if(n!==cur){cur=n;T.forEach(function(t,i){if(i===n)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});A[0].disabled=n===0;A[1].disabled=n===P.length-1;var tb=T[n].parentNode;if(tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:T[n].offsetLeft-tb.clientWidth/2+T[n].offsetWidth/2,behavior:calm?'auto':'smooth'});P.forEach(function(p,i){p.inert=i!==n;if(Math.abs(i-n)<2){var im=p.querySelector('.lu-f img');im.loading='eager'}})}}
-tr.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',function(){tr.scrollTo({left:Math.max(cur,0)*pw(),behavior:'auto'})});paint();
+tr.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',function(){fit();tr.scrollTo({left:Math.max(cur,0)*pw(),behavior:'auto'})});paint();
 T.forEach(function(t){t.onclick=function(){go(T.indexOf(t))}});A.forEach(function(b){b.onclick=function(){go(cur+ +b.dataset.step)}});tr.addEventListener('keydown',function(e){if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 R.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById('d-'+b.dataset.open);if(d&&d.showModal){d.showModal();document.body.classList.add('locked')}})});
 document.querySelectorAll('.spd').forEach(function(d){d.querySelector('.spd-x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){document.body.classList.remove('locked')})});
