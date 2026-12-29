@@ -26,18 +26,18 @@ function parseD(v){var m,d;v=String(v||'').trim();if(m=v.match(/^(\d{1,2})\/(\d{
 function monOf(t){var d=new Date(t),w=(d.getUTCDay()+6)%7;return t-w*864e5}
 function fmtMD(t){var d=new Date(t);return (d.getUTCMonth()+1)+'.'+d.getUTCDate()}
 function fixDrops(R){var rows=R.map(function(x){x._t=parseD(x.date);return x}).filter(function(x){return x._t!==null&&x.strain&&x.store});if(!rows.length)return null;
-var by={},stores=[],mx=0;
+var by={},stores=[],mx=0,first={};rows.forEach(function(x){var k=skey(x.strain);if(!first[k]||x._t<first[k])first[k]=x._t});
 rows.forEach(function(x){if(x._t>mx)mx=x._t;var k=x.store+'|'+(x.city||''),g=by[k];if(!g){g=by[k]={store:x.store,city:x.city||'',_t:0,items:[]};stores.push(g)}
 if(x._t>g._t){g._t=x._t;g.items=[]}if(x._t===g._t)g.items.push({partner:x.partner||'',strain:x.strain,format:x.format||''})});
 var wk=monOf(mx),nw=0;rows.forEach(function(x){if(monOf(x._t)===wk)nw++});
 stores.forEach(function(g){g.date=new Date(g._t).toISOString().slice(0,10);delete g._t});
-return{label:fmtMD(wk)+' – '+fmtMD(wk+6*864e5),weekItems:nw,stores:stores}}
+return{label:fmtMD(wk)+' – '+fmtMD(wk+6*864e5),weekItems:nw,first:first,stores:stores}}
 var DP=null;function getD(){return DP||(DP=sheetData(SHEET.drops,'/data/drops.json',fixDrops))}
 
 /* strains already on shelves, from the drops sheet: {key:{name,stores:[{store,date}],last}} */
 var SPELL={cookiefamsherbet:'cookiefamsherb'};function skey(s){var k=normk(s);return SPELL[k]||k}
-function shelves(){return getD().then(function(D){var o={};D.stores.forEach(function(s){if(!s.date||Date.parse(s.date+'T07:00:00Z')>Date.now())return;s.items.forEach(function(i){var k=skey(i.strain),e=o[k]||(o[k]={name:i.strain,by:{},last:''});if(!e.by[s.store]||s.date>e.by[s.store])e.by[s.store]=s.date;if(s.date>e.last)e.last=s.date})});return o})}
-window.nrShelves=function(){return shelves().then(function(o){return{get:function(n){var e=o[skey(n)];return e?Object.keys(e.by).map(function(s){return{store:s,date:e.by[s]}}).sort(function(a,b){return b.date.localeCompare(a.date)}):[]},all:Object.keys(o).map(function(k){return{key:k,name:o[k].name,last:o[k].last}})}})};window.nrKey=skey;
+function shelves(){return getD().then(function(D){var o={};D.stores.forEach(function(s){if(!s.date||Date.parse(s.date+'T07:00:00Z')>Date.now())return;s.items.forEach(function(i){var k=skey(i.strain),e=o[k]||(o[k]={name:i.strain,by:{},last:''});if(!e.by[s.store]||s.date>e.by[s.store])e.by[s.store]=s.date;if(s.date>e.last)e.last=s.date;e.first=(D.first||{})[k]||0})});return o})}
+window.nrShelves=function(){return shelves().then(function(o){return{get:function(n){var e=o[skey(n)];return e?Object.keys(e.by).map(function(s){return{store:s,date:e.by[s]}}).sort(function(a,b){return b.date.localeCompare(a.date)}):[]},all:Object.keys(o).map(function(k){return{key:k,name:o[k].name,last:o[k].last,first:o[k].first}})}})};window.nrKey=skey;
 /* menu-image rails (home + vault) */
 var SP=null;function getS(){return SP||(SP=sheetData(SHEET.strains,'/data/strains.json',fixStrains).then(function(L){var by={};L.forEach(function(s){by[normk(s.name)]=s});window.__sm=by;return L}))}
 function normk(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
@@ -167,15 +167,22 @@ setTimeout(function chk(){if(busy()){setTimeout(chk,700);return}open()},6000);
 
 /* lineup: swipe track, tabs, type drifting behind the flower, click-through, live store data */
 (function(){var R=document.getElementById('lineup');if(!R)return;var tr=R.querySelector('.lu-tr'),P=[].slice.call(tr.children),T=[].slice.call(R.querySelectorAll('.lu-tab')),A=[].slice.call(R.querySelectorAll('.lu-ar button')),cur=-1,q=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function go(n){n=Math.max(0,Math.min(P.length-1,n));tr.scrollTo({left:n*tr.clientWidth,behavior:calm?'auto':'smooth'})}
-function paint(){q=false;var w=tr.clientWidth,x=tr.scrollLeft/w,n=Math.round(x);if(!calm)P.forEach(function(p,i){var d=i-x;if(Math.abs(d)<1.1)p.style.setProperty('--nx',(d*38).toFixed(2)+'%')});
+function pw(){return P.length>1?P[1].offsetLeft-P[0].offsetLeft:tr.clientWidth}
+function go(n){n=Math.max(0,Math.min(P.length-1,n));tr.scrollTo({left:n*pw(),behavior:calm?'auto':'smooth'})}
+function paint(){q=false;var w=pw(),x=tr.scrollLeft/w,n=Math.min(P.length-1,Math.round(x));if(!calm&&innerWidth>820)P.forEach(function(p,i){var d=i-x;if(Math.abs(d)<1.1)p.style.setProperty('--nx',(d*38).toFixed(2)+'%')});
 if(n!==cur){cur=n;T.forEach(function(t,i){if(i===n)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});A[0].disabled=n===0;A[1].disabled=n===P.length-1;var tb=T[n].parentNode;if(tb.scrollWidth>tb.clientWidth)tb.scrollTo({left:T[n].offsetLeft-tb.clientWidth/2+T[n].offsetWidth/2,behavior:calm?'auto':'smooth'});P.forEach(function(p,i){p.inert=i!==n;if(Math.abs(i-n)<2){var im=p.querySelector('.lu-f img');im.loading='eager'}})}}
-tr.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',function(){tr.scrollTo({left:Math.max(cur,0)*tr.clientWidth,behavior:'auto'})});paint();
-T.forEach(function(t){t.onclick=function(){go(+t.dataset.to)}});A.forEach(function(b){b.onclick=function(){go(cur+ +b.dataset.step)}});tr.addEventListener('keydown',function(e){if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+tr.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',function(){tr.scrollTo({left:Math.max(cur,0)*pw(),behavior:'auto'})});paint();
+T.forEach(function(t){t.onclick=function(){go(T.indexOf(t))}});A.forEach(function(b){b.onclick=function(){go(cur+ +b.dataset.step)}});tr.addEventListener('keydown',function(e){if(e.target!==tr)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 R.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById('d-'+b.dataset.open);if(d&&d.showModal){d.showModal();document.body.classList.add('locked')}})});
 document.querySelectorAll('.spd').forEach(function(d){d.querySelector('.spd-x').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){document.body.classList.remove('locked')})});
 if(!window.nrShelves)return;var LG={trulieve:'trulieve',stickysaguaro:'sticky-saguaro',deeplyrooted:'deeply-rooted-dispensary',naturemed:'nature-med',yumadispensary:'yuma-dispensary',kindmeds:'kind-meds',arizonanaturalconcepts:'arizona-natural-concepts',storycannabis:'story'},M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
-window.nrShelves().then(function(S){var have={};P.forEach(function(p){var n=p.dataset.strain,L=S.get(n);have[window.nrKey(n)]=1;if(L.length)p.querySelector('[data-count]').textContent='On shelves at '+L.length+(L.length===1?' dispensary':' dispensaries');
+var today=new Date(Date.now()-7*36e5).toISOString().slice(0,10),yest=new Date(Date.now()-31*36e5).toISOString().slice(0,10);
+function list(a){return a.length<2?a.join(''):a.length===2?a.join(' and '):a[0]+', '+a[1]+' and '+(a.length-2)+' more'}
+function when(L){var d=L[0].date,at=L.filter(function(x){return x.date===d}).map(function(x){return x.store}),q=d.split('-');return'Landed '+(d===today?'today':d===yest?'yesterday':M[q[1]-1]+' '+(+q[2]))+' at '+list(at)}
+/* newest landing first; ties go to the strain that is newest to shelves; strains no longer on any latest drop step aside */
+function sortUp(S){if(tr.scrollLeft>4)return;var I={};S.all.forEach(function(a){I[a.key]=a});var R=P.map(function(p,i){return{p:p,t:T[i],i:i,a:I[window.nrKey(p.dataset.strain)]}}),on=R.filter(function(r){return r.a});if(on.length<2)return;
+R.forEach(function(r){if(!r.a){r.p.remove();r.t.remove()}});on.sort(function(a,b){return b.a.last.localeCompare(a.a.last)||b.a.first-a.a.first||a.i-b.i});on.forEach(function(r){tr.appendChild(r.p);r.t.parentNode.appendChild(r.t)});P=on.map(function(r){return r.p});T=on.map(function(r){return r.t});T[0].parentNode.style.gridTemplateColumns='repeat('+Math.max(P.length,4)+',1fr)';tr.scrollLeft=0;cur=-1;paint()}
+window.nrShelves().then(function(S){sortUp(S);var have={};P.forEach(function(p){var n=p.dataset.strain,L=S.get(n);have[window.nrKey(n)]=1;if(L.length)p.querySelector('[data-when]').textContent=when(L);
 var u=document.querySelector('[data-stores="'+n+'"]');L.forEach(function(x){var li=el('li'),l=LG[x.store.toLowerCase().replace(/[^a-z0-9]/g,'')];if(l){var i=new Image();i.loading='lazy';i.src='/img/stores/'+l+'.png';i.alt='';li.appendChild(i)}li.appendChild(el('b',x.store));var d=x.date.split('-');li.appendChild(el('span','Landed '+M[d[1]-1]+' '+(+d[2])));u.appendChild(li)})});
 var cut=new Date(Date.now()-30*864e5).toISOString().slice(0,10),O=S.all.filter(function(s){return!have[s.key]&&s.last>=cut}).map(function(s){return s.name}).sort();if(O.length){var a=document.getElementById('lu-also');a.querySelector('b').textContent='Plus '+O.length+(O.length===1?' more strain':' more strains')+' on shelves right now.';a.hidden=false}}).catch(function(){})})();
