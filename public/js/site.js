@@ -25,7 +25,7 @@ function fixStrains(R){var L=R.filter(function(x){return x.name}).map(function(x
 function parseD(v){var m,d;v=String(v||'').trim();if(m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))d=Date.UTC(+m[3],m[1]-1,+m[2]);else if(m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))d=Date.UTC(+m[1],m[2]-1,+m[3]);else{d=Date.parse(v+' UTC');}return isNaN(d)?null:d}
 function monOf(t){var d=new Date(t),w=(d.getUTCDay()+6)%7;return t-w*864e5}
 function fmtMD(t){var d=new Date(t);return (d.getUTCMonth()+1)+'.'+d.getUTCDate()}
-function fixDrops(R){var rows=R.map(function(x){x._t=parseD(x.date);return x}).filter(function(x){return x._t!==null&&x.strain&&x.store});if(!rows.length)return null;
+function fixDrops(R){var rows=R.map(function(x){x._t=parseD(x.date);return x}).filter(function(x){return x._t!==null&&x.strain&&x.store&&!/^story\b/i.test(x.store)});if(!rows.length)return null;
 var by={},stores=[],mx=0,first={};rows.forEach(function(x){var k=skey(x.strain);if(!first[k]||x._t<first[k])first[k]=x._t});
 rows.forEach(function(x){if(x._t>mx)mx=x._t;var k=x.store+'|'+(x.city||''),g=by[k];if(!g){g=by[k]={store:x.store,city:x.city||'',_t:0,items:[]};stores.push(g)}
 if(x._t>g._t){g._t=x._t;g.items=[]}if(x._t===g._t)g.items.push({partner:x.partner||'',strain:x.strain,format:x.format||''})});
@@ -202,4 +202,5 @@ if(!calm&&window.IntersectionObserver)new IntersectionObserver(function(E){on=E[
 if(window.nrSoon)window.nrSoon().then(function(L){var me=window.nrKey(R.dataset.strain),main=L.some(function(d){return window.nrKey(d.name)===me}),O=L.sure?L.filter(function(d){return window.nrKey(d.name)!==me}):[];
 if(!L.length){R.hidden=true;return}if(!main)st.hidden=true;
 if(O.length&&R.querySelector('.cs-more').dataset.more==='1'){var m=R.querySelector('.cs-more'),u=m.querySelector('ul');if(!main){m.querySelector('h3').textContent='Coming soon'}O.forEach(function(d){var li=document.createElement('li');li.className='lc-'+(d.type||'hybrid');[['b',d.name],['q',d.flavor||''],['strong',d.line||'']].forEach(function(p){var e=document.createElement(p[0]);if(!p[1])return;e.textContent=p[0]==='q'?'\u201c'+p[1]+'\u201d':p[1];if(p[0]==='strong')e.className='rz'+(/^cured/i.test(p[1])?' cured':'');li.appendChild(e)});u.appendChild(li)});m.hidden=false}}).catch(function(){})})();
-
+/* hero film: phone and desktop use different cuts, so swap when the window crosses over */
+(function(){var v=document.querySelector('.hero.hv video');if(!v||!window.matchMedia)return;var m=matchMedia('(max-width:820px)');function sw(){v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})}if(m.addEventListener)m.addEventListener('change',sw);else if(m.addListener)m.addListener(sw)})();
