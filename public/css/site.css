@@ -1030,3 +1030,7 @@ body:has(.joinsec) .ftr{margin-top:0}
 @media(max-width:820px){#lu-galactic-z{--z:1.66!important}}
 @media(max-width:820px){#lu-grapechatta{--z:1.17!important}#lu-galactic-z{--z:1.72!important}}
 @media(max-width:820px){.lu-n,.lu-t{opacity:var(--no,1)}}
+/* black stage: matches the black the flower was shot on, swirl in the strain colour */
+.lc-hybrid{--sk:#8fb56f}.lc-indica{--sk:#9a78c9}.lc-sativa{--sk:#d9584a}
+.lu-c{background:#08090a}.lu-c::after{background:radial-gradient(58% 78% at 50% 58%,transparent 30%,var(--sk) 100%);opacity:.36}
+.lu-th{background:#08090a}
